@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="3단계 스키마: 위에 사용자별 외부 스키마 여러 개, 가운데 조직 전체의 개념 스키마 하나, 아래 물리적 저장 구조인 내부 스키마. 외부와 개념 사이는 논리적 데이터 독립성, 개념과 내부 사이는 물리적 데이터 독립성.">
+  <text class="mut" x="144" y="24" text-anchor="middle">사용자·응용 프로그램</text>
+  <line x1="52" y1="76" x2="80" y2="130"/>
+  <line x1="144" y1="76" x2="144" y2="130"/>
+  <line x1="236" y1="76" x2="208" y2="130"/>
+  <line x1="144" y1="180" x2="144" y2="234"/>
+  <rect class="f0" x="10" y="40" width="84" height="36" rx="4"/>
+  <text x="52" y="63" text-anchor="middle">외부 스키마</text>
+  <rect class="f0" x="102" y="40" width="84" height="36" rx="4"/>
+  <text x="144" y="63" text-anchor="middle">외부 스키마</text>
+  <rect class="f0" x="194" y="40" width="84" height="36" rx="4"/>
+  <text x="236" y="63" text-anchor="middle">외부 스키마</text>
+  <rect class="f1" x="10" y="130" width="268" height="50" rx="4"/>
+  <text class="tb" x="144" y="152" text-anchor="middle">개념 스키마</text>
+  <text class="mut" x="144" y="172" text-anchor="middle">조직 전체의 논리 구조 (1개)</text>
+  <rect class="f4" x="10" y="234" width="268" height="50" rx="4"/>
+  <text class="tb" x="144" y="256" text-anchor="middle">내부 스키마</text>
+  <text class="mut" x="144" y="276" text-anchor="middle">물리적 저장 구조</text>
+  <path class="s-pen" d="M288 80 h8 v46 h-8"/>
+  <text class="tp" x="304" y="99">논리적</text>
+  <text class="tp" x="304" y="119">데이터 독립성</text>
+  <path class="s-pen" d="M288 184 h8 v46 h-8"/>
+  <text class="tp" x="304" y="203">물리적</text>
+  <text class="tp" x="304" y="223">데이터 독립성</text>
+</svg>

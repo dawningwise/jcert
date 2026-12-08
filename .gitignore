@@ -1,0 +1,8 @@
+# 공개하지 않는 자료: 출제기준 원본 PDF, 조사 메모 (로컬에만 보관)
+research/
+# 단원 작성 중 임시 용어 조각
+data/terms/parts/
+# 운영체제·도구 부산물
+.DS_Store
+__pycache__/
+*.pyc

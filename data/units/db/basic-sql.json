@@ -1,0 +1,558 @@
+{
+  "id": "db-basic-sql",
+  "summary": "**DDL**로 테이블을 만들고(CREATE) 바꾸고(ALTER) 없애며(DROP, TRUNCATE) 제약조건으로 잘못된 데이터를 막는다. **트랜잭션**은 ACID를 지키는 작업 단위이고 COMMIT·ROLLBACK·SAVEPOINT로 제어한다. 객체 정보는 **데이터 사전**에 저장된다.",
+  "cards": [
+    {
+      "title": "테이블과 SQL 분류",
+      "map": {
+        "label": "SQL 분류",
+        "leaves": [
+          "DDL: CREATE·ALTER·DROP·TRUNCATE",
+          "DML: SELECT·INSERT·UPDATE·DELETE",
+          "DCL: GRANT·REVOKE",
+          "TCL: COMMIT·ROLLBACK·SAVEPOINT"
+        ]
+      },
+      "body": [
+        "관계형 데이터 모델은 데이터를 행과 열로 된 2차원 표, 즉 테이블(릴레이션)로 나타낸다. 행 하나가 튜플(레코드), 열 하나가 속성(필드)이다. 열 개수를 차수, 행 개수를 카디널리티, 한 열이 가질 수 있는 값의 범위를 도메인이라 한다.",
+        "테이블에는 같은 행이 두 번 있을 수 없고, 행과 열의 순서는 의미가 없으며, 각 칸에는 더 쪼갤 수 없는 값(원자값) 하나만 들어간다.",
+        "SQL은 하는 일에 따라 네 가지로 나눈다."
+      ],
+      "table": {
+        "head": [
+          "분류",
+          "하는 일",
+          "명령"
+        ],
+        "rows": [
+          [
+            "DDL(Data Definition Language, 데이터 정의어)",
+            "테이블·뷰·인덱스 같은 구조를 정의",
+            "CREATE, ALTER, DROP, TRUNCATE, RENAME"
+          ],
+          [
+            "DML(데이터 조작어)",
+            "데이터 조회·변경",
+            "SELECT, INSERT, UPDATE, DELETE"
+          ],
+          [
+            "DCL(데이터 제어어)",
+            "권한 부여·회수",
+            "GRANT, REVOKE"
+          ],
+          [
+            "TCL(Transaction Control Language, 트랜잭션 제어어)",
+            "트랜잭션 확정·취소",
+            "COMMIT, ROLLBACK, SAVEPOINT"
+          ]
+        ]
+      },
+      "after": [
+        "교재에 따라 TCL을 따로 두지 않고 COMMIT·ROLLBACK을 DCL에 넣기도 한다."
+      ]
+    },
+    {
+      "title": "CREATE TABLE과 제약조건",
+      "map": {
+        "label": "제약조건",
+        "leaves": [
+          "PRIMARY KEY = NOT NULL + UNIQUE, 하나만",
+          "FOREIGN KEY … REFERENCES",
+          "UNIQUE는 NULL 허용",
+          "CHECK·NOT NULL·DEFAULT"
+        ]
+      },
+      "body": [
+        "CREATE TABLE로 열 이름, 데이터 형식(CHAR 고정 길이, VARCHAR 가변 길이, INT, DATE 등), **제약조건**을 정한다. 제약조건은 잘못된 값이 들어오지 못하게 막는 규칙이다."
+      ],
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 학생 (\n  학번     CHAR(5)      PRIMARY KEY,\n  이름     VARCHAR(20)  NOT NULL,\n  이메일   VARCHAR(50)  UNIQUE,\n  학년     INT          DEFAULT 1 CHECK (학년 BETWEEN 1 AND 4),\n  학과코드 CHAR(3),\n  CONSTRAINT fk_학과 FOREIGN KEY (학과코드)\n    REFERENCES 학과(학과코드)\n    ON DELETE SET NULL\n);"
+      },
+      "table": {
+        "head": [
+          "제약조건",
+          "규칙"
+        ],
+        "rows": [
+          [
+            "PRIMARY KEY",
+            "NULL 불가 + 중복 불가. 테이블에 하나(여러 열을 묶어 하나로 지정 가능)"
+          ],
+          [
+            "FOREIGN KEY",
+            "다른 테이블의 기본키(또는 UNIQUE 열)에 있는 값이나 NULL만 허용"
+          ],
+          [
+            "UNIQUE",
+            "중복 불가, NULL은 허용(NULL을 몇 개까지 허용하는지는 DBMS마다 다름)"
+          ],
+          [
+            "NOT NULL",
+            "NULL 불가"
+          ],
+          [
+            "CHECK",
+            "조건식을 만족하는 값만 허용"
+          ],
+          [
+            "DEFAULT",
+            "값을 주지 않으면 넣을 기본값(엄밀히는 제약이 아닌 열 속성)"
+          ]
+        ]
+      },
+      "after": [
+        "CONSTRAINT 이름을 붙여 두면 나중에 ALTER TABLE … DROP CONSTRAINT 이름으로 지우기 쉽다."
+      ]
+    },
+    {
+      "title": "참조 동작: ON DELETE · ON UPDATE",
+      "map": {
+        "label": "참조 동작",
+        "leaves": [
+          "CASCADE: 자식도 함께 삭제·변경",
+          "SET NULL / SET DEFAULT",
+          "RESTRICT·NO ACTION: 자식 있으면 거부"
+        ]
+      },
+      "body": [
+        "외래키가 가리키는 부모 행을 지우거나 키 값을 바꿀 때 자식 행을 어떻게 할지 FOREIGN KEY 뒤에 정한다. 정하지 않으면 자식이 있는 부모 행의 삭제·변경은 거부된다."
+      ],
+      "table": {
+        "head": [
+          "옵션",
+          "부모 행 삭제 시 자식 행"
+        ],
+        "rows": [
+          [
+            "ON DELETE CASCADE",
+            "함께 삭제"
+          ],
+          [
+            "ON DELETE SET NULL",
+            "외래키 값을 NULL로"
+          ],
+          [
+            "ON DELETE SET DEFAULT",
+            "외래키 값을 기본값으로"
+          ],
+          [
+            "RESTRICT / NO ACTION",
+            "자식이 있으면 부모 삭제 거부"
+          ]
+        ]
+      },
+      "after": [
+        "ON UPDATE CASCADE는 부모의 키 값이 바뀌면 자식의 외래키 값도 같이 바꾼다.",
+        "Oracle은 ON DELETE CASCADE와 ON DELETE SET NULL만 지원하고 ON UPDATE 옵션은 없다. RESTRICT와 NO ACTION은 검사 시점이 조금 다를 뿐 결과는 거의 같다."
+      ]
+    },
+    {
+      "title": "ALTER · DROP · TRUNCATE",
+      "map": {
+        "label": "ALTER·DROP·TRUNCATE",
+        "leaves": [
+          "ALTER TABLE ADD / MODIFY / DROP COLUMN",
+          "DROP … CASCADE: 참조 객체까지 / RESTRICT: 거부",
+          "TRUNCATE: 모든 행 삭제, 구조 유지"
+        ]
+      },
+      "code": {
+        "lang": "sql",
+        "src": "ALTER TABLE 학생 ADD 연락처 VARCHAR(20);\nALTER TABLE 학생 MODIFY 이름 VARCHAR(30);   -- Oracle·MySQL\n-- 표준·SQL Server는 ALTER COLUMN\nALTER TABLE 학생 DROP COLUMN 연락처;\n\nDROP TABLE 학과 CASCADE;    -- 참조하는 제약·뷰도 함께 제거\nDROP TABLE 학과 RESTRICT;   -- 참조하는 객체가 있으면 삭제 거부\n\nTRUNCATE TABLE 학생;        -- 모든 행 삭제, 테이블 구조는 남음"
+      },
+      "after": [
+        "DROP의 CASCADE·RESTRICT는 표준 SQL 표기다. Oracle은 DROP TABLE 학과 CASCADE CONSTRAINTS로 쓰고, 옵션이 없으면 RESTRICT처럼 동작한다.",
+        "DELETE, **TRUNCATE**, DROP 비교: DELETE(DML)는 WHERE로 일부 행만 지울 수 있고 ROLLBACK 가능. TRUNCATE(DDL)는 WHERE 없이 모든 행을 빠르게 지우고 구조는 남긴다. DROP(DDL)은 구조까지 없앤다.",
+        "Oracle·MySQL에서 DDL은 실행 즉시 자동 커밋되어 TRUNCATE·DROP을 ROLLBACK으로 되돌릴 수 없다. SQL Server·PostgreSQL은 트랜잭션 안에서 실행했다면 되돌릴 수 있다."
+      ]
+    },
+    {
+      "title": "트랜잭션과 ACID",
+      "map": {
+        "label": "ACID",
+        "leaves": [
+          "원자성: 전부 아니면 전무 → 회복",
+          "일관성: 실행 후에도 제약 만족",
+          "독립성(격리성): 서로 간섭 X → 동시성 제어",
+          "지속성(영속성): 완료 결과는 영구 → 회복"
+        ]
+      },
+      "body": [
+        "**트랜잭션**(Transaction)은 DB 상태를 바꾸는 하나의 논리적 작업 단위다. 예: 계좌 이체의 '출금 + 입금'은 둘 다 되거나 둘 다 안 되어야 한다.",
+        "트랜잭션이 지켜야 할 네 가지 성질을 머리글자로 **ACID**라 한다."
+      ],
+      "table": {
+        "head": [
+          "성질",
+          "뜻",
+          "지키는 수단"
+        ],
+        "rows": [
+          [
+            "원자성(Atomicity)",
+            "연산이 모두 반영되거나 전혀 반영되지 않음",
+            "COMMIT·ROLLBACK, 회복 기법"
+          ],
+          [
+            "일관성(Consistency)",
+            "실행 전후 모두 DB가 제약조건을 만족하는 일관된 상태",
+            "무결성 제약, 동시성 제어"
+          ],
+          [
+            "독립성(Isolation, 격리성)",
+            "동시에 실행되는 트랜잭션이 서로의 중간 결과를 보거나 간섭하지 않음",
+            "동시성 제어(로킹 등)"
+          ],
+          [
+            "지속성(Durability, 영속성)",
+            "완료(COMMIT)된 결과는 장애가 나도 영구히 남음",
+            "회복 기법(로그, 백업)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "TCL: COMMIT · ROLLBACK · SAVEPOINT",
+      "map": {
+        "label": "TCL",
+        "leaves": [
+          "COMMIT: 변경 확정",
+          "ROLLBACK: 마지막 COMMIT 이후 취소",
+          "SAVEPOINT + ROLLBACK TO: 일부만 취소"
+        ]
+      },
+      "body": [
+        "COMMIT은 트랜잭션의 변경을 DB에 확정한다. 확정한 뒤에는 ROLLBACK으로 되돌릴 수 없다.",
+        "ROLLBACK은 마지막 COMMIT 이후의 변경을 모두 취소한다.",
+        "**SAVEPOINT** 이름으로 중간 저장점을 만들고 ROLLBACK TO 이름을 쓰면 그 지점 **이후**의 변경만 취소한다. 저장점 앞의 변경은 남아 있고 트랜잭션은 계속된다(아직 확정되지 않음)."
+      ],
+      "code": {
+        "lang": "sql",
+        "src": "INSERT INTO T VALUES (1);\nSAVEPOINT s1;\nINSERT INTO T VALUES (2);\nROLLBACK TO s1;          -- 2만 취소, 1은 남음(미확정)\nINSERT INTO T VALUES (3);\nCOMMIT;                  -- 1, 3 확정"
+      },
+      "after": [
+        "SQL Server는 SAVE TRANSACTION 이름, ROLLBACK TRANSACTION 이름으로 쓴다. 자동 커밋(auto commit)이 켜져 있으면 DML 한 문장마다 바로 COMMIT된다."
+      ]
+    },
+    {
+      "title": "트랜잭션 상태 전이",
+      "map": {
+        "label": "트랜잭션 상태",
+        "leaves": [
+          "활동 → 부분 완료 → 완료",
+          "활동·부분 완료 → 실패 → 철회",
+          "부분 완료: 마지막 연산 끝, COMMIT 직전"
+        ]
+      },
+      "table": {
+        "head": [
+          "상태",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "활동(Active)",
+            "트랜잭션이 연산을 실행 중"
+          ],
+          [
+            "부분 완료(Partially Committed)",
+            "마지막 연산까지 실행했지만 아직 COMMIT 전"
+          ],
+          [
+            "완료(Committed)",
+            "COMMIT으로 성공적으로 끝나 결과가 확정됨"
+          ],
+          [
+            "실패(Failed)",
+            "오류 등으로 더 이상 정상 진행할 수 없음"
+          ],
+          [
+            "철회(Aborted)",
+            "ROLLBACK으로 실행 전 상태로 되돌림. 이후 재시작하거나 폐기"
+          ]
+        ]
+      },
+      "formula": [
+        "활동 → 부분 완료 → 완료",
+        "활동 / 부분 완료 → 실패 → 철회"
+      ],
+      "after": [
+        "**부분 완료**는 '연산은 다 끝났지만 아직 확정되지 않은' 상태라 여기서도 실패로 갈 수 있다. 완료로 가는 계기는 COMMIT, 철회로 가는 계기는 ROLLBACK이다."
+      ]
+    },
+    {
+      "title": "데이터 사전",
+      "map": {
+        "label": "데이터 사전",
+        "leaves": [
+          "메타데이터(데이터에 대한 데이터) 저장",
+          "DBMS가 자동으로 만들고 갱신",
+          "사용자는 SELECT로 조회만",
+          "Oracle USER_·ALL_·DBA_ / 표준 INFORMATION_SCHEMA"
+        ]
+      },
+      "body": [
+        "**데이터 사전**(Data Dictionary)은 테이블, 열, 제약조건, 인덱스, 뷰, 사용자, 권한 같은 DB 객체 정보, 즉 메타데이터를 저장한 곳이다. 시스템 카탈로그라고도 부른다.",
+        "DDL을 실행하면 DBMS가 데이터 사전을 자동으로 갱신한다. 사용자는 SELECT로 조회할 수 있지만 INSERT·UPDATE·DELETE로 직접 고칠 수 없다.",
+        "데이터 디렉터리(Data Directory)는 데이터 사전에 있는 정보에 접근하는 데 필요한 위치 정보를 관리하며 시스템만 접근한다."
+      ],
+      "code": {
+        "lang": "sql",
+        "src": "-- Oracle: 내 테이블 목록과 열 정보\nSELECT table_name FROM USER_TABLES;\nSELECT column_name, data_type\n  FROM USER_TAB_COLUMNS WHERE table_name = '학생';\n\n-- 표준(MySQL, SQL Server, PostgreSQL 등)\nSELECT table_name FROM INFORMATION_SCHEMA.TABLES;"
+      },
+      "after": [
+        "Oracle 데이터 사전 뷰의 접두어: USER_(내가 소유한 객체), ALL_(내가 접근할 수 있는 객체), DBA_(DB 전체, 관리자용)."
+      ]
+    },
+    {
+      "title": "자주 틀리는 부분",
+      "kind": "warn",
+      "map": {
+        "label": "헷갈림 주의",
+        "leaves": [
+          "TRUNCATE는 DDL, WHERE 없음",
+          "UNIQUE는 NULL 허용, PRIMARY KEY는 불가",
+          "독립성은 동시성 제어, 원자성·지속성은 회복",
+          "ROLLBACK TO는 저장점 이후만 취소"
+        ]
+      },
+      "body": [
+        "**TRUNCATE는 DML이 아니라 DDL**이다. WHERE를 쓸 수 없고 모든 행을 지운다. 구조는 남는다는 점에서 DROP과 다르다.",
+        "PRIMARY KEY는 NULL과 중복 모두 불가, UNIQUE는 중복만 불가하고 NULL은 허용한다. 기본키는 테이블에 하나지만 UNIQUE는 여러 개 둘 수 있다.",
+        "DROP … RESTRICT는 참조하는 객체가 있으면 삭제를 **거부**하고, CASCADE는 참조하는 객체까지 **함께** 지운다. ON DELETE CASCADE(행 단위 연쇄 삭제)와 구분한다.",
+        "ACID와 담당 기능: 원자성·지속성은 회복 기법, 독립성은 동시성 제어, 일관성은 무결성 제약과 동시성 제어.",
+        "ROLLBACK TO 저장점은 트랜잭션을 끝내지 않는다. 저장점 앞의 변경은 COMMIT해야 확정된다.",
+        "데이터 사전은 사용자가 직접 수정하지 않는다. DBMS가 갱신하고 사용자는 조회만 한다."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "q": "다음 중 DDL에 속하지 않는 것은?",
+      "choices": [
+        "TRUNCATE",
+        "UPDATE",
+        "CREATE",
+        "ALTER"
+      ],
+      "answer": 2,
+      "explain": "UPDATE는 데이터 값을 바꾸는 DML이다. CREATE, ALTER, TRUNCATE(그리고 DROP, RENAME)는 구조를 다루는 DDL이다. TRUNCATE를 DML로 착각하기 쉽다."
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "q": "제약조건에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "PRIMARY KEY로 지정한 열에는 NULL을 넣을 수 있다.",
+        "UNIQUE로 지정한 열에는 같은 값을 두 번 넣을 수 없다.",
+        "CHECK는 조건식을 만족하는 값만 허용한다.",
+        "FOREIGN KEY 열에는 참조하는 테이블에 있는 값이나 NULL이 들어갈 수 있다."
+      ],
+      "answer": 1,
+      "explain": "PRIMARY KEY는 NOT NULL과 UNIQUE를 합친 것이라 NULL을 넣을 수 없다. UNIQUE·CHECK·FOREIGN KEY 설명은 맞다."
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "q": "아래와 같이 사원 테이블의 부서번호가 부서 테이블을 ON DELETE CASCADE로 참조한다. DELETE FROM 부서 WHERE 부서번호 = 'D1'; 을 실행한 뒤 SELECT COUNT(*) FROM 사원; 의 결과는?",
+      "choices": [
+        "5",
+        "3",
+        "0",
+        "2"
+      ],
+      "answer": 4,
+      "explain": "ON DELETE CASCADE이므로 부서 D1이 지워질 때 D1을 참조하는 사원 1, 2, 5도 함께 지워진다. 남는 사원은 3(D2), 4(D3)로 2명이다. RESTRICT였다면 삭제가 거부되어 5명 그대로다.",
+      "table": {
+        "head": [
+          "사번",
+          "부서번호"
+        ],
+        "rows": [
+          [
+            "1",
+            "D1"
+          ],
+          [
+            "2",
+            "D1"
+          ],
+          [
+            "3",
+            "D2"
+          ],
+          [
+            "4",
+            "D3"
+          ],
+          [
+            "5",
+            "D1"
+          ]
+        ]
+      },
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 사원 (\n  사번     INT PRIMARY KEY,\n  부서번호 CHAR(2) REFERENCES 부서(부서번호)\n           ON DELETE CASCADE\n);\n-- 부서 테이블: D1, D2, D3"
+      }
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "q": "부모 행이 삭제되면 그 행을 참조하던 자식 행의 외래키 값을 NULL로 바꾸는 옵션은?",
+      "choices": [
+        "ON DELETE RESTRICT",
+        "ON DELETE NO ACTION",
+        "ON DELETE SET NULL",
+        "ON DELETE CASCADE"
+      ],
+      "answer": 3,
+      "explain": "SET NULL은 자식 행을 남기고 외래키만 NULL로 바꾼다. CASCADE는 자식 행도 함께 지우고, RESTRICT·NO ACTION은 자식 행이 있으면 부모 삭제를 거부한다."
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "q": "빈 테이블 T에 다음 SQL을 차례로 실행했다. 마지막에 T에 남아 있는 행의 수는?",
+      "choices": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "1, 2를 넣고 s1을 만든 뒤 3, 4를 넣었다. ROLLBACK TO s1은 s1 이후의 3, 4만 취소한다(s2도 함께 사라짐). 이어서 5를 넣고 COMMIT하므로 1, 2, 5의 3행이 남는다.",
+      "code": {
+        "lang": "sql",
+        "src": "INSERT INTO T VALUES (1);\nINSERT INTO T VALUES (2);\nSAVEPOINT s1;\nINSERT INTO T VALUES (3);\nSAVEPOINT s2;\nINSERT INTO T VALUES (4);\nROLLBACK TO s1;\nINSERT INTO T VALUES (5);\nCOMMIT;"
+      }
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "q": "아래 테이블에 ('20001', 'DB', 90) 행이 이미 있다. 다음 중 실패하는 INSERT 문은?",
+      "choices": [
+        "INSERT INTO 수강 VALUES ('20001', 'DB', 80);",
+        "INSERT INTO 수강 VALUES ('20001', 'OS', 100);",
+        "INSERT INTO 수강 (학번, 과목) VALUES ('20002', 'DB');",
+        "INSERT INTO 수강 VALUES ('20003', '네트워크', 0);"
+      ],
+      "answer": 1,
+      "explain": "기본키가 (학번, 과목) 조합이므로 ('20001', 'DB')가 다시 들어가면 기본키 중복으로 실패한다. ('20001', 'OS')는 조합이 다르고, 점수를 빼면 DEFAULT 0이 들어가며, 0과 100은 CHECK 범위(0~100) 안이다.",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 수강 (\n  학번 CHAR(5)     NOT NULL,\n  과목 VARCHAR(20) NOT NULL,\n  점수 INT DEFAULT 0 CHECK (점수 BETWEEN 0 AND 100),\n  PRIMARY KEY (학번, 과목)\n);"
+      }
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "q": "트랜잭션의 ACID 성질 중 '트랜잭션의 연산은 모두 반영되거나 전혀 반영되지 않아야 한다'에 해당하는 것은?",
+      "choices": [
+        "일관성",
+        "독립성",
+        "지속성",
+        "원자성"
+      ],
+      "answer": 4,
+      "explain": "All or Nothing은 원자성(Atomicity)이다. 일관성은 실행 전후 DB가 일관된 상태, 독립성은 동시에 실행되는 트랜잭션끼리 간섭하지 않음, 지속성은 완료된 결과가 영구히 남는 성질이다."
+    },
+    {
+      "id": "q8",
+      "type": "choice",
+      "q": "트랜잭션의 마지막 연산까지 실행을 마쳤지만 아직 COMMIT하지 않은 상태는?",
+      "choices": [
+        "완료",
+        "철회",
+        "부분 완료",
+        "활동"
+      ],
+      "answer": 3,
+      "explain": "부분 완료(Partially Committed)는 연산은 다 끝났지만 확정 전인 상태다. 활동은 실행 중, 완료는 COMMIT 후, 철회는 ROLLBACK으로 되돌린 상태다."
+    },
+    {
+      "id": "q9",
+      "type": "choice",
+      "q": "트랜잭션 상태 전이로 옳지 않은 것은?",
+      "choices": [
+        "실패 → 철회",
+        "완료 → 철회",
+        "활동 → 부분 완료",
+        "부분 완료 → 실패"
+      ],
+      "answer": 2,
+      "explain": "완료(Committed)된 트랜잭션은 확정되었으므로 철회로 갈 수 없다. 철회는 실패한 트랜잭션을 ROLLBACK했을 때 간다. 부분 완료에서도 실패로 갈 수 있다."
+    },
+    {
+      "id": "q10",
+      "type": "choice",
+      "q": "DROP TABLE 학과 RESTRICT; 에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "학과 테이블을 참조하는 제약조건이나 뷰가 있으면 삭제를 거부한다.",
+        "학과 테이블을 참조하는 객체까지 모두 함께 삭제한다.",
+        "학과 테이블의 행만 지우고 구조는 남긴다.",
+        "학과 테이블의 열 하나를 삭제한다."
+      ],
+      "answer": 1,
+      "explain": "RESTRICT는 다른 객체가 참조하고 있으면 삭제를 거부한다. 함께 지우는 것은 CASCADE, 행만 지우고 구조를 남기는 것은 TRUNCATE, 열 삭제는 ALTER TABLE … DROP COLUMN이다."
+    },
+    {
+      "id": "q11",
+      "type": "choice",
+      "q": "DELETE, TRUNCATE, DROP에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "DELETE는 DML이며 트랜잭션 안에서 ROLLBACK할 수 있다.",
+        "DROP은 테이블 구조와 데이터를 모두 없앤다.",
+        "TRUNCATE는 모든 행을 지우지만 테이블 구조는 남긴다.",
+        "TRUNCATE는 WHERE 조건으로 일부 행만 지울 수 있다."
+      ],
+      "answer": 4,
+      "explain": "TRUNCATE는 WHERE를 쓸 수 없고 항상 모든 행을 지운다. 일부 행만 지우려면 DELETE … WHERE를 쓴다. 나머지 설명은 맞다."
+    },
+    {
+      "id": "q12",
+      "type": "choice",
+      "q": "학생 테이블에 연락처 열을 새로 추가하는 SQL로 옳은 것은?",
+      "choices": [
+        "INSERT INTO 학생 COLUMN 연락처 VARCHAR(20);",
+        "CREATE TABLE 학생 ADD 연락처 VARCHAR(20);",
+        "ALTER TABLE 학생 ADD 연락처 VARCHAR(20);",
+        "UPDATE TABLE 학생 ADD 연락처 VARCHAR(20);"
+      ],
+      "answer": 3,
+      "explain": "테이블 구조 변경은 DDL인 ALTER TABLE을 쓰고, 열 추가는 ADD다. UPDATE·INSERT는 데이터를 다루는 DML이고, CREATE TABLE은 새 테이블을 만든다."
+    },
+    {
+      "id": "q13",
+      "type": "choice",
+      "q": "데이터 사전에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "사용자도 SELECT 문으로 조회할 수 있다.",
+        "사용자가 UPDATE 문으로 내용을 직접 고쳐 구조를 바꾼다.",
+        "테이블, 열, 제약조건, 권한 같은 메타데이터를 저장한다.",
+        "DDL을 실행하면 DBMS가 자동으로 갱신한다."
+      ],
+      "answer": 2,
+      "explain": "데이터 사전은 DBMS가 관리하며 사용자는 SELECT로 조회만 한다. 구조를 바꾸려면 DDL을 실행하고, 그 결과를 DBMS가 데이터 사전에 반영한다."
+    },
+    {
+      "id": "q14",
+      "type": "ox",
+      "q": "트랜잭션의 독립성(격리성)은 주로 회복 기법으로 보장한다.",
+      "answer": "X",
+      "explain": "독립성은 동시에 실행되는 트랜잭션끼리 간섭하지 않게 하는 성질로 동시성 제어(로킹 등)가 담당한다. 회복 기법은 원자성과 지속성을 보장한다."
+    },
+    {
+      "id": "q15",
+      "type": "short",
+      "q": "트랜잭션 중간에 저장점을 만들어, 이후 ROLLBACK할 때 그 지점까지만 되돌릴 수 있게 하는 TCL 명령은?",
+      "answer": [
+        "SAVEPOINT",
+        "세이브포인트"
+      ],
+      "explain": "SAVEPOINT 이름으로 저장점을 만들고 ROLLBACK TO 이름으로 그 이후 변경만 취소한다."
+    }
+  ]
+}

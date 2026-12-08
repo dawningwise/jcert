@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정보처리기사 필기 노트</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="정보처리기사 필기 대비 개념 정리, 확인문제, 과목별 모의고사, 오답노트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="정처기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#home" class="brand">정처기 필기 노트</a>
+  <span id="who"></span>
+</header>
+<main id="view"><p class="loading">불러오는 중…</p></main>
+<nav class="tabs" aria-label="메뉴">
+  <a href="#home" data-t="home">홈</a>
+  <a href="#study" data-t="study">학습</a>
+  <a href="#exams" data-t="exams">모의고사</a>
+  <a href="#wrong" data-t="wrong">오답노트</a>
+</nav>
+<dialog id="termDlg" class="sheet" aria-labelledby="termTitle" tabindex="-1"><div id="termBody"></div></dialog>
+<dialog id="figDlg" class="figview" aria-label="그림 크게 보기">
+  <div class="fv-bar"><span>두 손가락·두 번 톡으로 확대</span><b id="fvPct">100%</b>
+    <button type="button" data-fv="out" aria-label="축소">−</button><button type="button" data-fv="in" aria-label="확대">+</button>
+    <button type="button" class="x" data-fv="close" aria-label="닫기">✕</button></div>
+  <div id="fvStage" tabindex="-1" autofocus><div id="fvBox" class="fig"></div></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

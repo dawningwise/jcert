@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="E-R 다이어그램 예: 학생 개체(사각형)와 과목 개체가 수강 관계(마름모)로 N 대 M 연결되고, 학번·이름·과목코드·과목명·성적 속성(타원)이 붙어 있다. 기본키 속성 학번과 과목코드는 밑줄로 표시한다.">
+  <line x1="40" y1="74" x2="50" y2="120"/>
+  <line x1="102" y1="74" x2="80" y2="120"/>
+  <line x1="306" y1="74" x2="345" y2="120"/>
+  <line x1="378" y1="74" x2="375" y2="120"/>
+  <line x1="100" y1="140" x2="165" y2="140"/>
+  <line x1="255" y1="140" x2="320" y2="140"/>
+  <line x1="210" y1="168" x2="210" y2="198"/>
+  <rect class="f1" x="20" y="120" width="80" height="40" rx="2"/>
+  <text class="tb" x="60" y="145" text-anchor="middle">학생</text>
+  <rect class="f1" x="320" y="120" width="80" height="40" rx="2"/>
+  <text class="tb" x="360" y="145" text-anchor="middle">과목</text>
+  <polygon class="f2" points="165,140 210,112 255,140 210,168"/>
+  <text class="tb" x="210" y="145" text-anchor="middle">수강</text>
+  <text class="tp" x="132" y="132" text-anchor="middle">N</text>
+  <text class="tp" x="288" y="132" text-anchor="middle">M</text>
+  <ellipse class="f0" cx="36" cy="58" rx="30" ry="16"/>
+  <text x="36" y="63" text-anchor="middle">학번</text>
+  <line x1="21" y1="67" x2="51" y2="67"/>
+  <ellipse class="f0" cx="104" cy="58" rx="30" ry="16"/>
+  <text x="104" y="63" text-anchor="middle">이름</text>
+  <ellipse class="f0" cx="298" cy="58" rx="40" ry="16"/>
+  <text x="298" y="63" text-anchor="middle">과목코드</text>
+  <line x1="268" y1="67" x2="328" y2="67"/>
+  <ellipse class="f0" cx="376" cy="58" rx="32" ry="16"/>
+  <text x="376" y="63" text-anchor="middle">과목명</text>
+  <ellipse class="f0" cx="210" cy="214" rx="30" ry="16"/>
+  <text x="210" y="219" text-anchor="middle">성적</text>
+  <line class="grid" x1="10" y1="246" x2="410" y2="246"/>
+  <rect class="f1" x="12" y="263" width="30" height="20" rx="2"/>
+  <text x="48" y="278">개체</text>
+  <polygon class="f2" points="102,273 118,262 134,273 118,284"/>
+  <text x="140" y="278">관계</text>
+  <ellipse class="f0" cx="200" cy="273" rx="17" ry="11"/>
+  <text x="223" y="278">속성</text>
+  <text x="300" y="278" text-anchor="middle">학번</text>
+  <line x1="285" y1="282" x2="315" y2="282"/>
+  <text class="mut" x="322" y="278">= 기본키</text>
+</svg>
