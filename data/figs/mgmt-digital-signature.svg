@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" role="img" aria-label="전자서명 흐름: 송신자는 메시지 M을 해시해 해시값 h를 얻고 자기 개인키로 서명해 서명 S를 만든 뒤 M과 S를 함께 보낸다. 수신자는 받은 M을 해시해 h1을 얻고, 서명 S를 송신자 공개키로 검증해 h2를 얻어 둘을 비교한다. 같으면 변조가 없고 송신자가 맞다는 뜻으로 무결성, 인증, 부인 방지가 확인된다.">
+  <text class="tb" x="10" y="20">송신자</text>
+  <text class="mut" x="132" y="38" text-anchor="middle">해시</text>
+  <text class="tp" x="287" y="38" text-anchor="middle">개인키로 서명</text>
+  <rect class="f0" x="10" y="44" width="90" height="32" rx="4"/>
+  <text x="55" y="65" text-anchor="middle">메시지 M</text>
+  <rect class="f0" x="165" y="44" width="90" height="32" rx="4"/>
+  <text x="210" y="65" text-anchor="middle">해시값 h</text>
+  <rect class="f2" x="320" y="44" width="90" height="32" rx="4"/>
+  <text class="tb" x="365" y="65" text-anchor="middle">서명 S</text>
+  <line x1="100" y1="60" x2="156" y2="60"/>
+  <polygon class="k-ink" points="164,60 155,55.5 155,64.5"/>
+  <line class="s-pen" x1="255" y1="60" x2="310" y2="60"/>
+  <polygon class="k-pen" points="319,60 309,54.5 309,65.5"/>
+
+  <line class="dash" x1="55" y1="76" x2="55" y2="140"/>
+  <polygon class="k-ink" points="55,149 50.5,139 59.5,139"/>
+  <line class="dash" x1="365" y1="76" x2="365" y2="218"/>
+  <polygon class="k-ink" points="365,227 360.5,217 369.5,217"/>
+  <text class="mut" x="210" y="106" text-anchor="middle">M과 S를 함께 보냄</text>
+
+  <text class="tb" x="64" y="140">수신자</text>
+  <text class="mut" x="132" y="146" text-anchor="middle">해시</text>
+  <rect class="f0" x="10" y="150" width="90" height="32" rx="4"/>
+  <text x="55" y="171" text-anchor="middle">메시지 M</text>
+  <rect class="f0" x="165" y="150" width="90" height="32" rx="4"/>
+  <text x="210" y="171" text-anchor="middle">해시값 h1</text>
+  <line x1="100" y1="166" x2="156" y2="166"/>
+  <polygon class="k-ink" points="164,166 155,161.5 155,170.5"/>
+
+  <line class="thin" x1="210" y1="182" x2="210" y2="194"/>
+  <text class="tb" x="210" y="210" text-anchor="middle">비교</text>
+  <line class="thin" x1="210" y1="216" x2="210" y2="228"/>
+
+  <rect class="f2" x="320" y="228" width="90" height="32" rx="4"/>
+  <text class="tb" x="365" y="249" text-anchor="middle">서명 S</text>
+  <rect class="f0" x="165" y="228" width="90" height="32" rx="4"/>
+  <text x="210" y="249" text-anchor="middle">해시값 h2</text>
+  <line class="s-pen" x1="320" y1="244" x2="265" y2="244"/>
+  <polygon class="k-pen" points="256,244 266,238.5 266,249.5"/>
+  <text class="tp" x="287" y="282" text-anchor="middle">송신자 공개키로 검증</text>
+
+  <rect class="f1" x="10" y="294" width="400" height="50" rx="6"/>
+  <text class="tb" x="210" y="315" text-anchor="middle">h1 = h2 이면 검증 성공</text>
+  <text class="tp" x="210" y="335" text-anchor="middle">무결성 · 인증 · 부인 방지 확인</text>
+</svg>

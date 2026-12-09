@@ -158,7 +158,9 @@ function termRe(g, uid) {
 function linkTerms(html, g, uid, used = new Set()) {
   const re = g && termRe(g, uid);
   if (!re) return html;
-  return html.split(/(<[^>]+>)/).map((part, i) => i % 2 ? part : part.replace(re, w => {
+  const AN = /[A-Za-z0-9]/; // 'SOA'가 'SOAP' 안에서 걸리지 않게: 영문·숫자 끝은 앞뒤도 영문·숫자가 아니어야 함
+  return html.split(/(<[^>]+>)/).map((part, i) => i % 2 ? part : part.replace(re, (w, at, s) => {
+    if ((AN.test(w[0]) && AN.test(s[at - 1] || '')) || (AN.test(w.at(-1)) && AN.test(s[at + w.length] || ''))) return w;
     const id = g.bySurface.get(w);
     if (used.has(id)) return w;
     used.add(id);

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 232" role="img" aria-label="RAID 0, 1, 5의 디스크 배치. RAID 0은 디스크 2개에 A1·A3·A5와 A2·A4·A6처럼 블록을 번갈아 나눠 쓰고 사용 용량은 N, 견디는 고장은 없다. RAID 1은 두 디스크에 A1·A2·A3을 똑같이 복사해 용량은 N÷2, 1개 고장을 견딘다. RAID 5는 디스크 3개에 데이터 블록과 패리티 P를 줄마다 다른 디스크에 돌아가며 두어 용량은 N−1, 1개 고장을 견딘다.">
+  <text class="tl" x="70" y="22" text-anchor="middle">RAID 0</text>
+  <text class="mut" x="70" y="44" text-anchor="middle">스트라이핑</text>
+  <rect class="f0" x="8.0" y="58" width="58.0" height="122" rx="8"/>
+  <rect class="f1" x="13.0" y="66" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="37.0" y="86" text-anchor="middle">A1</text>
+  <rect class="f1" x="13.0" y="104" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="37.0" y="124" text-anchor="middle">A3</text>
+  <rect class="f1" x="13.0" y="142" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="37.0" y="162" text-anchor="middle">A5</text>
+  <rect class="f0" x="74.0" y="58" width="58.0" height="122" rx="8"/>
+  <rect class="f1" x="79.0" y="66" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="103.0" y="86" text-anchor="middle">A2</text>
+  <rect class="f1" x="79.0" y="104" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="103.0" y="124" text-anchor="middle">A4</text>
+  <rect class="f1" x="79.0" y="142" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="103.0" y="162" text-anchor="middle">A6</text>
+  <text class="tp" x="70" y="206" text-anchor="middle">용량 N</text>
+  <text class="mut" x="70" y="228" text-anchor="middle">고장 허용 0</text>
+  <text class="tl" x="210" y="22" text-anchor="middle">RAID 1</text>
+  <text class="mut" x="210" y="44" text-anchor="middle">미러링</text>
+  <rect class="f0" x="148.0" y="58" width="58.0" height="122" rx="8"/>
+  <rect class="f1" x="153.0" y="66" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="177.0" y="86" text-anchor="middle">A1</text>
+  <rect class="f1" x="153.0" y="104" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="177.0" y="124" text-anchor="middle">A2</text>
+  <rect class="f1" x="153.0" y="142" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="177.0" y="162" text-anchor="middle">A3</text>
+  <rect class="f0" x="214.0" y="58" width="58.0" height="122" rx="8"/>
+  <rect class="f1" x="219.0" y="66" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="243.0" y="86" text-anchor="middle">A1</text>
+  <rect class="f1" x="219.0" y="104" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="243.0" y="124" text-anchor="middle">A2</text>
+  <rect class="f1" x="219.0" y="142" width="48.0" height="30" rx="4"/>
+  <text class="tb" x="243.0" y="162" text-anchor="middle">A3</text>
+  <text class="tp" x="210" y="206" text-anchor="middle">용량 N÷2</text>
+  <text class="mut" x="210" y="228" text-anchor="middle">고장 허용 1</text>
+  <text class="tl" x="350" y="22" text-anchor="middle">RAID 5</text>
+  <text class="mut" x="350" y="44" text-anchor="middle">분산 패리티</text>
+  <rect class="f0" x="288.0" y="58" width="36.0" height="122" rx="8"/>
+  <rect class="f1" x="293.0" y="66" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="306.0" y="86" text-anchor="middle">A1</text>
+  <rect class="f1" x="293.0" y="104" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="306.0" y="124" text-anchor="middle">B1</text>
+  <rect class="f3" x="293.0" y="142" width="26.0" height="30" rx="4"/>
+  <text class="tr" x="306.0" y="162" text-anchor="middle">Pc</text>
+  <rect class="f0" x="332.0" y="58" width="36.0" height="122" rx="8"/>
+  <rect class="f1" x="337.0" y="66" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="350.0" y="86" text-anchor="middle">A2</text>
+  <rect class="f3" x="337.0" y="104" width="26.0" height="30" rx="4"/>
+  <text class="tr" x="350.0" y="124" text-anchor="middle">Pb</text>
+  <rect class="f1" x="337.0" y="142" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="350.0" y="162" text-anchor="middle">C1</text>
+  <rect class="f0" x="376.0" y="58" width="36.0" height="122" rx="8"/>
+  <rect class="f3" x="381.0" y="66" width="26.0" height="30" rx="4"/>
+  <text class="tr" x="394.0" y="86" text-anchor="middle">Pa</text>
+  <rect class="f1" x="381.0" y="104" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="394.0" y="124" text-anchor="middle">B2</text>
+  <rect class="f1" x="381.0" y="142" width="26.0" height="30" rx="4"/>
+  <text class="tb" x="394.0" y="162" text-anchor="middle">C2</text>
+  <text class="tp" x="350" y="206" text-anchor="middle">용량 N−1</text>
+  <text class="mut" x="350" y="228" text-anchor="middle">고장 허용 1</text>
+</svg>

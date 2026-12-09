@@ -1132,6 +1132,122 @@
     "DB서버",
     "패키지"
    ]
+  },
+  {
+   "id": "mgmt-network-trends",
+   "subject": "mgmt",
+   "major": 1,
+   "title": "네트워크 신기술과 네트워크 장비",
+   "file": "data/units/mgmt/network-trends.json",
+   "covers": [
+    "IT 신기술 및 네트워크 장비 트렌드 정보",
+    "네트워크 장비(라우터, 백본스위치 등)"
+   ]
+  },
+  {
+   "id": "mgmt-sw-trends",
+   "subject": "mgmt",
+   "major": 1,
+   "title": "SW 신기술 트렌드와 개발보안 정책",
+   "file": "data/units/mgmt/sw-trends.json",
+   "covers": [
+    "IT 신기술 및 SW 개발 트렌드 정보",
+    "SW개발보안 정책"
+   ]
+  },
+  {
+   "id": "mgmt-hw-trends",
+   "subject": "mgmt",
+   "major": 1,
+   "title": "서버 장비: 스토리지·RAID·고가용성·가상화",
+   "file": "data/units/mgmt/hw-trends.json",
+   "covers": [
+    "IT 신기술 및 서버장비 트렌드 정보",
+    "서버장비 운영(Secure-OS, 운영체제, NAS, DAS, SAN, 고가용성 등)"
+   ]
+  },
+  {
+   "id": "mgmt-db-trends",
+   "subject": "mgmt",
+   "major": 1,
+   "title": "DB 신기술: 빅데이터·NoSQL·데이터 표준화",
+   "file": "data/units/mgmt/db-trends.json",
+   "covers": [
+    "IT 신기술 및 데이터베이스 기술 트렌드 정보",
+    "데이터베이스 관리기능",
+    "데이터베이스 표준화"
+   ]
+  },
+  {
+   "id": "mgmt-secure-sdlc",
+   "subject": "mgmt",
+   "major": 2,
+   "title": "Secure SDLC와 보안 기능·세션 통제",
+   "file": "data/units/mgmt/secure-sdlc.json",
+   "covers": [
+    "Secure SDLC",
+    "보안기능(인증, 접근제어, 기밀성, 권한 관리 등)",
+    "세션통제"
+   ]
+  },
+  {
+   "id": "mgmt-secure-weakness",
+   "subject": "mgmt",
+   "major": 2,
+   "title": "보안 약점: 입력 검증·에러 처리·코드 오류·캡슐화·API 오용",
+   "file": "data/units/mgmt/secure-weakness.json",
+   "covers": [
+    "입력데이터 검증 및 표현",
+    "에러처리",
+    "코드오류",
+    "캡슐화",
+    "API 오용"
+   ]
+  },
+  {
+   "id": "mgmt-crypto",
+   "subject": "mgmt",
+   "major": 2,
+   "title": "암호 알고리즘: 대칭·비대칭·해시·PKI",
+   "file": "data/units/mgmt/crypto.json",
+   "covers": [
+    "암호 알고리즘"
+   ]
+  },
+  {
+   "id": "mgmt-attacks",
+   "subject": "mgmt",
+   "major": 3,
+   "title": "서비스 공격 유형: DoS·스푸핑·악성코드·사회공학",
+   "file": "data/units/mgmt/attacks.json",
+   "covers": [
+    "서비스 공격 유형"
+   ]
+  },
+  {
+   "id": "mgmt-server-security",
+   "subject": "mgmt",
+   "major": 3,
+   "title": "서버 인증·접근통제·보안 아키텍처·프레임워크",
+   "file": "data/units/mgmt/server-security.json",
+   "covers": [
+    "서버 인증",
+    "서버 접근통제",
+    "보안 아키텍처",
+    "보안 프레임워크"
+   ]
+  },
+  {
+   "id": "mgmt-security-ops",
+   "subject": "mgmt",
+   "major": 3,
+   "title": "로그 분석·보안 솔루션·취약점 분석",
+   "file": "data/units/mgmt/security-ops.json",
+   "covers": [
+    "로그 분석",
+    "보안 솔루션",
+    "취약점 분석"
+   ]
   }
  ],
  "glossaries": [
@@ -1146,6 +1262,10 @@
   {
    "subject": "lang",
    "file": "data/terms/lang.json"
+  },
+  {
+   "subject": "mgmt",
+   "file": "data/terms/mgmt.json"
   }
  ]
 }
