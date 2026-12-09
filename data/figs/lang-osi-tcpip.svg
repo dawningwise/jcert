@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 298" role="img" aria-label="OSI 7계층과 TCP/IP 4계층 대응: OSI 응용·표현·세션 계층은 TCP/IP 응용 계층, 전송은 전송, 네트워크는 인터넷 계층, 데이터 링크·물리는 네트워크 액세스 계층에 대응한다. 계층별 PDU는 응용·표현·세션이 데이터, 전송 세그먼트, 네트워크 패킷, 데이터 링크 프레임, 물리 비트이고, 대표 장비는 응용 계층 게이트웨이, 전송 L4 스위치, 네트워크 라우터, 데이터 링크 브리지와 스위치, 물리 리피터와 허브다.">
+  <text class="mut" x="70" y="20" text-anchor="middle">OSI 7계층</text>
+  <text class="mut" x="192" y="20" text-anchor="middle">TCP/IP</text>
+  <text class="mut" x="285" y="20" text-anchor="middle">PDU</text>
+  <text class="mut" x="383" y="20" text-anchor="middle">대표 장비</text>
+  <rect class="f0" x="4" y="30" width="132" height="34" rx="4"/>
+  <text x="70" y="52" text-anchor="middle">7 응용</text>
+  <rect class="f0" x="4" y="68" width="132" height="34" rx="4"/>
+  <text x="70" y="90" text-anchor="middle">6 표현</text>
+  <rect class="f0" x="4" y="106" width="132" height="34" rx="4"/>
+  <text x="70" y="128" text-anchor="middle">5 세션</text>
+  <rect class="f0" x="4" y="144" width="132" height="34" rx="4"/>
+  <text x="70" y="166" text-anchor="middle">4 전송</text>
+  <rect class="f0" x="4" y="182" width="132" height="34" rx="4"/>
+  <text x="70" y="204" text-anchor="middle">3 네트워크</text>
+  <rect class="f0" x="4" y="220" width="132" height="34" rx="4"/>
+  <text x="70" y="242" text-anchor="middle">2 데이터 링크</text>
+  <rect class="f0" x="4" y="258" width="132" height="34" rx="4"/>
+  <text x="70" y="280" text-anchor="middle">1 물리</text>
+  <rect class="f1" x="144" y="30" width="96" height="110" rx="4"/>
+  <text class="tb" x="192" y="90" text-anchor="middle">응용</text>
+  <rect class="f1" x="144" y="144" width="96" height="34" rx="4"/>
+  <text class="tb" x="192" y="166" text-anchor="middle">전송</text>
+  <rect class="f1" x="144" y="182" width="96" height="34" rx="4"/>
+  <text class="tb" x="192" y="204" text-anchor="middle">인터넷</text>
+  <rect class="f1" x="144" y="220" width="96" height="72" rx="4"/>
+  <text class="tb" x="192" y="252" text-anchor="middle">네트워크</text>
+  <text class="tb" x="192" y="271" text-anchor="middle">액세스</text>
+  <line class="grid" x1="248" y1="30" x2="248" y2="292"/>
+  <text class="tp" x="285" y="90" text-anchor="middle">데이터</text>
+  <text x="383" y="90" text-anchor="middle">게이트웨이</text>
+  <line class="grid" x1="252" y1="142" x2="436" y2="142"/>
+  <text class="tp" x="285" y="166" text-anchor="middle">세그먼트</text>
+  <text x="383" y="166" text-anchor="middle">L4 스위치</text>
+  <line class="grid" x1="252" y1="180" x2="436" y2="180"/>
+  <text class="tp" x="285" y="204" text-anchor="middle">패킷</text>
+  <text x="383" y="204" text-anchor="middle">라우터</text>
+  <line class="grid" x1="252" y1="218" x2="436" y2="218"/>
+  <text class="tp" x="285" y="242" text-anchor="middle">프레임</text>
+  <text x="383" y="242" text-anchor="middle">브리지·스위치</text>
+  <line class="grid" x1="252" y1="256" x2="436" y2="256"/>
+  <text class="tp" x="285" y="280" text-anchor="middle">비트</text>
+  <text x="383" y="280" text-anchor="middle">리피터·허브</text>
+</svg>

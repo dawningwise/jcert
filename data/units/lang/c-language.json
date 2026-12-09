@@ -1,0 +1,576 @@
+{
+ "id": "lang-c-language",
+ "summary": "**절차적 프로그래밍 언어**는 명령을 정해진 순서대로 실행하고, 반복되는 처리를 함수로 묶어 프로그램을 만든다. 대표 언어인 C로 제어문(switch의 **fall-through** 포함), 배열과 문자열(**널 문자**), **포인터**와 배열의 관계, **구조체**, 함수 호출 방식(**값에 의한 호출**·**주소에 의한 호출**), **재귀 함수**를 익혀 코드의 실행 결과를 한 줄씩 따라갈 수 있어야 한다.",
+ "cards": [
+  {
+   "title": "절차적 프로그래밍 언어",
+   "map": {
+    "label": "절차적 언어",
+    "leaves": [
+     "명령을 **순서대로** 실행, 함수(프로시저) 단위",
+     "데이터와 처리가 **분리**",
+     "C · ALGOL · COBOL · FORTRAN · BASIC · Pascal"
+    ]
+   },
+   "body": [
+    "**절차적 프로그래밍 언어**(Procedural Programming Language)는 '무엇을 어떤 순서로 할지'를 명령의 흐름으로 적어 프로그램을 만든다. 반복되는 처리는 함수(프로시저, 서브루틴)로 묶어 호출하고, 순차·선택·반복 세 가지 제어 구조로 흐름을 표현하는 구조적 프로그래밍을 따른다.",
+    "장점은 흐름을 위에서 아래로 따라가기 쉽고 실행이 빠르다는 것이다. 반면 데이터와 그 데이터를 처리하는 함수가 분리되어 있어, 프로그램이 커지면 어느 함수가 어떤 데이터를 바꾸는지 관리하기 어렵고 재사용·유지보수가 객체지향보다 불리하다."
+   ],
+   "table": {
+    "head": [
+     "언어",
+     "개발 (연도)",
+     "특징"
+    ],
+    "rows": [
+     [
+      "FORTRAN",
+      "IBM 존 배커스 팀 (1957)",
+      "과학·공학 계산용. 최초의 고급 언어로 꼽힌다"
+     ],
+     [
+      "COBOL",
+      "CODASYL 위원회 (1959)",
+      "사무·경영 자료 처리용. 영어 문장에 가까운 문법"
+     ],
+     [
+      "ALGOL",
+      "국제 위원회 (1958~1960)",
+      "알고리즘 기술용. 블록 구조를 도입해 Pascal·C에 영향"
+     ],
+     [
+      "BASIC",
+      "다트머스 대학 (1964)",
+      "초보자 교육용. 배우기 쉬운 대화형 언어"
+     ],
+     [
+      "Pascal",
+      "니클라우스 비르트 (1970)",
+      "구조적 프로그래밍 교육용"
+     ],
+     [
+      "C",
+      "벨 연구소 데니스 리치 (1972)",
+      "UNIX 개발에 쓰인 시스템 프로그래밍 언어. 포인터로 메모리를 직접 다룬다"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "제어문: 선택과 반복",
+   "map": {
+    "label": "제어문",
+    "leaves": [
+     "switch: break 없으면 **아래 case로 계속**",
+     "do-while: **최소 1번** 실행",
+     "break는 탈출, continue는 다음 반복으로"
+    ]
+   },
+   "body": [
+    "선택문 if는 조건이 참일 때 실행하고, switch는 식의 값과 같은 case로 이동해 그 아래 문장을 실행한다. switch는 break를 만날 때까지 다음 case의 문장도 이어서 실행하는데, 이것을 **fall-through**라 한다. 맞는 case가 없으면 default로 간다.",
+    "for(초기식; 조건식; 증감식)와 while은 조건을 먼저 검사하므로 한 번도 실행되지 않을 수 있다. do-while은 본문을 먼저 실행한 뒤 조건을 검사해 **최소 1번** 실행한다. break는 가장 가까운 반복문이나 switch를 빠져나가고, continue는 남은 본문을 건너뛰고 다음 반복(for는 증감식)으로 넘어간다."
+   ],
+   "code": [
+    {
+     "lang": "c",
+     "src": "int n = 2;\nswitch (n) {\n    case 1: printf(\"A\");\n    case 2: printf(\"B\");   // 여기서 시작\n    case 3: printf(\"C\");   // break 없어 계속\n        break;             // 여기서 탈출\n    default: printf(\"D\");\n}\nprintf(\"\\n\");              // 출력: BC"
+    },
+    {
+     "lang": "c",
+     "src": "int i = 10;\ndo {\n    printf(\"%d \", i);      // 조건이 거짓이어도 1번\n} while (i < 5);\nfor (i = 1; i <= 5; i++) {\n    if (i == 2) continue;  // 2는 건너뜀\n    if (i == 4) break;     // 4에서 반복 종료\n    printf(\"%d \", i);\n}\nprintf(\"\\n\");              // 출력: 10 1 3"
+    }
+   ]
+  },
+  {
+   "title": "배열",
+   "map": {
+    "label": "배열",
+    "leaves": [
+     "인덱스는 **0부터**, 크기 n이면 0 ~ n-1",
+     "초기값이 모자라면 나머지는 **0**",
+     "2차원은 **행 우선**으로 이어서 저장"
+    ]
+   },
+   "body": [
+    "**배열**(Array)은 같은 타입의 자료를 연속된 메모리에 차례로 저장하고 인덱스로 접근하는 구조다. int a[5];는 a[0]부터 a[4]까지 5칸이다.",
+    "선언할 때 초기값을 일부만 주면 나머지 원소는 0이 된다. 크기를 비우고 초기값을 주면(int b[] = {4, 5, 6};) 초기값 개수가 크기가 된다. 초기값 없이 선언한 지역 배열에는 쓰레기값이 들어 있다.",
+    "2차원 배열 int m[2][3]은 2행 3열이며, 메모리에는 m[0][0], m[0][1], m[0][2], m[1][0] … 처럼 행 단위로 이어 저장된다(행 우선). 원소 개수는 sizeof(배열) / sizeof(원소 하나)로 구한다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "int a[5] = {1, 2};     // 1 2 0 0 0\nint b[] = {4, 5, 6};   // 크기 3\nint m[2][3] = {{1, 2, 3}, {4}};\n// m의 1행: 4 0 0\nprintf(\"%d %d %d\\n\", a[4], m[1][0], m[1][2]);\n// 0 4 0\nint n = sizeof(b) / sizeof(b[0]);\nprintf(\"%d\\n\", n);     // 3"
+   }
+  },
+  {
+   "title": "문자열과 string.h",
+   "map": {
+    "label": "문자열",
+    "leaves": [
+     "문자열 끝에 **널 문자** '\\0'",
+     "\"abc\"는 **4바이트**, strlen은 3",
+     "strcmp: 같으면 **0**"
+    ]
+   },
+   "body": [
+    "C에는 문자열 타입이 따로 없어 char 배열에 문자를 담고, 끝에 **널 문자**('\\0', 값 0)를 붙여 문자열이 끝났음을 표시한다. 그래서 \"abc\"를 담으려면 4바이트가 필요하다. char s[] = \"abc\";에서 sizeof(s)는 4, strlen(s)는 3이다.",
+    "문자열을 다루는 함수는 <string.h>에 있다."
+   ],
+   "table": {
+    "head": [
+     "함수",
+     "하는 일"
+    ],
+    "rows": [
+     [
+      "strlen(s)",
+      "널 문자를 뺀 문자열 길이"
+     ],
+     [
+      "strcpy(d, s)",
+      "s를 d에 복사한다 (d의 내용은 덮어씀)"
+     ],
+     [
+      "strcat(d, s)",
+      "d의 끝에 s를 이어 붙인다"
+     ],
+     [
+      "strcmp(a, b)",
+      "같으면 **0**, a가 사전 순으로 앞이면 음수, 뒤면 양수"
+     ]
+    ]
+   },
+   "code": {
+    "lang": "c",
+    "src": "char s[10] = \"cat\";\nchar t[] = \"dog\";        // 크기 4 ('\\0' 포함)\nprintf(\"%d \", (int)strlen(s));\nprintf(\"%d\\n\", (int)sizeof(t));   // 3 4\nstrcat(s, t);            // s = \"catdog\"\nprintf(\"%s %d\\n\", s, strcmp(s, \"catdog\"));\n// catdog 0\nstrcpy(s, \"hi\");\nprintf(\"%s\\n\", s);       // hi"
+   },
+   "after": [
+    "배열 이름에는 = 로 문자열을 대입할 수 없다(s = \"hi\";는 오류). 대신 strcpy를 쓴다. strcpy·strcat은 받는 배열이 널 문자까지 담을 만큼 커야 한다."
+   ]
+  },
+  {
+   "title": "포인터와 배열",
+   "map": {
+    "label": "포인터",
+    "leaves": [
+     "&변수 = 주소, *포인터 = 그 주소의 값",
+     "p + 1은 **타입 크기만큼** 이동",
+     "**a[i] == *(a + i)**",
+     "배열 이름 = 첫 원소 주소 (바꿀 수 없음)"
+    ]
+   },
+   "body": [
+    "**포인터**(Pointer)는 다른 변수의 메모리 주소를 저장하는 변수다. int *p = &x;에서 & 는 주소 연산자로 x의 주소를 구하고, *p는 역참조(간접 참조)로 p가 가리키는 곳의 값, 곧 x를 뜻한다.",
+    "포인터에 정수를 더하면 가리키는 타입의 크기만큼 주소가 움직인다. int(4바이트) 포인터에 1을 더하면 주소가 4 늘어 다음 원소를 가리킨다.",
+    "배열 이름은 첫 원소의 주소(&a[0])로 쓰인다. 그래서 a[i]와 *(a + i)는 같은 원소이고, p = a이면 p[i]도 같다. 단 배열 이름은 상수라 a++ 처럼 바꿀 수 없다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "int a[4] = {10, 20, 30, 40};\nint *p = a;               // p = &a[0]\nprintf(\"%d \", *(p + 2));  // 30\nprintf(\"%d\\n\", p[1]);     // 20\n*p = 15;                  // a[0]을 15로\np += 3;                   // int 3칸 이동\nprintf(\"%d %d\\n\", *p, a[0]);   // 40 15\nint x = 7, *q = &x;\n*q = *q + 1;              // x를 바꿈\nprintf(\"%d\\n\", x);        // 8"
+   }
+  },
+  {
+   "title": "포인터 배열·배열 포인터·이중 포인터",
+   "map": {
+    "label": "포인터 응용",
+    "leaves": [
+     "int *p[3]: **포인터 배열** (포인터 3개)",
+     "int (*p)[3]: **배열 포인터** (한 행을 가리킴)",
+     "int **pp: **이중 포인터** (포인터의 주소)"
+    ]
+   },
+   "body": [
+    "선언을 읽을 때 [ ] 가 * 보다 먼저 묶인다. 괄호로 * 를 먼저 묶으면 '포인터'가 중심이 된다."
+   ],
+   "table": {
+    "head": [
+     "선언",
+     "이름",
+     "뜻"
+    ],
+    "rows": [
+     [
+      "int *p[3]",
+      "포인터 배열",
+      "int 포인터 3개를 원소로 가진 배열"
+     ],
+     [
+      "int (*p)[3]",
+      "배열 포인터",
+      "int 3개짜리 배열(2차원 배열의 한 행)을 가리키는 포인터. p + 1은 한 행(12바이트)만큼 이동"
+     ],
+     [
+      "int **pp",
+      "이중 포인터",
+      "포인터 변수의 주소를 담는 포인터. *pp는 포인터, **pp는 최종 값"
+     ]
+    ]
+   },
+   "code": {
+    "lang": "c",
+    "src": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint (*rp)[3] = m;          // 배열 포인터\nprintf(\"%d \", rp[1][2]);   // 6\nprintf(\"%d\\n\", *(*(rp + 1) + 0));   // 4\n\nint x = 1, y = 2;\nint *arr[2] = {&x, &y};    // 포인터 배열\nprintf(\"%d\\n\", *arr[1]);   // 2\n\nint *p = &x, **pp = &p;    // 이중 포인터\n**pp = 9;\nprintf(\"%d\\n\", x);         // 9"
+   }
+  },
+  {
+   "title": "구조체",
+   "map": {
+    "label": "구조체",
+    "leaves": [
+     "다른 타입을 묶은 **사용자 정의 타입**",
+     "변수는 **.** 으로 멤버 접근",
+     "포인터는 **->**: p->x == (*p).x"
+    ]
+   },
+   "body": [
+    "**구조체**(Structure)는 서로 다른 타입의 변수(멤버)를 하나로 묶어 새 타입을 만드는 것이다. struct 키워드로 정의하며, 배열과 달리 멤버마다 타입이 달라도 된다. typedef를 쓰면 struct 없이 새 이름만으로 선언할 수 있다.",
+    "구조체 변수는 점 연산자(.)로 멤버에 접근하고, 구조체를 가리키는 포인터는 화살표 연산자(->)로 접근한다. p->x는 (*p).x와 같다. *p.x는 . 이 * 보다 먼저라 *(p.x)가 되어 오류다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "struct Point {\n    int x;\n    int y;\n};\nstruct Point a = {3, 4};\nstruct Point *p = &a;\na.x = 10;                 // 변수는 .\np->y = 20;                // 포인터는 ->\nprintf(\"%d %d\\n\", (*p).x, a.y);   // 10 20"
+   }
+  },
+  {
+   "title": "함수 호출: 값에 의한 호출과 주소에 의한 호출",
+   "map": {
+    "label": "함수 호출",
+    "leaves": [
+     "**값에 의한 호출**: 복사본 전달, 원본 그대로",
+     "**주소에 의한 호출**: 주소 전달, 원본 변경",
+     "swap은 포인터로 넘겨야 바뀜"
+    ]
+   },
+   "body": [
+    "**값에 의한 호출**(Call by Value)은 인수 값을 복사해 매개변수에 넘긴다. 함수 안에서 매개변수를 바꿔도 호출한 쪽의 원래 변수는 그대로다. C의 기본 방식이다.",
+    "**주소에 의한 호출**(Call by Reference, 참조에 의한 호출)은 변수의 주소를 넘겨, 함수가 포인터로 원래 변수를 직접 바꾸게 한다. C는 주소(포인터)를 값으로 복사해 넘기는 방식으로 이 효과를 낸다. 배열을 인수로 넘기면 첫 원소의 주소가 넘어가므로 함수에서 원소를 바꾸면 원본이 바뀐다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid swapV(int a, int b) {\n    int t = a; a = b; b = t;\n}\n\nvoid swapP(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\n\nint main(void) {\n    int x = 1, y = 2;\n    swapV(x, y);\n    printf(\"%d %d\\n\", x, y);   // 1 2\n    swapP(&x, &y);\n    printf(\"%d %d\\n\", x, y);   // 2 1\n    return 0;\n}"
+   }
+  },
+  {
+   "title": "재귀 함수와 static 지역 변수",
+   "map": {
+    "label": "재귀·static",
+    "leaves": [
+     "**재귀 함수**: 자기 자신 호출, **종료 조건** 필수",
+     "팩토리얼 n × f(n-1), 피보나치 f(n-1) + f(n-2)",
+     "재귀 뒤의 출력은 **가장 깊은 호출부터**",
+     "static 지역 변수: 호출 사이에 **값 유지**"
+    ]
+   },
+   "body": [
+    "**재귀 함수**(Recursive Function)는 함수 안에서 자기 자신을 다시 호출하는 함수다. 문제를 같은 꼴의 더 작은 문제로 줄여 풀며, 더 호출하지 않고 값을 돌려주는 **종료 조건**이 반드시 있어야 한다. 없으면 호출이 끝없이 쌓여 스택이 넘친다.",
+    "호출은 차례로 쌓였다가 마지막 호출부터 거꾸로 돌아온다. 그래서 재귀 호출 다음 줄에 있는 printf는 가장 깊은 호출의 것부터 출력된다.",
+    "static 지역 변수는 함수 안에 선언해도 프로그램이 끝날 때까지 유지되며, 초기화는 처음 한 번만 일어난다. 함수가 몇 번 호출됐는지 세는 데 쓴다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint fact(int n) {\n    if (n <= 1) return 1;  // 종료 조건\n    return n * fact(n - 1);\n}\n\nint fib(int n) {\n    if (n <= 1) return n;  // fib(0)=0, fib(1)=1\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", fact(5), fib(7));  // 120 13\n    return 0;\n}"
+   }
+  },
+  {
+   "title": "자주 틀리는 부분: 코드 추적",
+   "kind": "warn",
+   "map": {
+    "label": "헷갈리는 점",
+    "leaves": [
+     "switch는 break까지 **계속 실행**",
+     "*p++ 는 *(p++)",
+     "sizeof는 널 문자 포함, strlen은 제외",
+     "strcmp 같으면 0 (거짓)"
+    ]
+   },
+   "body": [
+    "**fall-through**: case에 break가 없으면 조건과 관계없이 아래 case와 default 문장을 break나 switch 끝까지 모두 실행한다.",
+    "**do-while**: 조건이 처음부터 거짓이어도 본문이 한 번 실행된다.",
+    "**포인터 연산 순서**: *p++ 는 값을 읽은 뒤 포인터를 옮긴다(후위 ++ 가 * 보다 먼저 묶이지만 증가는 나중에 반영). (*p)++ 는 가리키는 값을 1 늘린다. ++*p 는 값을 먼저 늘린다. *p + 1은 값에 1을 더한 것이고, *(p + 1)은 다음 원소다.",
+    "**문자열 크기**: char s[10] = \"hi\";의 sizeof(s)는 배열 크기 10, strlen(s)는 2다. char t[] = \"hi\";의 sizeof(t)는 널 문자를 포함해 3이다.",
+    "**strcmp 결과**: 같으면 0이라 if (strcmp(a, b))는 두 문자열이 '다를 때' 참이다.",
+    "**값 호출과 주소 호출**: int 변수를 그냥 넘기면 원본은 그대로, 주소(&x)나 배열을 넘기면 원본이 바뀐다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "int a[3] = {10, 20, 30};\nint *p = a;\nprintf(\"%d \", *p++);      // 10, p는 a[1]로\nprintf(\"%d \", (*p)++);    // 20, a[1]은 21로\nprintf(\"%d \", *p + 1);    // 22\nprintf(\"%d\\n\", *(p + 1)); // 30"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "choice",
+   "q": "절차적 프로그래밍 언어에 해당하지 않는 것은?",
+   "choices": [
+    "COBOL",
+    "FORTRAN",
+    "Smalltalk",
+    "Pascal"
+   ],
+   "answer": 3,
+   "explain": "Smalltalk는 모든 것을 객체로 다루는 대표적인 객체지향 언어다. COBOL(사무 처리), FORTRAN(과학 계산), Pascal(교육용)은 C·ALGOL·BASIC과 함께 절차적 언어다."
+  },
+  {
+   "id": "q2",
+   "type": "choice",
+   "q": "1950년대 IBM에서 과학·공학 계산용으로 개발되어 최초의 고급 언어로 꼽히는 절차적 언어는?",
+   "choices": [
+    "COBOL",
+    "FORTRAN",
+    "BASIC",
+    "ALGOL"
+   ],
+   "answer": 2,
+   "explain": "FORTRAN(FORmula TRANslation)은 수식 계산에 강한 과학 기술용 언어다. COBOL은 사무·경영 자료 처리, BASIC은 초보자 교육, ALGOL은 알고리즘 기술용으로 블록 구조를 도입한 언어다."
+  },
+  {
+   "id": "q3",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 2, s = 0;\n    switch (n) {\n        case 1: s += 1;\n        case 2: s += 2;\n        case 3: s += 3;\n            break;\n        case 4: s += 4;\n        default: s += 10;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}"
+   },
+   "choices": [
+    "2",
+    "6",
+    "5",
+    "19"
+   ],
+   "answer": 3,
+   "explain": "n이 2라 case 2부터 시작한다. break가 없어 case 3까지 내려가 s = 2 + 3 = 5가 되고, case 3 뒤의 break에서 빠져나간다. 2는 case마다 멈춘다고 본 경우, 19는 break를 무시하고 default까지 실행한 경우다."
+  },
+  {
+   "id": "q4",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, sum = 0;\n    for (i = 1; i <= 10; i++) {\n        if (i % 3 == 0) continue;\n        if (i > 7) break;\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}"
+   },
+   "choices": [
+    "19",
+    "28",
+    "37",
+    "12"
+   ],
+   "answer": 1,
+   "explain": "3의 배수(3, 6)는 continue로 건너뛰고, i가 8이 되면 break로 끝난다. 더해지는 값은 1, 2, 4, 5, 7이라 합은 19다. 28은 continue를 무시한 1~7의 합, 37은 break를 무시한 합이다."
+  },
+  {
+   "id": "q5",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int x = 5, cnt = 0;\n    while (x < 5) {\n        cnt++;\n        x++;\n    }\n    do {\n        cnt += 10;\n        x++;\n    } while (x < 5);\n    printf(\"%d %d\\n\", cnt, x);\n    return 0;\n}"
+   },
+   "choices": [
+    "0 5",
+    "10 5",
+    "11 7",
+    "10 6"
+   ],
+   "answer": 4,
+   "explain": "while은 조건 x < 5가 처음부터 거짓이라 한 번도 실행되지 않는다. do-while은 본문을 먼저 한 번 실행하므로 cnt = 10, x = 6이 되고, 조건이 거짓이라 끝난다. 0 5는 do-while도 조건을 먼저 검사한다고 본 경우다."
+  },
+  {
+   "id": "q6",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {3, 6, 9, 12, 15};\n    int *p = a + 1;\n    int i, s = 0;\n    for (i = 0; i < 3; i++)\n        s += *(p + i);\n    printf(\"%d %d\\n\", s, *p + 2);\n    return 0;\n}"
+   },
+   "choices": [
+    "27 12",
+    "27 8",
+    "18 8",
+    "18 5"
+   ],
+   "answer": 2,
+   "explain": "p는 a + 1, 곧 a[1]을 가리키므로 *(p + i)는 a[1], a[2], a[3]이고 합은 6 + 9 + 12 = 27이다. *p + 2는 * 가 + 보다 먼저라 a[1] + 2 = 8이다. 12는 *(p + 2)로 잘못 본 값, 18은 p가 a[0]을 가리킨다고 본 값이다."
+  },
+  {
+   "id": "q7",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[4] = {5, 10, 15, 20};\n    int *p = a + 1;\n    int x = *p++ + 1;\n    int y = ++*p;\n    int z = *(p + 1) - *a;\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}"
+   },
+   "choices": [
+    "11 16 15",
+    "16 16 15",
+    "11 15 15",
+    "11 11 15"
+   ],
+   "answer": 1,
+   "explain": "*p++ 는 현재 값 a[1] = 10을 읽은 뒤 p를 a[2]로 옮기므로 x = 11이다. ++*p는 a[2]를 먼저 1 늘려 16으로 만들고 그 값을 y에 넣는다. z는 a[3] - a[0] = 20 - 5 = 15다. 16 16 15는 p를 먼저 옮긴 뒤 값을 읽는다고 본 경우다."
+  },
+  {
+   "id": "q8",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int m[3][3] = {{1, 2, 3},\n                   {4, 5, 6},\n                   {7, 8, 9}};\n    int i, s = 0;\n    for (i = 0; i < 3; i++)\n        s += m[i][i] + m[i][2 - i];\n    printf(\"%d\\n\", s);\n    return 0;\n}"
+   },
+   "choices": [
+    "30",
+    "25",
+    "15",
+    "45"
+   ],
+   "answer": 1,
+   "explain": "m[i][i]는 주대각선 1, 5, 9이고 m[i][2 - i]는 반대 대각선 3, 5, 7이다. 가운데 5는 i = 1일 때 두 번 더해지므로 합은 15 + 15 = 30이다. 25는 가운데를 한 번만 센 값, 45는 모든 원소의 합이다."
+  },
+  {
+   "id": "q9",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[2][3] = {{1}, {4, 5}};\n    int b[5] = {1, 2};\n    int n = sizeof(b) / sizeof(b[0]);\n    printf(\"%d \", a[0][1] + a[1][1]);\n    printf(\"%d %d\\n\", b[4], n);\n    return 0;\n}"
+   },
+   "choices": [
+    "5 2 5",
+    "5 0 2",
+    "9 0 5",
+    "5 0 5"
+   ],
+   "answer": 4,
+   "explain": "초기값을 일부만 주면 나머지 원소는 0이다. a는 {1, 0, 0}, {4, 5, 0}이므로 a[0][1] + a[1][1] = 0 + 5 = 5, b[4]는 0이다. n은 배열 전체 크기를 원소 하나 크기로 나눈 값이라 초기값 개수(2)가 아니라 선언한 크기 5다."
+  },
+  {
+   "id": "q10",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[10] = \"data\";\n    char b[] = \"base\";\n    strcat(a, b);\n    printf(\"%d \", (int)strlen(a));\n    printf(\"%d %s\\n\", (int)sizeof(b), a);\n    return 0;\n}"
+   },
+   "choices": [
+    "8 4 database",
+    "8 5 database",
+    "9 5 database",
+    "4 5 data"
+   ],
+   "answer": 2,
+   "explain": "strcat으로 a 뒤에 b가 붙어 a는 \"database\"가 되고 strlen은 널 문자를 빼고 8이다. b는 크기를 비워 \"base\"로 초기화했으므로 널 문자 '\\0'까지 5바이트다. 8 4는 sizeof에 널 문자를 빼먹은 경우, 9는 strlen에 널 문자를 넣은 경우다."
+  },
+  {
+   "id": "q11",
+   "type": "short",
+   "q": "다음 C 프로그램의 출력을 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"PROGRAM\";\n    int i;\n    for (i = strlen(s) - 1; i >= 0; i -= 2)\n        printf(\"%c\", s[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "answer": [
+    "MROP"
+   ],
+   "explain": "strlen(s)는 7이라 i는 6에서 시작해 2씩 줄어 6, 4, 2, 0이 된다. s[6] = 'M', s[4] = 'R', s[2] = 'O', s[0] = 'P'이므로 MROP가 출력된다."
+  },
+  {
+   "id": "q12",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct Item {\n    char name[8];\n    int qty;\n};\n\nint main(void) {\n    struct Item list[3] = {\n        {\"pen\", 3}, {\"cup\", 5}, {\"box\", 2}};\n    struct Item *p = list;\n    p++;\n    p->qty += 4;\n    printf(\"%s %d \", p->name, p->qty);\n    printf(\"%d\\n\", (p + 1)->qty);\n    return 0;\n}"
+   },
+   "choices": [
+    "pen 7 5",
+    "cup 5 2",
+    "cup 9 5",
+    "cup 9 2"
+   ],
+   "answer": 4,
+   "explain": "p++로 p는 구조체 하나만큼 이동해 list[1]을 가리킨다. p->qty += 4로 list[1].qty는 9가 되고, (p + 1)은 list[2]라 qty는 2다. pen 7 5는 p++를 무시한 경우, cup 9 5는 p + 1을 list[1]로 본 경우다."
+  },
+  {
+   "id": "q13",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid f(int a, int *b) {\n    a = a * 2;\n    *b = *b * 2;\n}\n\nint main(void) {\n    int x = 3, y = 4;\n    f(x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}"
+   },
+   "choices": [
+    "6 8",
+    "3 4",
+    "3 8",
+    "6 4"
+   ],
+   "answer": 3,
+   "explain": "x는 값에 의한 호출이라 복사본 a만 6이 되고 x는 3 그대로다. y는 주소를 넘겼으므로 *b로 원래 변수가 8로 바뀐다. 6 8은 둘 다 원본이 바뀐다고 본 경우, 3 4는 둘 다 안 바뀐다고 본 경우다."
+  },
+  {
+   "id": "q14",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 2);\n}\n\nint main(void) {\n    printf(\"%d\\n\", f(7));\n    return 0;\n}"
+   },
+   "choices": [
+    "5040",
+    "105",
+    "35",
+    "15"
+   ],
+   "answer": 2,
+   "explain": "n을 2씩 줄이며 곱한다. f(7) = 7 × f(5) = 7 × 5 × f(3) = 7 × 5 × 3 × f(1)이고 f(1) = 1이므로 105다. 5040은 1씩 줄이는 7!로 착각한 값이다."
+  },
+  {
+   "id": "q15",
+   "type": "short",
+   "q": "다음 C 프로그램의 출력을 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid r(int n) {\n    if (n == 0) return;\n    r(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main(void) {\n    r(13);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "answer": [
+    "1101"
+   ],
+   "explain": "r(13) → r(6) → r(3) → r(1) → r(0)까지 내려간 뒤, 돌아오면서 가장 깊은 호출부터 나머지를 출력한다. r(1)이 1, r(3)이 1, r(6)이 0, r(13)이 1을 찍어 1101이다(13의 2진수). 호출 순서대로 찍는다고 보면 1011로 거꾸로 된다."
+  },
+  {
+   "id": "q16",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint count(void) {\n    static int s = 0;\n    int a = 0;\n    s++;\n    a++;\n    return s * 10 + a;\n}\n\nint main(void) {\n    int i;\n    for (i = 0; i < 3; i++)\n        printf(\"%d \", count());\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "choices": [
+    "11 11 11",
+    "10 20 30",
+    "11 22 33",
+    "11 21 31"
+   ],
+   "answer": 4,
+   "explain": "static 지역 변수 s는 처음 한 번만 0으로 초기화되고 호출 사이에 값이 남아 1, 2, 3으로 커진다. 일반 지역 변수 a는 호출마다 0에서 시작해 늘 1이다. 그래서 11, 21, 31이다. 11 11 11은 s도 매번 초기화된다고 본 경우다."
+  },
+  {
+   "id": "q17",
+   "type": "choice",
+   "q": "C에서 int (*p)[4]; 선언의 의미로 옳은 것은?",
+   "choices": [
+    "int 4개짜리 배열을 가리키는 포인터",
+    "int 포인터 4개를 원소로 가진 배열",
+    "int 포인터를 가리키는 이중 포인터 4개",
+    "int 값 4개를 돌려주는 함수를 가리키는 포인터"
+   ],
+   "answer": 1,
+   "explain": "괄호 때문에 *p가 먼저 묶여 p는 포인터이고, 가리키는 대상이 int [4] 배열이다. 이것이 배열 포인터이며 2차원 배열 int m[][4]의 한 행을 가리킬 때 쓴다. int *p[4]는 [ ]가 먼저 묶여 int 포인터 4개짜리 포인터 배열이 된다."
+  },
+  {
+   "id": "q18",
+   "type": "ox",
+   "q": "C의 strcmp(a, b)는 두 문자열이 같으면 1을 반환한다.",
+   "answer": "X",
+   "explain": "strcmp는 두 문자열이 같으면 0을 반환한다. a가 사전 순으로 앞이면 음수, 뒤면 양수다. 그래서 같은지 확인할 때는 strcmp(a, b) == 0으로 써야 한다."
+  }
+ ]
+}

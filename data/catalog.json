@@ -977,6 +977,161 @@
     "데이터 품질 분석",
     "오류 데이터 측정"
    ]
+  },
+  {
+   "id": "lang-server-dev",
+   "subject": "lang",
+   "major": 1,
+   "title": "서버 프로그램 구현: 개발환경·프레임워크·API·배치",
+   "file": "data/units/lang/server-dev.json",
+   "covers": [
+    "개발환경 구축",
+    "서버 개발 프레임워크",
+    "API",
+    "배치 프로그램"
+   ]
+  },
+  {
+   "id": "lang-secure-coding",
+   "subject": "lang",
+   "major": 1,
+   "title": "보안 취약성 식별과 시큐어 코딩",
+   "file": "data/units/lang/secure-coding.json",
+   "covers": [
+    "보안 취약성 식별"
+   ]
+  },
+  {
+   "id": "lang-c-basics",
+   "subject": "lang",
+   "major": 2,
+   "title": "기본 문법: 데이터 타입·변수·연산자",
+   "file": "data/units/lang/c-basics.json",
+   "covers": [
+    "데이터 타입",
+    "변수",
+    "연산자"
+   ]
+  },
+  {
+   "id": "lang-c-language",
+   "subject": "lang",
+   "major": 2,
+   "title": "C 언어: 제어문·배열·포인터·구조체·함수",
+   "file": "data/units/lang/c-language.json",
+   "covers": [
+    "절차적 프로그래밍 언어"
+   ]
+  },
+  {
+   "id": "lang-java",
+   "subject": "lang",
+   "major": 2,
+   "title": "Java: 클래스·상속·다형성·static",
+   "file": "data/units/lang/java.json",
+   "covers": [
+    "객체지향 프로그래밍 언어"
+   ]
+  },
+  {
+   "id": "lang-python-script",
+   "subject": "lang",
+   "major": 2,
+   "title": "Python과 스크립트 언어·선언형 언어",
+   "file": "data/units/lang/python-script.json",
+   "covers": [
+    "스크립트 언어",
+    "선언형 언어"
+   ]
+  },
+  {
+   "id": "lang-data-structures",
+   "subject": "lang",
+   "major": 2,
+   "title": "자료구조: 스택·큐·트리·그래프",
+   "file": "data/units/lang/data-structures.json",
+   "covers": [
+    "자료구조"
+   ]
+  },
+  {
+   "id": "lang-library",
+   "subject": "lang",
+   "major": 2,
+   "title": "라이브러리·입출력·예외 처리·프로토타입",
+   "file": "data/units/lang/library.json",
+   "covers": [
+    "라이브러리",
+    "데이터 입출력",
+    "예외 처리",
+    "프로토타입"
+   ]
+  },
+  {
+   "id": "lang-os",
+   "subject": "lang",
+   "major": 3,
+   "title": "운영체제 종류·환경변수·쉘 스크립트",
+   "file": "data/units/lang/os.json",
+   "covers": [
+    "운영체제 종류",
+    "환경변수",
+    "쉘 스크립트"
+   ]
+  },
+  {
+   "id": "lang-memory",
+   "subject": "lang",
+   "major": 3,
+   "title": "메모리 관리: 배치·페이징·페이지 교체",
+   "file": "data/units/lang/memory.json",
+   "covers": [
+    "메모리 관리"
+   ]
+  },
+  {
+   "id": "lang-process",
+   "subject": "lang",
+   "major": 3,
+   "title": "프로세스 스케줄링과 교착상태",
+   "file": "data/units/lang/process.json",
+   "covers": [
+    "프로세스 스케쥴링"
+   ]
+  },
+  {
+   "id": "lang-network",
+   "subject": "lang",
+   "major": 3,
+   "title": "인터넷 구성과 OSI 7계층",
+   "file": "data/units/lang/network.json",
+   "covers": [
+    "인터넷 구성의 개념",
+    "OSI 계층형 모델"
+   ]
+  },
+  {
+   "id": "lang-ip-tcp",
+   "subject": "lang",
+   "major": 3,
+   "title": "IP 주소·서브네팅과 TCP/UDP",
+   "file": "data/units/lang/ip-tcp.json",
+   "covers": [
+    "IP",
+    "TCP/UDP"
+   ]
+  },
+  {
+   "id": "lang-dev-env",
+   "subject": "lang",
+   "major": 3,
+   "title": "기본 개발환경: 웹서버·DB서버·패키지",
+   "file": "data/units/lang/dev-env.json",
+   "covers": [
+    "웹서버",
+    "DB서버",
+    "패키지"
+   ]
   }
  ],
  "glossaries": [
@@ -987,6 +1142,10 @@
   {
    "subject": "db",
    "file": "data/terms/db.json"
+  },
+  {
+   "subject": "lang",
+   "file": "data/terms/lang.json"
   }
  ]
 }

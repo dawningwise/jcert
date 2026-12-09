@@ -71,9 +71,29 @@ const ddayOf = t => !t ? 'D-?' : !t.mine && daysTo(t.date) < 0 ? '시험 기간'
 // 코드 블록: 언어 이름 + 고정폭 글자. SQL은 대문자 예약어만 굵게(이스케이프한 뒤라 안전)
 const LANG = { sql: 'SQL', c: 'C', java: 'Java', python: 'Python', text: '' };
 const SQLKW = /\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|INSERT INTO|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TRUNCATE|TABLE|VIEW|INDEX|PROCEDURE|FUNCTION|TRIGGER|EVENT|GRANT|REVOKE|ON|TO|AS|AND|OR|NOT|NULL|IN|EXISTS|ANY|ALL|SOME|BETWEEN|LIKE|IS|DISTINCT|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|NATURAL|USING|UNION|INTERSECT|EXCEPT|MINUS|PRIMARY KEY|FOREIGN KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|CONSTRAINT|CASCADE|RESTRICT|COMMIT|ROLLBACK|SAVEPOINT|BEGIN|END|DECLARE|IF|THEN|ELSE|ELSIF|CASE|WHEN|LOOP|WHILE|FOR|RETURN|RETURNS|EXCEPTION|OVER|PARTITION BY|ROLLUP|CUBE|WITH|ASC|DESC|LIMIT|ADD|COLUMN|MODIFY|BEFORE|AFTER|EACH ROW|NEW|OLD|REPLACE|OPTION)\b/g;
+// C·Java·Python: 문자열·주석은 그대로 두고 예약어만 굵게, 주석은 흐리게.
+const KW = {
+  c: 'int char short long float double void unsigned signed const static extern auto register struct union enum typedef sizeof if else switch case default for while do break continue return goto',
+  java: 'public private protected class interface extends implements abstract final static void int long short byte char float double boolean new this super if else switch case default for while do break continue return try catch finally throw throws import package instanceof null true false',
+  python: 'def class return if elif else for while in not and or is None True False import from as try except finally raise with lambda pass break continue global nonlocal yield del',
+};
+const KWSET = Object.fromEntries(Object.entries(KW).map(([k, v]) => [k, new Set(v.split(' '))]));
+const TOK = { c: /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|([A-Za-z_]\w*)/g,
+  python: /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#[^\n]*)|([A-Za-z_]\w*)/g };
+TOK.java = TOK.c;
+function hilite(src, lang) {
+  const re = TOK[lang], kw = KWSET[lang];
+  let out = '', last = 0;
+  src.replace(re, (m, str, com, word, i) => {
+    out += esc(src.slice(last, i)); last = i + m.length;
+    out += com ? `<i>${esc(m)}</i>` : word && kw.has(m) ? `<b>${m}</b>` : esc(m);
+    return m;
+  });
+  return out + esc(src.slice(last));
+}
 function codeBlock(c) {
   return [].concat(c || []).map(x => {
-    let h = esc(x.src);
+    let h = TOK[x.lang] ? hilite(x.src, x.lang) : esc(x.src);
     if (x.lang === 'sql') h = h.replace(SQLKW, '<b>$1</b>');
     return `<div class="code">${LANG[x.lang] ? `<span class="lang">${LANG[x.lang]}</span>` : ''}<pre><code>${h}</code></pre></div>`;
   }).join('');

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" role="img" aria-label="프로세스 상태 전이도: 생성 상태에서 준비 상태로 들어간다. 준비 상태의 프로세스는 디스패치로 CPU를 받아 실행 상태가 된다. 실행 중 할당 시간이 끝나면 타임아웃으로 준비 상태로 돌아간다. 실행 중 입출력을 요청하면 블록되어 대기 상태가 되고, 입출력이 끝나면 웨이크업으로 준비 상태로 간다. 실행을 마치면 종료 상태가 된다.">  <rect class="f0" x="6" y="36" width="64" height="36" rx="6"/>  <text class="tb" x="38" y="59" text-anchor="middle">생성</text>  <rect class="f1" x="110" y="36" width="64" height="36" rx="6"/>  <text class="tb" x="142" y="59" text-anchor="middle">준비</text>  <rect class="f2" x="250" y="36" width="64" height="36" rx="6"/>  <text class="tb" x="282" y="59" text-anchor="middle">실행</text>  <rect class="f0" x="350" y="36" width="64" height="36" rx="6"/>  <text class="tb" x="382" y="59" text-anchor="middle">종료</text>  <rect class="f3" x="180" y="190" width="64" height="36" rx="6"/>  <text class="tb" x="212" y="213" text-anchor="middle">대기</text>
+  <line x1="70" y1="54" x2="100.0" y2="54.0"/>
+  <polygon class="k-ink" points="110,54 100.0,59.0 100.0,49.0"/>
+  <line class="s-pen" x1="174" y1="46" x2="240.0" y2="46.0"/>
+  <polygon class="k-ink" points="250,46 240.0,51.0 240.0,41.0"/>
+  <line x1="250" y1="64" x2="184.0" y2="64.0"/>
+  <polygon class="k-ink" points="174,64 184.0,59.0 184.0,69.0"/>
+  <line x1="314" y1="54" x2="340.0" y2="54.0"/>
+  <polygon class="k-ink" points="350,54 340.0,59.0 340.0,49.0"/>
+  <line x1="290" y1="72" x2="236.4" y2="181.0"/>
+  <polygon class="k-ink" points="232,190 231.9,178.8 240.9,183.2"/>
+  <line x1="196" y1="190" x2="155.5" y2="81.4"/>
+  <polygon class="k-ink" points="152,72 160.2,79.6 150.8,83.1"/>
+  <text class="tp" x="212" y="38" text-anchor="middle">디스패치</text>
+  <text x="212" y="86" text-anchor="middle">타임아웃</text>
+  <text class="mut" x="212" y="104" text-anchor="middle">(시간 종료)</text>
+  <text x="276" y="136">블록</text>
+  <text class="mut" x="276" y="156">(입출력 요청)</text>
+  <text x="150" y="136" text-anchor="end">웨이크업</text>
+  <text class="mut" x="150" y="156" text-anchor="end">(입출력 완료)</text>
+</svg>
