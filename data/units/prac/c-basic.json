@@ -1,0 +1,542 @@
+{
+ "id": "prac-c-basic",
+ "summary": "실기 C 문제는 짧은 코드의 **실행 결과를 그대로 쓰는** 문제가 대부분이다. 변수표로 한 줄씩 추적하고, 후위 증가·정수 나눗셈·switch fall-through·단락 평가처럼 **한 칸 밀리는 함정**을 먼저 의심한다.",
+ "cards": [
+  {
+   "title": "변수표로 한 줄씩 추적하기",
+   "map": {
+    "label": "변수표 추적",
+    "leaves": [
+     "변수는 **열**, 반복 한 번은 **행**",
+     "for: 조건 → 본문 → 증감 순서",
+     "반복이 끝난 뒤 값도 적는다"
+    ]
+   },
+   "body": [
+    "실기 코드 문제는 머리로만 따라가면 한 칸 밀려 답이 틀린다. 시험지 여백에 **변수 이름을 열로, 반복 한 번을 행으로** 하는 표를 그리고 값이 바뀔 때마다 새 값을 적는다. 출력은 printf가 실행되는 순간의 값만 옮겨 적는다.",
+    "for문은 '초기식 → 조건 검사 → 본문 → 증감식 → 조건 검사…' 순서로 돈다. 조건이 거짓이 되어 빠져나올 때의 값(범위를 한 칸 넘은 i)까지 표에 남겨야, 반복 뒤에 i를 출력하는 문제를 맞힌다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "int i, s = 0;\nfor (i = 1; i <= 7; i += 3)\n    s += i;\nprintf(\"%d %d\\n\", s, i);   // 출력: 12 10"
+   },
+   "table": {
+    "head": [
+     "i",
+     "조건 i <= 7",
+     "s"
+    ],
+    "rows": [
+     [
+      "1",
+      "참",
+      "1"
+     ],
+     [
+      "4",
+      "참",
+      "5"
+     ],
+     [
+      "7",
+      "참",
+      "12"
+     ],
+     [
+      "10",
+      "거짓 → 종료",
+      "12"
+     ]
+    ]
+   },
+   "after": [
+    "표의 마지막 행이 반복이 끝난 뒤의 값이다. i는 7이 아니라 **10**이다."
+   ]
+  },
+  {
+   "title": "연산자에서 자주 틀리는 부분",
+   "kind": "warn",
+   "map": {
+    "label": "연산자 함정",
+    "leaves": [
+     "a++는 **쓰고 나서** 증가",
+     "정수 / 정수는 **소수점 버림**",
+     "&&·||는 앞에서 정해지면 뒤를 **실행 안 함**",
+     "~x = -(x+1)"
+    ]
+   },
+   "body": [
+    "후위 증가 a++는 식에 **원래 값**을 쓰고 1 증가하며, 전위 ++a는 먼저 증가한 값을 쓴다. 한 식에 같은 변수의 ++가 두 번 나오는 코드(a++ + a++)는 결과가 정해지지 않은 코드라 시험에 나오지 않는다.",
+    "정수끼리 나누면 몫만 남는다(17 / 5 = 3). 음수도 **0 쪽으로 버리므로** -17 / 5 = -3이고, 나머지의 부호는 **왼쪽 피연산자**를 따른다(-17 % 5 = -2). 한쪽을 (double)로 바꾸면 실수 나눗셈이지만, (double)(17 / 5)는 괄호 안에서 이미 3이 되었으므로 3.0이다.",
+    "&&는 왼쪽이 거짓이면, ||는 왼쪽이 참이면 오른쪽을 평가하지 않는다(**단락 평가**). 오른쪽에 b++ 같은 증감이 있으면 그 증감도 일어나지 않는다. 비교·논리 연산의 결과는 참 1, 거짓 0이다.",
+    "비트 NOT(~)은 모든 비트를 뒤집으므로 int에서는 **~x = -(x+1)**이다. x << n은 x × 2ⁿ, 양수 x >> n은 x ÷ 2ⁿ의 몫이다."
+   ],
+   "table": {
+    "head": [
+     "식",
+     "2진수 계산",
+     "결과"
+    ],
+    "rows": [
+     [
+      "6 & 5",
+      "0110 & 0101 = 0100",
+      "4"
+     ],
+     [
+      "6 | 5",
+      "0110 | 0101 = 0111",
+      "7"
+     ],
+     [
+      "6 ^ 5",
+      "0110 ^ 0101 = 0011",
+      "3"
+     ],
+     [
+      "~6",
+      "-(6+1)",
+      "-7"
+     ],
+     [
+      "6 << 1",
+      "1100",
+      "12"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "switch·반복문 추적 요령",
+   "map": {
+    "label": "제어문",
+    "leaves": [
+     "case에 break 없으면 **아래 case로 계속**",
+     "do-while은 조건이 거짓이어도 **1번**",
+     "for의 continue는 **증감식**으로",
+     "break는 **가장 안쪽** 하나만 탈출"
+    ]
+   },
+   "body": [
+    "switch는 값이 같은 case로 들어간 뒤 **break를 만날 때까지** 아래 case의 문장을 계속 실행한다(fall-through). default가 중간에 있어도 위 case에서 내려오면 실행된다. case 줄마다 break가 있는지부터 표시해 두면 실수가 준다.",
+    "while·for는 조건을 먼저 보므로 한 번도 안 돌 수 있고, do-while은 본문을 먼저 실행해 **최소 1번** 돈다.",
+    "중첩 반복에서 break는 자신을 감싼 가장 안쪽 반복(또는 switch)만 끝낸다. 반복문 안의 switch에서 쓴 break는 switch만 빠져나오고 반복은 계속된다."
+   ],
+   "table": {
+    "head": [
+     "문장",
+     "다음에 실행되는 곳"
+    ],
+    "rows": [
+     [
+      "break (switch 안)",
+      "switch 다음 문장"
+     ],
+     [
+      "break (반복문 안)",
+      "그 반복문 다음 문장 (바깥 반복은 계속)"
+     ],
+     [
+      "continue (for)",
+      "증감식 → 조건 검사"
+     ],
+     [
+      "continue (while, do-while)",
+      "조건 검사"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "배열·문자·문자열",
+   "map": {
+    "label": "배열·문자열",
+    "leaves": [
+     "인덱스는 **0**부터 n-1까지",
+     "'0'=48, 'A'=65, 'a'=97 (대소 차이 32)",
+     "strlen은 '\\0' 제외, sizeof는 배열 크기",
+     "strcmp는 같으면 **0**"
+    ]
+   },
+   "body": [
+    "배열 문제는 '값'과 '인덱스'를 헷갈리지 않는다. 최댓값의 위치를 묻는다면 0부터 센 인덱스를 쓴다. 같은 값이 여러 개일 때 > 로 비교하면 **처음** 위치, >= 로 비교하면 **마지막** 위치가 남는다.",
+    "char는 작은 정수다. 'A' + 2는 67이고 %c로 출력하면 C, %d로 출력하면 67이다. 소문자 = 대문자 + 32, 숫자 문자 - '0' = 숫자 값이다.",
+    "C 문자열은 끝에 널 문자 '\\0'이 붙는다. char s[10] = \"apple\";이면 strlen(s)은 5, sizeof(s)는 10이다. strcpy(대상, 원본)는 '\\0'까지 복사하고, strcmp(a, b)는 같으면 0, a가 사전 순으로 뒤면 양수, 앞이면 음수다(양수·음수의 정확한 값은 구현마다 달라 **부호만** 본다)."
+   ],
+   "table": {
+    "head": [
+     "문자",
+     "아스키 코드",
+     "쓰는 곳"
+    ],
+    "rows": [
+     [
+      "'0'",
+      "48",
+      "c - '0' → 숫자 값"
+     ],
+     [
+      "'A'",
+      "65",
+      "대문자 + 32 → 소문자"
+     ],
+     [
+      "'a'",
+      "97",
+      "소문자 - 32 → 대문자"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "자주 나오는 계산 루프",
+   "map": {
+    "label": "계산 루프",
+    "leaves": [
+     "n % 10 끝자리, n / 10 끝자리 버림",
+     "rev = rev * 10 + n % 10 → 뒤집기",
+     "나머지를 모아 **거꾸로** 읽으면 진법 변환",
+     "소수 판정: break 없이 끝나면 소수"
+    ]
+   },
+   "body": [
+    "자릿수 합·숫자 뒤집기·진법 변환은 모두 '나머지로 한 자리 꺼내고, 몫으로 그 자리를 버린다'는 같은 틀이다. 변수표에 n, 꺼낸 자리, 결과를 열로 두고 n이 0이 될 때까지 적는다.",
+    "2진수·16진수 변환은 나머지가 **낮은 자리부터** 나오므로 배열에 모은 뒤 거꾸로 출력한다. 16진수에서 나머지가 10 이상이면 'A' + (r - 10)으로 문자를 만든다.",
+    "소수 판정은 2부터 i-1까지 나눠 보다가 나누어떨어지면 break한다. 반복이 break 없이 끝나면 j == i이므로 소수다."
+   ],
+   "code": {
+    "lang": "c",
+    "src": "while (n > 0) {\n    d = n % 10;           // 끝자리 꺼내기\n    sum += d;             // 자릿수 합\n    rev = rev * 10 + d;   // 숫자 뒤집기\n    n /= 10;              // 끝자리 버리기\n}"
+   }
+  },
+  {
+   "title": "출력 답안 쓰는 법",
+   "map": {
+    "label": "답안 표기",
+    "leaves": [
+     "공백·줄바꿈은 **printf 그대로**",
+     "\\n 없으면 다음 출력이 **같은 줄**",
+     "%.1f는 소수 첫째 자리까지"
+    ]
+   },
+   "body": [
+    "실행 결과 문제는 화면에 찍히는 글자를 그대로 쓴다. printf(\"%d \", x)처럼 형식 문자열에 공백이 있으면 숫자 사이를 띄우고, \\n이 없으면 다음 printf의 출력이 같은 줄에 이어진다.",
+    "%d 정수, %c 문자 하나, %s 문자열('\\0' 앞까지), %f 실수(기본 소수 6자리: 3.400000), %.2f는 소수 둘째 자리까지 반올림해 쓴다. 출력 형식을 틀리면 값이 맞아도 오답이다.",
+    "여러 칸(①②③) 문제는 칸마다 부분 점수가 있으므로, 앞 칸이 막혀도 나머지 칸은 끝까지 추적해 쓴다."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 5, b, c;\n    b = a++ + 3;\n    c = ++a * 2;\n    a--;\n    printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "6 8 14"
+   ],
+   "explain": "a=5. b = a++ + 3은 원래 값 5를 써서 b=8, 그다음 a=6. c = ++a * 2는 a를 먼저 7로 올려 c=14. a--로 a=6.\n후위 증가는 '쓰고 나서 증가'라 b가 9가 아니다."
+  },
+  {
+   "id": "q2",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 12, b = 10;\n    printf(\"%d %d %d\\n\", a & b, a | b, a ^ b);\n    printf(\"%d %d %d\\n\", ~a, a << 2, b >> 1);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "8 14 6\n-13 48 5"
+   ],
+   "explain": "12 = 1100, 10 = 1010.\nAND 1000 = 8, OR 1110 = 14, XOR 0110 = 6.\n~12는 모든 비트를 뒤집어 -(12+1) = -13. 4비트만 뒤집어 0011 = 3으로 계산하면 틀린다(int는 부호 있는 2의 보수).\n12 << 2 = 12 × 4 = 48, 10 >> 1 = 10 ÷ 2 = 5."
+  },
+  {
+   "id": "q3",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int x = 17, y = 5;\n    double d = (double)x / y;\n    printf(\"%d %d\\n\", x / y, x % y);\n    printf(\"%d %d\\n\", -x / y, -x % y);\n    printf(\"%.1f %.1f\\n\", d, (double)(x / y));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2\n-3 -2\n3.4 3.0"
+   ],
+   "explain": "17 / 5 = 3, 17 % 5 = 2.\nC는 몫을 0 쪽으로 버리므로(C99부터 표준) -17 / 5 = -3, 나머지는 왼쪽 피연산자 부호를 따라 -17 % 5 = -2이다(-3 × 5 + (-2) = -17).\nd는 x를 먼저 double로 바꿔 17.0 / 5 = 3.4. (double)(x / y)는 괄호 안 정수 나눗셈 결과 3을 바꾼 것이라 3.0이다."
+  },
+  {
+   "id": "q4",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 0, b = 5, r;\n    r = (a > 0) && (b++ > 0);\n    printf(\"%d %d\\n\", r, b);\n    r = (a == 0) || (++b > 0);\n    printf(\"%d %d\\n\", r, b);\n    r = (a != 0) || (b-- > 5);\n    printf(\"%d %d\\n\", r, b);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "0 5\n1 5\n0 4"
+   ],
+   "explain": "① a > 0이 거짓이라 &&의 오른쪽 b++은 실행되지 않는다 → r=0, b=5.\n② a == 0이 참이라 ||의 오른쪽 ++b는 실행되지 않는다 → r=1, b=5.\n③ a != 0이 거짓이라 오른쪽을 평가한다. b-- > 5는 원래 값 5로 비교(거짓)한 뒤 b=4 → r=0.\n비교·논리 연산 결과는 참 1, 거짓 0이다."
+  },
+  {
+   "id": "q5",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 7, b = 12, c = 9;\n    int max = a > b ? (a > c ? a : c) : (b > c ? b : c);\n    int min = a < b ? (a < c ? a : c) : (b < c ? b : c);\n    printf(\"%d\\n\", max - min);\n    printf(\"%s\\n\", max % 2 == 0 ? \"even\" : \"odd\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5\neven"
+   ],
+   "explain": "max: a > b(7 > 12)가 거짓이라 뒤쪽 (b > c ? b : c) → 12.\nmin: a < b가 참이라 (a < c ? a : c) → 7.\n12 - 7 = 5. max % 2 == 0이 참이라 \"even\".\n삼항 연산자는 '조건 ? 참일 때 값 : 거짓일 때 값'이다."
+  },
+  {
+   "id": "q6",
+   "type": "write",
+   "q": "C에서 &&는 왼쪽 피연산자가 거짓이면, ||는 왼쪽 피연산자가 참이면 오른쪽 피연산자를 평가하지 않는다. 이처럼 앞부분만으로 결과가 정해지면 나머지 평가를 생략하는 방식을 무엇이라 하는지 쓰시오.",
+   "answer": [
+    "단락 평가",
+    "단축 평가",
+    "short-circuit evaluation",
+    "short circuit",
+    "단락 회로 평가",
+    "쇼트 서킷 평가"
+   ],
+   "explain": "단락 평가(short-circuit evaluation)다. 교재에 따라 단축 평가라고도 한다. 오른쪽에 증감 연산이나 함수 호출이 있으면 그 효과도 생기지 않아 실행 결과 문제의 함정이 된다."
+  },
+  {
+   "id": "q7",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, sum = 0;\n    for (i = 1; i <= 4; i++) {\n        switch (i % 3) {\n            case 1: sum += 1;\n            case 2: sum += 10;\n                break;\n            case 0: sum += 100;\n            default: sum += 1000;\n        }\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1132"
+   ],
+   "explain": "i=1: 1 % 3 = 1 → case 1(+1), break가 없어 case 2(+10)까지 실행하고 break → 11.\ni=2: case 2(+10) → 21.\ni=3: 0 → case 0(+100), break가 없어 default(+1000)까지 → 1121.\ni=4: 1 → +11 → 1132.\ndefault는 맞는 case가 없을 때만 가는 곳이 아니라, 위 case에서 내려와도 실행된다."
+  },
+  {
+   "id": "q8",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i = 10, a = 0, b = 0;\n    while (i < 5) {\n        a += i;\n        i++;\n    }\n    do {\n        b += i;\n        i++;\n    } while (i < 5);\n    printf(\"%d %d %d\\n\", a, b, i);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "0 10 11"
+   ],
+   "explain": "while은 조건(10 < 5)이 처음부터 거짓이라 한 번도 돌지 않아 a=0.\ndo-while은 본문을 먼저 실행해 b=10, i=11이 된 뒤 조건 11 < 5가 거짓이라 끝난다.\ndo-while은 최소 1번 실행된다."
+  },
+  {
+   "id": "q9",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, j, cnt = 0;\n    for (i = 1; i <= 4; i++) {\n        for (j = 1; j <= 4; j++) {\n            if (j == i) continue;\n            if (j > 3) break;\n            cnt++;\n        }\n    }\n    printf(\"%d %d %d\\n\", cnt, i, j);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "9 5 5"
+   ],
+   "explain": "continue(j == i)가 break(j > 3)보다 먼저 검사된다.\ni=1: j=2, 3 → 2개, j=4에서 break\ni=2: j=1, 3 → 2개\ni=3: j=1, 2 → 2개\ni=4: j=1, 2, 3 → 3개, j=4는 j == i라 continue → j=5로 끝\n합계 9. 바깥 반복은 i=5에서, 마지막 안쪽 반복은 j=5에서 끝났다.\nbreak는 안쪽 반복만 끝낸다."
+  },
+  {
+   "id": "q10",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[6] = {3, 8, -2, 8, 5, 1};\n    int i, sum = 0, max = a[0], pos = 0;\n    for (i = 0; i < 6; i++) {\n        sum += a[i];\n        if (a[i] > max) {\n            max = a[i];\n            pos = i;\n        }\n    }\n    printf(\"%d %d %d\\n\", sum, max, pos);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "23 8 1"
+   ],
+   "explain": "합: 3 + 8 - 2 + 8 + 5 + 1 = 23.\n최댓값은 a[1]=8에서 바뀌고, a[3]=8은 8 > 8이 거짓이라 바뀌지 않는다 → pos=1.\n비교가 >=였다면 pos=3이다. 위치는 0부터 센 인덱스로 쓴다."
+  },
+  {
+   "id": "q11",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int i, j, d = 0, up = 0;\n    for (i = 0; i < 3; i++) {\n        for (j = 0; j < 3; j++) {\n            if (i == j) d += m[i][j];\n            else if (i < j) up += m[i][j];\n        }\n    }\n    printf(\"%d %d\\n\", d, up);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "15 11"
+   ],
+   "explain": "i == j인 대각선: 1 + 5 + 9 = 15.\ni < j인 대각선 위쪽: m[0][1] + m[0][2] + m[1][2] = 2 + 3 + 6 = 11.\nm[i][j]에서 i가 행, j가 열이다."
+  },
+  {
+   "id": "q12",
+   "type": "write",
+   "q": "다음은 배열을 오름차순으로 정렬하는 버블 정렬 C 프로그램이다. 실행 결과가 1 2 3 4 5가 되도록 빈칸 ①~③에 들어갈 알맞은 식이나 연산자를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[5] = {4, 1, 5, 2, 3};\n    int i, j, t;\n    for (i = 0; i < 4; i++) {\n        for (j = 0; j < ( ① ); j++) {\n            if (a[j] ( ② ) a[j + 1]) {\n                t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = ( ③ );\n            }\n        }\n    }\n    for (i = 0; i < 5; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");   // 출력: 1 2 3 4 5\n    return 0;\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "4 - i",
+      "4-i",
+      "5 - 1 - i",
+      "5-i-1",
+      "4"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      ">"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "t"
+     ]
+    }
+   ],
+   "explain": "버블 정렬은 이웃한 두 값을 비교해 큰 값을 뒤로 보낸다.\n① 한 회전(i)이 끝날 때마다 가장 큰 값이 맨 뒤에 자리 잡으므로 비교 범위가 하나씩 줄어 j < 4 - i이다. 4로 써도 결과는 같지만 이미 정렬된 뒤쪽까지 비교한다. 5를 쓰면 a[j + 1]이 배열 밖(a[5])이 된다.\n② 오름차순은 앞이 클 때 바꾼다(내림차순이면 <).\n③ 임시 변수 t에 보관해 둔 원래 a[j]를 뒤에 넣는다."
+  },
+  {
+   "id": "q13",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"Jcert2027!\";\n    int i;\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;\n        else if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;\n        else if (s[i] >= '0' && s[i] <= '9') s[i] = s[i] + 1;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "jCERT3138!"
+   ],
+   "explain": "소문자는 32를 빼 대문자로, 대문자는 32를 더해 소문자로 바뀐다('a' - 'A' = 32). 숫자 문자는 1을 더해 다음 숫자 문자가 된다.\nJ → j, cert → CERT, 2027 → 3138, '!'는 어느 조건에도 맞지 않아 그대로다."
+  },
+  {
+   "id": "q14",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char c = 'A';\n    int n = c + 2;\n    printf(\"%c %d\\n\", n, n);\n    printf(\"%c\\n\", 'a' + ('Q' - 'A'));\n    printf(\"%d\\n\", '7' - '0' + 1);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "C 67\nq\n8"
+   ],
+   "explain": "c + 2 = 65 + 2 = 67. %c로 출력하면 C, %d로 출력하면 67.\n'Q' - 'A' = 16이므로 'a' + 16 = 'q'.\n'7' - '0' = 7(숫자 문자를 정수로 바꾸는 관용구)에 1을 더해 8."
+  },
+  {
+   "id": "q15",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[10] = \"apple\";\n    char b[10];\n    strcpy(b, a);\n    b[0] = 'A';\n    printf(\"%d %d\\n\", (int)strlen(a), (int)sizeof(a));\n    printf(\"%s %s\\n\", a, b);\n    if (strcmp(a, b) > 0) printf(\"a\\n\");\n    else printf(\"b\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 10\napple Apple\na"
+   ],
+   "explain": "strlen은 '\\0' 앞까지 글자 수라 5, sizeof(a)는 배열 전체 크기 10이다(char는 항상 1바이트).\nstrcpy로 b에 \"apple\"을 복사한 뒤 b[0]만 'A'로 바꿨으므로 a는 그대로 apple.\nstrcmp는 첫 글자부터 비교한다. 'a'(97) > 'A'(65)이므로 양수를 돌려주어 a가 출력된다. 반환값은 같으면 0이고, 양수·음수의 정확한 값은 구현마다 달라 부호만 본다."
+  },
+  {
+   "id": "q16",
+   "type": "write",
+   "q": "C에서 문자열 \"abc\"를 char 배열에 저장하면 끝에 문자 하나가 자동으로 붙어 4칸을 차지한다. 이 문자를 C의 문자 상수 표기(작은따옴표 포함)로 쓰시오.",
+   "answer": [
+    "'\\0'",
+    "\\0",
+    "널 문자",
+    "NULL 문자",
+    "NUL"
+   ],
+   "explain": "널 문자 '\\0'(아스키 코드 0)이다. printf의 %s, strlen 등은 '\\0'을 만날 때까지 읽는다. 숫자 문자 '0'(아스키 코드 48)과 다르다. 그래서 char s[3] = \"abc\";처럼 칸이 모자라면 '\\0'이 들어갈 자리가 없어 문자열로 쓸 수 없다."
+  },
+  {
+   "id": "q17",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 50, bin[16], k = 0, i;\n    while (n > 0) {\n        bin[k++] = n % 2;\n        n /= 2;\n    }\n    for (i = k - 1; i >= 0; i--) printf(\"%d\", bin[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "110010"
+   ],
+   "explain": "50을 2로 나눈 나머지를 차례로 저장한다: 50→0, 25→1, 12→0, 6→0, 3→1, 1→1.\nbin = {0, 1, 0, 0, 1, 1}(낮은 자리부터), 출력은 k-1부터 거꾸로 하므로 110010.\n검산: 32 + 16 + 2 = 50. 저장한 순서대로 쓰면(010011) 틀린다."
+  },
+  {
+   "id": "q18",
+   "type": "write",
+   "q": "다음은 10진수 2026을 16진수로 바꿔 출력하는 C 프로그램이다. 실행 결과가 7EA가 되도록 빈칸 ①, ②에 알맞은 값을 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 2026, k = 0, i, r;\n    char hex[10];\n    while (n > 0) {\n        r = n % ( ① );\n        hex[k++] = r < 10 ? r + '0' : r - 10 + ( ② );\n        n = n / 16;\n    }\n    for (i = k - 1; i >= 0; i--) printf(\"%c\", hex[i]);\n    printf(\"\\n\");   // 출력: 7EA\n    return 0;\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "16"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "'A'",
+      "A",
+      "65"
+     ]
+    }
+   ],
+   "explain": "16진수는 16으로 나눈 나머지를 모아 거꾸로 읽는다. 2026 % 16 = 10, 126 % 16 = 14, 7 % 16 = 7.\n나머지가 10 이상이면 'A'부터 대응시키므로 r - 10 + 'A'(10 → 'A', 14 → 'E')이다. 9 이하는 r + '0'으로 숫자 문자를 만든다. 'A' 대신 아스키 코드 65를 써도 같다."
+  },
+  {
+   "id": "q19",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 3071, sum = 0, rev = 0;\n    while (n > 0) {\n        sum += n % 10;\n        rev = rev * 10 + n % 10;\n        n /= 10;\n    }\n    printf(\"%d %d\\n\", sum, rev);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "11 1703"
+   ],
+   "explain": "n=3071에서 끝자리부터 꺼낸다.\n1 → sum 1, rev 1\n7 → sum 8, rev 17\n0 → sum 8, rev 170\n3 → sum 11, rev 1703\n가운데 0도 rev에서는 자리를 차지한다."
+  },
+  {
+   "id": "q20",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, j, cnt = 0, last = 0;\n    for (i = 2; i <= 30; i++) {\n        for (j = 2; j < i; j++) {\n            if (i % j == 0) break;\n        }\n        if (j == i) {\n            cnt++;\n            last = i;\n        }\n    }\n    printf(\"%d %d\\n\", cnt, last);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "10 29"
+   ],
+   "explain": "안쪽 for가 약수를 찾으면 break로 빠져나와 j < i인 채로 끝나고, 약수가 없으면 j < i가 거짓이 될 때까지 돌아 j == i로 끝난다. 그래서 j == i면 소수다.\n2~30의 소수: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 → 10개, 마지막 29.\ni=2는 안쪽 반복을 한 번도 돌지 않고 j=2 == i라 소수로 센다."
+  }
+ ]
+}

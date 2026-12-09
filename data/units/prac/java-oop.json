@@ -1,0 +1,519 @@
+{
+ "id": "prac-java-oop",
+ "summary": "상속·다형성·예외 코드의 결과 쓰기. **생성자는 부모부터 실행**, **메서드는 실제 객체 기준·필드와 static 메서드는 참조 타입 기준**, **finally는 항상 실행**이라는 세 규칙으로 대부분의 문제가 풀린다.",
+ "cards": [
+  {
+   "title": "생성자 호출 순서",
+   "map": {
+    "label": "생성자 순서",
+    "leaves": [
+     "자식 생성자 첫 줄에 **super()가 자동**으로 들어감",
+     "출력은 **부모 → 자식** 순서",
+     "this(…)로 넘어가면 넘어간 생성자가 super() 담당"
+    ]
+   },
+   "body": [
+    "자식 객체를 만들면 자식 생성자가 먼저 호출되지만, 그 첫 줄에서 부모 생성자를 부르므로 **실행(출력)은 가장 위 부모부터** 내려온다. 첫 줄에 super(…)나 this(…)가 없으면 컴파일러가 super()를 넣는다.",
+    "super(인자)는 부모의 그 생성자를 골라 부른다. this(…)로 같은 클래스의 다른 생성자로 넘어가면 super() 호출은 넘어간 생성자가 맡는다(한 생성자에 super()와 this()를 함께 쓸 수 없다). 부모에 매개변수 없는 생성자가 없는데 자식이 super(…)를 쓰지 않으면 컴파일 오류다."
+   ],
+   "code": {
+    "lang": "java",
+    "src": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }   // super() 자동\nclass C extends B { C() { System.out.print(\"C\"); } }\n\nnew C();   // 호출: C() → B() → A()\n           // 출력: ABC"
+   }
+  },
+  {
+   "title": "오버라이딩과 동적 바인딩",
+   "map": {
+    "label": "동적 바인딩",
+    "leaves": [
+     "Parent p = new Child(); p.m() → **Child의 m()**",
+     "부모 메서드 안에서 부른 메서드도 **실제 객체 기준**",
+     "super.m()은 **부모 것을** 직접 호출"
+    ]
+   },
+   "body": [
+    "오버라이딩(Overriding, 재정의)은 상속받은 메서드를 이름·매개변수를 같게 하여 다시 정의하는 것이다. 부모 타입 변수에 자식 객체를 담고(업캐스팅) 메서드를 부르면, 변수 타입이 아니라 **실제 객체**의 메서드가 실행된다. 실행 시점에 결정되므로 동적 바인딩(Dynamic Binding)이라 한다.",
+    "추적 요령: 메서드 호출을 만나면 먼저 '이 객체가 실제로 무슨 클래스인가'를 확인하고, 그 클래스부터 위로 올라가며 처음 나오는 메서드를 실행한다. 부모에게 물려받은 메서드 안에서 다른 메서드를 부를 때도 같은 규칙이다.",
+    "super.메서드()는 동적 바인딩을 건너뛰고 바로 위 부모의 메서드를 실행한다. 바로 위 부모에 없으면 그 위로 올라가 찾는다."
+   ]
+  },
+  {
+   "title": "업캐스팅 함정: 필드와 static은 참조 타입 기준",
+   "map": {
+    "label": "업캐스팅 함정",
+    "leaves": [
+     "**메서드**는 실제 객체 기준",
+     "**필드**는 참조 변수의 타입 기준",
+     "static 메서드는 **숨김(hiding)**, 참조 타입 기준",
+     "부모 생성자에서 부른 재정의 메서드는 자식 필드가 **아직 0**"
+    ]
+   },
+   "table": {
+    "head": [
+     "Parent p = new Child();",
+     "따르는 것",
+     "결과"
+    ],
+    "rows": [
+     [
+      "p.method()",
+      "실제 객체 (Child)",
+      "Child의 메서드"
+     ],
+     [
+      "p.field",
+      "참조 타입 (Parent)",
+      "Parent의 필드"
+     ],
+     [
+      "p.staticMethod()",
+      "참조 타입 (Parent)",
+      "Parent의 static 메서드"
+     ],
+     [
+      "((Child) p).field",
+      "캐스팅한 타입 (Child)",
+      "Child의 필드"
+     ]
+    ]
+   },
+   "body": [
+    "필드는 오버라이딩되지 않는다. 자식이 같은 이름의 필드를 선언하면 객체 안에 부모 것과 자식 것 두 개가 생기고, 어느 것을 읽을지는 변수의 선언 타입이 정한다. 다만 getX()처럼 메서드로 읽으면 그 메서드가 실제 객체 것이므로 자식 필드가 나온다.",
+    "static 메서드도 재정의되지 않고 숨겨진다(hiding). 참조 변수의 타입으로 정해지므로 Parent 타입 변수로 부르면 Parent의 static 메서드다.",
+    "부모 생성자 안에서 재정의된 메서드를 부르면 자식 메서드가 실행되는데, 이때 자식 필드의 초기화(int r = 5)는 아직 안 된 상태라 기본값 0(참조형은 null)이 나온다. 자식 필드 초기화는 super()가 끝난 뒤에 이루어진다."
+   ],
+   "kind": "warn"
+  },
+  {
+   "title": "오버로딩·추상 클래스·인터페이스",
+   "map": {
+    "label": "문법 키워드",
+    "leaves": [
+     "오버로딩: 이름 같고 **매개변수가 다름**",
+     "abstract 메서드는 **몸체 없음**, 자식이 반드시 구현",
+     "상속은 **extends** 하나, 구현은 **implements** 여러 개"
+    ]
+   },
+   "table": {
+    "head": [
+     "구분",
+     "오버로딩 (Overloading)",
+     "오버라이딩 (Overriding)"
+    ],
+    "rows": [
+     [
+      "뜻",
+      "중복 정의",
+      "재정의"
+     ],
+     [
+      "관계",
+      "같은 클래스 안",
+      "부모와 자식 사이"
+     ],
+     [
+      "매개변수",
+      "개수나 타입이 다름",
+      "같음"
+     ],
+     [
+      "고르는 때",
+      "컴파일 시 인자 타입으로",
+      "실행 시 실제 객체로"
+     ]
+    ]
+   },
+   "body": [
+    "오버로딩 선택: 인자 타입이 정확히 맞는 것이 먼저이고, 없으면 자동 형변환(byte → short → int → long → float → double, char → int)이 되는 쪽으로 고른다. f('A')는 f(char)가 없고 f(int)가 있으면 int 버전이 불린다.",
+    "추상 클래스(abstract class)는 객체를 만들 수 없고, abstract 메서드는 자식이 반드시 구현한다. 인터페이스(interface)의 메서드는 자동으로 public abstract라서 구현 클래스에서 **public**을 빼면 컴파일 오류다. 둘 다 쓸 때는 class C extends B implements I1, I2처럼 extends를 앞에 쓴다."
+   ]
+  },
+  {
+   "title": "예외 처리 실행 흐름",
+   "map": {
+    "label": "try-catch-finally",
+    "leaves": [
+     "예외가 난 줄 **뒤는 건너뛰고** catch로",
+     "catch는 **위에서부터 하나만**, 하위 예외를 먼저",
+     "finally는 return·break가 있어도 **항상** 실행"
+    ]
+   },
+   "code": {
+    "lang": "java",
+    "src": "try {\n    System.out.print(\"1\");\n    int x = Integer.parseInt(\"a\");   // 여기서 예외\n    System.out.print(\"2\");            // 건너뜀\n} catch (NumberFormatException e) {\n    System.out.print(\"3\");\n} catch (Exception e) {\n    System.out.print(\"4\");            // 앞 catch가 잡아 실행 안 함\n} finally {\n    System.out.print(\"5\");\n}\nSystem.out.println(\"6\");              // 출력: 1356"
+   },
+   "after": [
+    "catch는 위에서부터 검사해 처음 맞는 하나만 실행한다. 부모 예외(Exception)를 자식 예외보다 위에 두면 아래 catch에 닿을 수 없어 컴파일 오류다. 메서드 안에서 잡지 못한 예외는 호출한 쪽으로 넘어간다.",
+    "try에서 return을 만나도 finally를 실행한 뒤 메서드를 빠져나간다. 반환값은 return 때 이미 정해지므로 finally에서 그 변수를 바꿔도 기본형 반환값은 바뀌지 않는다. catch에서 break해도 finally는 실행된다.",
+    "throw는 예외를 발생시키는 문장(throw new 예외(…)), throws는 메서드 선언부에 '이 예외를 호출한 쪽으로 넘긴다'고 적는 키워드다. 사용자 정의 예외는 Exception을 상속하고, super(msg)로 넘긴 메시지를 getMessage()로 꺼낸다."
+   ]
+  },
+  {
+   "title": "컬렉션 기본: ArrayList·HashMap",
+   "map": {
+    "label": "컬렉션",
+    "leaves": [
+     "list.remove(1)은 **인덱스 1** 삭제",
+     "map.put은 같은 키면 **덮어쓰고 이전 값** 반환",
+     "없는 키를 get하면 **null**"
+    ]
+   },
+   "table": {
+    "head": [
+     "코드",
+     "결과"
+    ],
+    "rows": [
+     [
+      "list.add(x) / list.add(i, x)",
+      "끝에 추가 / i번 자리에 끼워 넣기"
+     ],
+     [
+      "list.get(i), list.size()",
+      "i번 원소, 원소 개수"
+     ],
+     [
+      "list.remove(1)",
+      "인덱스 1의 원소 삭제 (int 인자)"
+     ],
+     [
+      "list.remove(Integer.valueOf(1))",
+      "값이 1인 원소 삭제 (객체 인자)"
+     ],
+     [
+      "map.put(k, v)",
+      "저장. 같은 키면 덮어쓰고 이전 값 반환 (처음이면 null)"
+     ],
+     [
+      "map.get(k) / map.getOrDefault(k, d)",
+      "값. 없으면 null / d"
+     ],
+     [
+      "map.containsKey(k), map.size()",
+      "키가 있는지, 키-값 쌍 개수"
+     ]
+    ]
+   },
+   "after": [
+    "제네릭(Generic) <Integer>, <String, Integer>는 담을 타입을 정한다. 기본형은 넣을 수 없어 Integer 같은 래퍼(wrapper) 클래스를 쓴다. HashMap은 저장 순서를 보장하지 않으므로 결과 쓰기 문제는 보통 get으로 꺼낸 값을 묻는다."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class A {\n    A() {\n        System.out.print(\"A\");\n    }\n\n    A(int n) {\n        System.out.print(\"a\" + n);\n    }\n}\n\nclass B extends A {\n    B() {\n        System.out.print(\"B\");\n    }\n\n    B(int n) {\n        super(n);\n        System.out.print(\"b\" + n);\n    }\n}\n\nclass C extends B {\n    C() {\n        this(3);\n        System.out.print(\"C\");\n    }\n\n    C(int n) {\n        System.out.print(\"c\" + n);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n        System.out.println();\n        new B(5);\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "ABc3C\na5b5"
+   ],
+   "explain": "new C(): C()의 첫 줄 this(3)으로 C(int)로 간다. C(int)에는 super 호출이 없어 super()가 자동으로 들어가 B() → 그 첫 줄의 super()로 A()가 실행된다. 출력은 가장 위부터 A, B, 이어서 C(int)의 c3, 마지막으로 C()로 돌아와 C. new B(5)는 super(5)로 A(int)를 골라 a5, 그다음 b5. 생성자를 부른 순서와 출력 순서가 반대라는 점이 핵심이다."
+  },
+  {
+   "id": "q2",
+   "type": "write",
+   "q": "다음 Java 코드에서 Car가 Vehicle을 상속하고 Movable을 구현하도록 빈칸 ①~③에 알맞은 키워드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "interface Movable {\n    void move();\n}\n\nclass Vehicle {\n    String name;\n\n    Vehicle(String name) {\n        this.name = name;\n    }\n}\n\nclass Car ( ① ) Vehicle ( ② ) Movable {\n    Car(String name) {\n        ( ③ )(name);\n    }\n\n    public void move() {\n        System.out.println(name + \" moves\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Movable m = new Car(\"K5\");\n        m.move();\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "extends"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "implements"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "super"
+     ]
+    }
+   ],
+   "explain": "클래스 상속은 extends, 인터페이스 구현은 implements이고 extends를 앞에 쓴다. Vehicle에는 매개변수 있는 생성자만 있어 기본 생성자가 없으므로 Car 생성자 첫 줄에서 super(name)으로 직접 불러야 한다. 쓰지 않으면 자동으로 들어가는 super()가 맞는 생성자를 찾지 못해 컴파일 오류다. 실행 결과는 K5 moves."
+  },
+  {
+   "id": "q3",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Animal {\n    String sound() {\n        return \"...\";\n    }\n\n    void speak() {\n        System.out.print(sound() + \" \");\n    }\n}\n\nclass Dog extends Animal {\n    String sound() {\n        return \"Bark\";\n    }\n}\n\nclass Puppy extends Dog {\n    void speak() {\n        System.out.print(\"Puppy:\");\n        super.speak();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal[] arr = { new Animal(), new Dog(), new Puppy() };\n        for (Animal a : arr) {\n            a.speak();\n        }\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "... Bark Puppy:Bark"
+   ],
+   "explain": "Animal 객체는 자기 sound()로 '...'. Dog는 speak()를 물려받았지만 그 안에서 부르는 sound()는 실제 객체 Dog의 것이라 Bark. Puppy는 'Puppy:'를 찍고 super.speak()로 부모 쪽 speak()(Dog에 없으니 Animal 것)를 실행하는데, 그 안의 sound()도 실제 객체 Puppy를 기준으로 찾아 Dog에게 물려받은 Bark가 나온다. 출력마다 뒤에 공백 하나가 붙는다."
+  },
+  {
+   "id": "q4",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Account {\n    int balance = 100;\n\n    void deposit(int m) {\n        balance += m;\n    }\n\n    String info() {\n        return \"B=\" + balance;\n    }\n}\n\nclass Saving extends Account {\n    void deposit(int m) {\n        super.deposit(m);\n        balance += m / 10;\n    }\n\n    String info() {\n        return \"S(\" + super.info() + \")\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Account a = new Saving();\n        a.deposit(50);\n        a.deposit(25);\n        System.out.println(a.info());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "S(B=182)"
+   ],
+   "explain": "a는 Account 타입이지만 실제 객체가 Saving이라 deposit()·info() 모두 Saving 것이 실행된다. deposit(50): super.deposit(50)으로 150, 50 / 10 = 5를 더해 155. deposit(25): 180, 25 / 10 = 2(정수 나눗셈)를 더해 182. info()는 super.info()로 부모 형식 \"B=182\"를 받아 S( )로 감싼다."
+  },
+  {
+   "id": "q5",
+   "type": "write",
+   "q": "다음 설명에 해당하는 용어를 보기에서 골라 쓰시오.\n상위 클래스에서 물려받은 메서드를 하위 클래스에서 **이름과 매개변수를 같게** 하여 내용만 다시 정의하는 것. 상위 클래스 타입 변수로 호출해도 하위 클래스의 메서드가 실행된다.",
+   "pool": [
+    "오버라이딩",
+    "오버로딩",
+    "캡슐화",
+    "상속",
+    "추상화",
+    "인터페이스",
+    "정보 은닉",
+    "다형성"
+   ],
+   "answer": [
+    "오버라이딩",
+    "Overriding",
+    "재정의",
+    "메서드 재정의",
+    "메서드 오버라이딩"
+   ],
+   "explain": "오버라이딩(Overriding, 재정의)이다. 반환형도 같아야 하고(하위 타입 반환은 허용), 접근 제한자를 부모보다 좁게 바꿀 수 없다. static·private·final 메서드는 오버라이딩되지 않는다. 같은 이름에 매개변수를 달리하는 오버로딩(Overloading)과 헷갈리지 않도록 철자까지 외운다."
+  },
+  {
+   "id": "q6",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Parent {\n    int x = 10;\n\n    int getX() {\n        return x;\n    }\n}\n\nclass Child extends Parent {\n    int x = 20;\n\n    int getX() {\n        return x;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        Child c = (Child) p;\n        System.out.println(p.x + \" \" + p.getX());\n        System.out.println(c.x + \" \" + ((Parent) c).x);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "10 20\n20 10"
+   ],
+   "explain": "p는 Parent 타입, 실제 객체는 Child다. 필드 p.x는 참조 타입 Parent의 x = 10, 메서드 p.getX()는 실제 객체 Child의 getX()가 실행되어 Child의 x = 20. c.x는 Child 타입이라 20, (Parent)로 바꿔 읽으면 Parent의 x = 10. Child 객체 안에는 x가 두 개 있다."
+  },
+  {
+   "id": "q7",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Base {\n    static String who() {\n        return \"Base\";\n    }\n\n    String me() {\n        return \"base\";\n    }\n}\n\nclass Derived extends Base {\n    static String who() {\n        return \"Derived\";\n    }\n\n    String me() {\n        return \"derived\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Base b = new Derived();\n        System.out.println(b.who() + \" \" + b.me());\n        System.out.println(Derived.who());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "Base derived\nDerived"
+   ],
+   "explain": "static 메서드는 오버라이딩되지 않고 숨겨진다(hiding). b의 선언 타입이 Base이므로 b.who()는 Base.who()로 Base. 인스턴스 메서드 me()는 동적 바인딩으로 실제 객체 Derived의 것이라 derived. Derived.who()는 Derived. static 메서드는 원래 클래스 이름으로 부르는 것이 정석이다."
+  },
+  {
+   "id": "q8",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Shape {\n    Shape() {\n        draw();\n    }\n\n    void draw() {\n        System.out.println(\"Shape\");\n    }\n}\n\nclass Circle extends Shape {\n    int r = 5;\n\n    Circle() {\n        super();\n        draw();\n    }\n\n    void draw() {\n        System.out.println(\"Circle \" + r);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Circle();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "Circle 0\nCircle 5"
+   ],
+   "explain": "new Circle() → super()로 Shape()가 먼저 실행된다. 그 안의 draw()는 실제 객체가 Circle이라 Circle의 draw()가 불리는데, 이때 Circle의 필드 초기화(r = 5)는 아직 실행되지 않아 r은 기본값 0이다. Shape()가 끝난 뒤 r = 5가 들어가고 Circle() 본문의 draw()에서 Circle 5. Shape가 출력된다고 착각하기 쉽다."
+  },
+  {
+   "id": "q9",
+   "type": "write",
+   "q": "부모 타입 참조 변수로 메서드를 호출할 때, 컴파일 시점이 아니라 **실행 시점**에 실제 객체의 타입을 보고 실행할 메서드를 결정하는 것을 무엇이라 하는지 쓰시오.",
+   "answer": [
+    "동적 바인딩",
+    "Dynamic Binding",
+    "동적 결합",
+    "런타임 바인딩",
+    "Late Binding",
+    "늦은 바인딩",
+    "Dynamic Dispatch",
+    "동적 디스패치"
+   ],
+   "explain": "동적 바인딩(Dynamic Binding)이다. 반대로 컴파일 때 정해지는 것은 정적 바인딩(Static Binding)으로 오버로딩 선택, static 메서드, 필드 접근이 여기에 해당한다. 동적 바인딩 덕분에 하나의 부모 타입으로 여러 자식 객체를 각자 다르게 동작시키는 다형성이 가능하다. 교재에 따라 동적 결합, 늦은 바인딩이라고도 한다."
+  },
+  {
+   "id": "q10",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static String f(int x) {\n        return \"int\";\n    }\n\n    static String f(double x) {\n        return \"double\";\n    }\n\n    static String f(String x) {\n        return \"String\";\n    }\n\n    static String f(int x, int y) {\n        return \"int,int\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(f('A') + \" \" + f(5L) + \" \" + f(3 + \"\"));\n        System.out.println(f(2, 'B') + \" \" + f(1.5f));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "int double String\nint,int double"
+   ],
+   "explain": "오버로딩은 인자 타입을 보고 컴파일 때 고른다. 'A'는 char라 정확히 맞는 것이 없어 char → int로 바뀌는 f(int). 5L은 long인데 long 버전이 없어 long → double로 바뀌는 f(double). 3 + \"\"는 문자열 \"3\"이라 f(String). f(2, 'B')는 'B'가 int로 바뀌어 f(int, int). 1.5f는 float → double로 f(double). 출력은 반환한 문자열 그대로다."
+  },
+  {
+   "id": "q11",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "abstract class Employee {\n    String name;\n\n    Employee(String name) {\n        this.name = name;\n    }\n\n    abstract int pay();\n\n    void print() {\n        System.out.println(name + \":\" + pay());\n    }\n}\n\nclass FullTime extends Employee {\n    FullTime(String name) {\n        super(name);\n    }\n\n    int pay() {\n        return 300;\n    }\n}\n\nclass PartTime extends Employee {\n    int hours;\n\n    PartTime(String name, int hours) {\n        super(name);\n        this.hours = hours;\n    }\n\n    int pay() {\n        return hours * 10;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Employee[] list = { new FullTime(\"Kim\"), new PartTime(\"Lee\", 12) };\n        int total = 0;\n        for (Employee e : list) {\n            e.print();\n            total += e.pay();\n        }\n        System.out.println(total);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "Kim:300\nLee:120\n420"
+   ],
+   "explain": "Employee는 추상 클래스라 직접 만들 수 없고 자식이 pay()를 구현한다. print()는 부모 메서드지만 안에서 부르는 pay()는 실제 객체 것이다. Kim은 FullTime이라 300, Lee는 PartTime이라 12 × 10 = 120, 합계 420. 자식 생성자의 super(name)이 부모 필드 name을 채운다."
+  },
+  {
+   "id": "q12",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "interface Calc {\n    int apply(int a, int b);\n}\n\nclass Add implements Calc {\n    public int apply(int a, int b) {\n        return a + b;\n    }\n}\n\nclass Mul implements Calc {\n    public int apply(int a, int b) {\n        return a * b;\n    }\n}\n\npublic class Main {\n    static int run(Calc c, int[] nums) {\n        int r = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            r = c.apply(r, nums[i]);\n        }\n        return r;\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {2, 3, 4};\n        System.out.println(run(new Add(), nums) + \" \" + run(new Mul(), nums));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "9 24"
+   ],
+   "explain": "run()은 Calc 인터페이스 타입으로 받아 넘어온 객체의 apply()를 부른다. Add: 2 + 3 = 5, 5 + 4 = 9. Mul: 2 × 3 = 6, 6 × 4 = 24. 인터페이스 메서드는 자동으로 public abstract라 구현 클래스의 apply 앞 public을 빼면 컴파일 오류다."
+  },
+  {
+   "id": "q13",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {4, 2, 0, 1};\n        int sum = 0;\n        for (int i = 0; i < 5; i++) {\n            try {\n                sum += 8 / a[i];\n                System.out.print(\"T\");\n            } catch (ArithmeticException e) {\n                System.out.print(\"A\");\n            } catch (ArrayIndexOutOfBoundsException e) {\n                System.out.print(\"I\");\n            } finally {\n                System.out.print(i);\n            }\n        }\n        System.out.println();\n        System.out.println(sum);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "T0T1A2T3I4\n14"
+   ],
+   "explain": "i=0: 8 / 4 = 2, T, finally 0. i=1: 8 / 2 = 4, T, 1. i=2: 8 / 0 → ArithmeticException. 예외가 난 줄 뒤의 print(\"T\")는 건너뛰고 A, 2. i=3: 8 / 1 = 8, T, 3. i=4: a[4]는 범위 밖이라 ArrayIndexOutOfBoundsException → I, 4. sum = 2 + 4 + 8 = 14. 예외를 잡았으므로 반복문은 계속된다."
+  },
+  {
+   "id": "q14",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int parse(String s) {\n        try {\n            System.out.print(\"p\");\n            return Integer.parseInt(s.trim());\n        } finally {\n            System.out.print(\"f\");\n        }\n    }\n\n    public static void main(String[] args) {\n        String[] data = {\" 12\", \"x\", null};\n        for (String s : data) {\n            try {\n                int n = parse(s);\n                System.out.print(n);\n            } catch (NumberFormatException e) {\n                System.out.print(\"N\");\n            } catch (Exception e) {\n                System.out.print(\"E\");\n            }\n            System.out.print(\"/\");\n        }\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "pf12/pfN/pfE/"
+   ],
+   "explain": "\" 12\": parse()가 p를 찍고, trim()한 \"12\"를 12로 바꿔 return하기 전에 finally가 f를 찍는다. main에서 12 출력. \"x\": parseInt가 NumberFormatException → parse의 finally가 f → 예외가 main으로 넘어와 첫 catch가 N. null: s.trim()에서 NullPointerException → f → 첫 catch와 맞지 않아 다음 catch(Exception)가 E. 매번 try-catch 뒤의 /가 찍힌다."
+  },
+  {
+   "id": "q15",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int x = 0;\n\n    static int test() {\n        try {\n            x = 1;\n            return x;\n        } finally {\n            x = 2;\n            System.out.print(\"F\");\n        }\n    }\n\n    public static void main(String[] args) {\n        int r = test();\n        System.out.println(\" \" + r + \" \" + x);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "F 1 2"
+   ],
+   "explain": "try의 return x에서 반환값 1이 정해진 뒤 finally가 실행된다. finally에서 x = 2로 바꾸고 F를 찍지만 이미 정해진 반환값 1은 바뀌지 않는다. main은 \" \" + r + \" \" + x로 ' 1 2'를 이어 찍어 F 1 2. static 변수 x 자체는 2가 되었다."
+  },
+  {
+   "id": "q16",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class AgeException extends Exception {\n    AgeException(String msg) {\n        super(msg);\n    }\n}\n\npublic class Main {\n    static void check(int age) throws AgeException {\n        if (age < 0) {\n            throw new AgeException(\"negative\");\n        }\n        System.out.print(\"ok \");\n    }\n\n    public static void main(String[] args) {\n        int[] ages = {20, -1, 30};\n        for (int a : ages) {\n            try {\n                check(a);\n            } catch (AgeException e) {\n                System.out.print(e.getMessage() + \" \");\n                break;\n            } finally {\n                System.out.print(\"[\" + a + \"] \");\n            }\n        }\n        System.out.println(\"end\");\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "ok [20] negative [-1] end"
+   ],
+   "explain": "20: 예외 없이 ok, finally로 [20]. -1: throw로 AgeException 발생 → catch에서 getMessage()로 negative를 찍고 break. 반복문을 빠져나가기 전에 finally가 실행되어 [-1]. 30은 처리되지 않고 end. 생성자의 super(msg)가 메시지를 부모 Exception에 넘겨 getMessage()로 꺼낼 수 있다."
+  },
+  {
+   "id": "q17",
+   "type": "write",
+   "q": "다음 Java 코드의 빈칸 ①~④에 알맞은 키워드를 쓰시오. 실행 결과는 ok over done이다.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void withdraw(int amount) ( ① ) Exception {\n        if (amount > 100) {\n            ( ② ) new Exception(\"over\");\n        }\n        System.out.print(\"ok \");\n    }\n\n    public static void main(String[] args) {\n        try {\n            withdraw(50);\n            withdraw(500);\n        } ( ③ ) (Exception e) {\n            System.out.print(e.getMessage() + \" \");\n        } ( ④ ) {\n            System.out.println(\"done\");\n        }\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "throws"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "throw"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "catch"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "finally"
+     ]
+    }
+   ],
+   "explain": "메서드 선언부에서 '이 예외를 호출한 쪽으로 넘긴다'고 밝히는 것은 throws(s가 붙음), 예외 객체를 실제로 던지는 문장은 throw다. withdraw(50)은 ok, withdraw(500)에서 예외가 나 catch가 getMessage()로 over를 찍고, finally가 done을 찍는다. throw와 throws를 바꿔 쓰는 실수가 많다."
+  },
+  {
+   "id": "q18",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> list = new ArrayList<>();\n        for (int i = 1; i <= 5; i++) {\n            list.add(i * 10);\n        }\n        list.remove(1);\n        list.remove(Integer.valueOf(40));\n        list.add(1, 99);\n        for (int n : list) {\n            System.out.print(n + \" \");\n        }\n        System.out.println();\n        System.out.println(list.size() + \" \" + list.get(2) + \" \" + list.indexOf(50));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "10 99 30 50\n4 30 3"
+   ],
+   "explain": "처음 [10, 20, 30, 40, 50]. remove(1)은 int 인자라 **인덱스 1**(20)을 삭제 → [10, 30, 40, 50]. remove(Integer.valueOf(40))은 객체 인자라 값 40을 삭제 → [10, 30, 50]. add(1, 99)는 1번 자리에 끼워 넣어 [10, 99, 30, 50]. size() = 4, get(2) = 30, indexOf(50) = 3."
+  },
+  {
+   "id": "q19",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] words = {\"cat\", \"dog\", \"cat\", \"bird\", \"cat\", \"dog\"};\n        HashMap<String, Integer> map = new HashMap<>();\n        for (String w : words) {\n            map.put(w, map.getOrDefault(w, 0) + 1);\n        }\n        Integer old = map.put(\"dog\", 7);\n        System.out.println(map.get(\"cat\") + \" \" + old + \" \" + map.get(\"dog\"));\n        System.out.println(map.size() + \" \" + map.get(\"fish\") + \" \" + map.containsKey(\"bird\"));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2 7\n3 null true"
+   ],
+   "explain": "getOrDefault(w, 0) + 1로 단어 수를 센다: cat 3, dog 2, bird 1. put(\"dog\", 7)은 같은 키라 값을 덮어쓰고 이전 값 2를 돌려준다. 없는 키 fish를 get하면 예외가 아니라 null. 키는 cat, dog, bird 3개이고 bird가 있으므로 containsKey는 true."
+  }
+ ]
+}

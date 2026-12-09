@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "정보처리기사 필기 노트",
+  "name": "정보처리기사 노트",
   "short_name": "정처기",
-  "description": "정보처리기사 필기 대비 개념 정리, 확인문제, 과목별 모의고사, 오답노트",
+  "description": "정보처리기사 필기·실기 대비 개념 정리, 확인문제, 모의고사, 오답노트",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

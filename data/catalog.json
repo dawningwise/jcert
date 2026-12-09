@@ -1248,6 +1248,226 @@
     "보안 솔루션",
     "취약점 분석"
    ]
+  },
+  {
+   "id": "prac-c-basic",
+   "subject": "prac",
+   "major": 1,
+   "title": "C 코드 결과 쓰기 ①: 연산자·제어문·배열·문자열",
+   "file": "data/units/prac/c-basic.json",
+   "areas": [
+    10
+   ],
+   "related": [
+    "lang-c-basics",
+    "lang-c-language"
+   ]
+  },
+  {
+   "id": "prac-c-pointer",
+   "subject": "prac",
+   "major": 1,
+   "title": "C 코드 결과 쓰기 ②: 포인터·구조체·함수·재귀",
+   "file": "data/units/prac/c-pointer.json",
+   "areas": [
+    10
+   ],
+   "related": [
+    "lang-c-language"
+   ]
+  },
+  {
+   "id": "prac-java-basic",
+   "subject": "prac",
+   "major": 1,
+   "title": "Java 코드 결과 쓰기 ①: 클래스·static·배열·문자열",
+   "file": "data/units/prac/java-basic.json",
+   "areas": [
+    10,
+    4
+   ],
+   "related": [
+    "lang-java",
+    "lang-c-basics"
+   ]
+  },
+  {
+   "id": "prac-java-oop",
+   "subject": "prac",
+   "major": 1,
+   "title": "Java 코드 결과 쓰기 ②: 상속·오버라이딩·예외",
+   "file": "data/units/prac/java-oop.json",
+   "areas": [
+    10,
+    4
+   ],
+   "related": [
+    "lang-java",
+    "dev-oop",
+    "lang-library"
+   ]
+  },
+  {
+   "id": "prac-python",
+   "subject": "prac",
+   "major": 1,
+   "title": "Python 코드 결과 쓰기: 리스트·문자열·딕셔너리·클래스",
+   "file": "data/units/prac/python.json",
+   "areas": [
+    10
+   ],
+   "related": [
+    "lang-python-script"
+   ]
+  },
+  {
+   "id": "prac-algorithm",
+   "subject": "prac",
+   "major": 1,
+   "title": "알고리즘·자료구조 코드: 정렬·탐색·스택·트리",
+   "file": "data/units/prac/algorithm.json",
+   "areas": [
+    10,
+    7,
+    11
+   ],
+   "related": [
+    "dev-algorithm",
+    "lang-data-structures"
+   ]
+  },
+  {
+   "id": "prac-sql-write",
+   "subject": "prac",
+   "major": 2,
+   "title": "SQL 작성: DDL·DML·DCL·SELECT",
+   "file": "data/units/prac/sql-write.json",
+   "areas": [
+    8,
+    2
+   ],
+   "related": [
+    "db-basic-sql",
+    "db-applied-sql",
+    "db-advanced-sql"
+   ]
+  },
+  {
+   "id": "prac-sql-result",
+   "subject": "prac",
+   "major": 2,
+   "title": "SQL 실행 결과 쓰기: 집계·그룹·조인·서브쿼리",
+   "file": "data/units/prac/sql-result.json",
+   "areas": [
+    8,
+    2
+   ],
+   "related": [
+    "db-applied-sql",
+    "db-advanced-sql"
+   ]
+  },
+  {
+   "id": "prac-db-theory",
+   "subject": "prac",
+   "major": 2,
+   "title": "데이터베이스 이론 단답: 정규화·관계대수·트랜잭션",
+   "file": "data/units/prac/db-theory.json",
+   "areas": [
+    11,
+    2
+   ],
+   "related": [
+    "db-normalization",
+    "db-relational-model",
+    "db-basic-sql",
+    "db-data-modeling"
+   ]
+  },
+  {
+   "id": "prac-se",
+   "subject": "prac",
+   "major": 3,
+   "title": "SW공학 단답: 요구사항·UML·디자인 패턴·모듈화",
+   "file": "data/units/prac/se.json",
+   "areas": [
+    1,
+    4
+   ],
+   "related": [
+    "dev-requirements",
+    "dev-uml",
+    "dev-design-patterns",
+    "dev-modularity",
+    "dev-architecture"
+   ]
+  },
+  {
+   "id": "prac-testing",
+   "subject": "prac",
+   "major": 3,
+   "title": "테스트 단답: 기법·커버리지·통합 테스트",
+   "file": "data/units/prac/testing.json",
+   "areas": [
+    7
+   ],
+   "related": [
+    "dev-testing",
+    "dev-integration-test"
+   ]
+  },
+  {
+   "id": "prac-interface",
+   "subject": "prac",
+   "major": 3,
+   "title": "인터페이스·화면·패키징 단답",
+   "file": "data/units/prac/interface.json",
+   "areas": [
+    3,
+    5,
+    6,
+    12
+   ],
+   "related": [
+    "dev-interface-design",
+    "dev-interface-impl",
+    "dev-ui",
+    "dev-packaging",
+    "dev-implementation"
+   ]
+  },
+  {
+   "id": "prac-security",
+   "subject": "prac",
+   "major": 3,
+   "title": "보안 단답: 공격 기법·시큐어 코딩·암호·접근통제",
+   "file": "data/units/prac/security.json",
+   "areas": [
+    9
+   ],
+   "related": [
+    "mgmt-attacks",
+    "mgmt-secure-weakness",
+    "mgmt-crypto",
+    "mgmt-server-security"
+   ]
+  },
+  {
+   "id": "prac-os-network",
+   "subject": "prac",
+   "major": 3,
+   "title": "OS·네트워크 계산과 단답: 페이지 교체·스케줄링·서브넷",
+   "file": "data/units/prac/os-network.json",
+   "areas": [
+    11
+   ],
+   "related": [
+    "lang-memory",
+    "lang-process",
+    "lang-ip-tcp",
+    "lang-network",
+    "lang-os"
+   ]
   }
  ],
  "glossaries": [
@@ -1267,5 +1487,149 @@
    "subject": "mgmt",
    "file": "data/terms/mgmt.json"
   }
- ]
+ ],
+ "practical": {
+  "exam": {
+   "name": "정보처리기사 실기",
+   "subject": "정보처리실무",
+   "format": "필답형",
+   "questions": 20,
+   "minutes": 150,
+   "points": 5,
+   "pass": 60,
+   "basis": "2026 실기 출제기준(정보처리실무). 2027~2029 기준도 실기 범위는 같다고 알려져 있음(큐넷 원문 미확인)"
+  },
+  "subject": {
+   "name": "정보처리 실무",
+   "short": "실기",
+   "color": "#9c36b5"
+  },
+  "groups": [
+   {
+    "no": 1,
+    "title": "코드 읽고 결과 쓰기",
+    "mock": 9
+   },
+   {
+    "no": 2,
+    "title": "SQL과 데이터베이스",
+    "mock": 4
+   },
+   {
+    "no": 3,
+    "title": "용어·계산 단답",
+    "mock": 7
+   }
+  ],
+  "majors": [
+   {
+    "no": 1,
+    "title": "요구사항 확인",
+    "items": [
+     "현행 시스템 분석하기",
+     "요구사항 확인하기",
+     "분석모델 확인하기"
+    ]
+   },
+   {
+    "no": 2,
+    "title": "데이터 입출력 구현",
+    "items": [
+     "논리 데이터저장소 확인하기",
+     "물리 데이터저장소 설계하기",
+     "데이터 조작 프로시저 작성하기",
+     "데이터 조작 프로시저 최적화하기"
+    ]
+   },
+   {
+    "no": 3,
+    "title": "통합 구현",
+    "items": [
+     "연계 데이터 구성하기",
+     "연계 메커니즘 구성하기",
+     "내외부 연계 모듈 구현하기"
+    ]
+   },
+   {
+    "no": 4,
+    "title": "서버프로그램 구현",
+    "items": [
+     "개발환경 구축하기",
+     "공통 모듈 구현하기",
+     "서버 프로그램 구현하기",
+     "배치 프로그램 구현하기"
+    ]
+   },
+   {
+    "no": 5,
+    "title": "인터페이스 구현",
+    "items": [
+     "인터페이스 설계 확인하기",
+     "인터페이스 기능 구현하기",
+     "인터페이스 구현 검증하기"
+    ]
+   },
+   {
+    "no": 6,
+    "title": "화면 설계",
+    "items": [
+     "UI 요구사항 확인하기",
+     "UI 설계하기"
+    ]
+   },
+   {
+    "no": 7,
+    "title": "애플리케이션 테스트 관리",
+    "items": [
+     "애플리케이션 테스트 케이스 설계하기",
+     "애플리케이션 통합 테스트하기",
+     "애플리케이션 성능 개선하기"
+    ]
+   },
+   {
+    "no": 8,
+    "title": "SQL 응용",
+    "items": [
+     "절차형 SQL 작성하기",
+     "응용 SQL 작성하기"
+    ]
+   },
+   {
+    "no": 9,
+    "title": "소프트웨어 개발 보안 구축",
+    "items": [
+     "SW개발 보안 설계하기",
+     "SW개발 보안 구현하기"
+    ]
+   },
+   {
+    "no": 10,
+    "title": "프로그래밍 언어 활용",
+    "items": [
+     "기본문법 활용하기",
+     "언어특성 활용하기",
+     "라이브러리 활용하기"
+    ]
+   },
+   {
+    "no": 11,
+    "title": "응용 SW 기초 기술 활용",
+    "items": [
+     "운영체제 기초 활용하기",
+     "데이터베이스 기초 활용하기",
+     "네트워크 기초 활용하기",
+     "기본 개발환경 구축하기"
+    ]
+   },
+   {
+    "no": 12,
+    "title": "제품소프트웨어 패키징",
+    "items": [
+     "제품소프트웨어 패키징하기",
+     "제품소프트웨어 매뉴얼 작성하기",
+     "제품소프트웨어 버전관리하기"
+    ]
+   }
+  ]
+ }
 }

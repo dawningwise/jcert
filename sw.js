@@ -1,7 +1,7 @@
 // 오프라인용 서비스 워커. 네트워크 우선: 인터넷이 되면 항상 최신 내용, 안 되면 마지막으로 본 내용을 보여 준다.
 // 화면 파일 목록을 바꾸면 CACHE 이름의 숫자를 올린다(예전 캐시는 activate에서 지움).
 // 같은 주소(dawningwise.github.io)의 다른 앱(jstudy)과 캐시 저장소를 같이 쓰므로, 이름이 'jcert-'로 시작하는 캐시만 다룬다.
-const CACHE = 'jcert-v1';
+const CACHE = 'jcert-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'manifest.json', 'data/catalog.json', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {

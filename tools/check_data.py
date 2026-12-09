@@ -84,10 +84,23 @@ for m in cat["units"]:
     if uid in unit_ids:
         err(f"단원 id 중복: {uid}")
     unit_ids.add(uid)
-    if m["subject"] not in subjects:
+    prac = m["subject"] == "prac"
+    if prac:
+        # 실기 단원: major는 유형 묶음(practical.groups) 번호, areas는 실기 주요항목 번호, related는 필기 단원
+        P = cat.get("practical") or {}
+        if m.get("major") not in {g["no"] for g in P.get("groups", [])}:
+            err(f"{uid}: practical.groups에 없는 묶음 번호 {m.get('major')}")
+        pm = {x["no"] for x in P.get("majors", [])}
+        if not m.get("areas") or any(a not in pm for a in m["areas"]):
+            err(f"{uid}: areas는 실기 주요항목 번호(1~{len(pm)}) 목록")
+        if m.get("covers"):
+            err(f"{uid}: 실기 단원은 covers 대신 areas")
+    elif m["subject"] not in subjects:
         err(f"{uid}: 없는 과목 {m['subject']}")
     majors = {x["no"]: x for x in subjects.get(m["subject"], {}).get("majors", [])}
-    if m.get("major") not in majors:
+    if prac:
+        pass
+    elif m.get("major") not in majors:
         err(f"{uid}: 과목 {m['subject']}에 없는 주요항목 번호 {m.get('major')}")
     else:
         topics = [t for it in majors[m["major"]]["items"] for t in it["topics"]]
@@ -115,7 +128,31 @@ for m in cat["units"]:
             err(f"문제 id 중복: {where}")
         seen.add(qid)
         t = q.get("type")
-        if t == "choice":
+        if prac and t not in ("write", "self"):
+            err(f"{where}: 실기 문제는 write 또는 self")
+        if t == "write":
+            bl = q.get("blanks")
+            groups = [b.get("answer") for b in bl] if isinstance(bl, list) else [q.get("answer")]
+            if isinstance(bl, list) and ("answer" in q or not 2 <= len(bl) <= 5 or len({b.get("label") for b in bl}) != len(bl)):
+                err(f"{where}: blanks는 label이 서로 다른 2~5칸, answer와 함께 쓰지 않음")
+            for g in groups:
+                if not (isinstance(g, list) and g and all(isinstance(a, str) and a.strip() for a in g)):
+                    err(f"{where}: 정답은 비어 있지 않은 문자열 배열")
+            if q.get("output") and isinstance(bl, list):
+                err(f"{where}: output은 답 하나짜리에만")
+            if "pool" in q:
+                pl = q["pool"]
+                if not isinstance(pl, list) or len(pl) < 4 or len(set(pl)) != len(pl):
+                    err(f"{where}: pool은 서로 다른 보기 4개 이상")
+                elif not all(isinstance(g, list) and any(a in pl for a in g) for g in groups):
+                    err(f"{where}: 정답이 pool 글자 그대로 들어 있지 않음")
+        elif t == "self":
+            a = q.get("answer")
+            if isinstance(a, dict):
+                check_code(where + " answer", a)
+            elif not (isinstance(a, str) and a.strip()):
+                err(f"{where}: self의 answer는 모범 답안 문자열 또는 {{lang, src}}")
+        elif t == "choice":
             n = len(q.get("choices", []))
             if n != 4:
                 err(f"{where}: 필기는 4지선다, 보기 {n}개")
@@ -141,6 +178,11 @@ for m in cat["units"]:
         if t == "choice" and not q.get("fixedOrder") and any(c in (q.get("explain", "") + q.get("q", "")) for c in "①②③④"):
             err(f"{where}: 보기가 섞이므로 ①~④로 보기를 가리키지 말 것 (보기 내용으로 쓰거나 fixedOrder: true)")
         q_total += 1
+
+for m in cat["units"]:
+    for r in m.get("related", []):
+        if r not in unit_ids or r.startswith("prac-"):
+            err(f"{m['id']}: related는 있는 필기 단원 id ({r})")
 
 # 시험 일정: from ≤ to, 날짜 형식
 for r in cat.get("schedule", []):
@@ -306,4 +348,9 @@ for sid, sj in subjects.items():
     allt = [t for mj in sj["majors"] for it in mj["items"] for t in it["topics"]]
     n = sum((sid, t) in cov for t in allt)
     print(f"출제기준 {sj['no']}과목 {sj['name']}: 세세항목 {n}/{len(allt)}")
+P = cat.get("practical")
+if P:
+    areas = {a for m in cat["units"] if m["subject"] == "prac" for a in m.get("areas", [])}
+    pu = [m for m in cat["units"] if m["subject"] == "prac"]
+    print(f"실기 {P['exam']['subject']}: 단원 {len(pu)}개, 주요항목 {len(areas & {x['no'] for x in P['majors']})}/{len(P['majors'])}")
 print(f"OK: 단원 {len(unit_ids)}개, 문제 {q_total}개, 그림 {len(used_figs)}개, 용어 {term_total}개(한자 풀이 {hanja_total}개)")

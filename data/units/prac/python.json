@@ -1,0 +1,507 @@
+{
+ "id": "prac-python",
+ "summary": "실기 Python 문제는 대부분 **실행 결과를 쓰는** 문제다. **슬라이싱**(끝 미포함, 음수 인덱스, [::-1]), 리스트·문자열·딕셔너리 **메서드의 반환값**, // · % · ** 연산, lambda·map·filter·sorted, **클래스와 상속**을 변수표로 추적하고, 리스트 [1, 2]·문자열 원소 ['a'] 같은 **출력 모양**까지 그대로 쓴다.",
+ "cards": [
+  {
+   "title": "Python 결과 문제 푸는 순서",
+   "map": {
+    "label": "추적 요령",
+    "leaves": [
+     "변수표를 그려 **줄마다 값 갱신**",
+     "print 한 번 = **한 줄** (end로 바뀜)",
+     "리스트·문자열·딕셔너리 **출력 모양**까지 그대로"
+    ]
+   },
+   "body": [
+    "실기의 Python 문제는 거의 '실행 결과를 쓰시오'다. 코드를 위에서 아래로 읽으며 변수표(변수 이름과 현재 값)를 옆에 적고, 값이 바뀔 때마다 고쳐 쓴다. 반복문은 회차마다 한 줄씩 적는다.",
+    "답은 **화면에 찍히는 글자 그대로** 쓴다. 리스트는 대괄호와 쉼표 뒤 공백까지 [1, 2, 3], 문자열 원소는 작은따옴표 ['a', 'b'], 딕셔너리는 {'a': 1}, 튜플은 (1, 2), 원소 하나짜리 튜플은 (1,) 모양이다. print(\"a\")처럼 문자열 자체를 찍으면 따옴표가 없다.",
+    "print는 끝에 줄바꿈을 붙인다. 여러 값을 쉼표로 넘기면 사이에 공백 하나가 들어간다. sep는 값 사이 글자, end는 끝 글자를 바꾼다."
+   ],
+   "table": {
+    "head": [
+     "코드",
+     "출력"
+    ],
+    "rows": [
+     [
+      "print([1, 'a', 2.0])",
+      "[1, 'a', 2.0]"
+     ],
+     [
+      "print({'k': 1}, (3,))",
+      "{'k': 1} (3,)"
+     ],
+     [
+      "print(1, 2, sep='-')",
+      "1-2"
+     ],
+     [
+      "print('A', end='') ; print('B')",
+      "AB"
+     ],
+     [
+      "print(None, True)",
+      "None True"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "슬라이싱 한 번에 끝내기",
+   "map": {
+    "label": "슬라이싱",
+    "leaves": [
+     "[시작:끝:간격], **끝은 포함 안 함**",
+     "음수 인덱스: -1이 **마지막**",
+     "[::-1]은 **뒤집기**"
+    ]
+   },
+   "body": [
+    "a[start:stop:step]은 start부터 step씩 움직이며 stop **바로 앞**까지 가져온다. start를 비우면 처음(step이 음수면 끝), stop을 비우면 끝(step이 음수면 처음)까지다.",
+    "음수 인덱스는 길이를 더해 양수로 바꾸면 헷갈리지 않는다. 길이 6인 리스트의 -2는 4번이다. step이 음수면 오른쪽에서 왼쪽으로 가므로 start가 stop보다 커야 원소가 나온다(아니면 빈 리스트 [])."
+   ],
+   "code": {
+    "lang": "python",
+    "src": "a = [0, 1, 2, 3, 4, 5]\nprint(a[1:4])    # [1, 2, 3]\nprint(a[-2:])    # [4, 5]\nprint(a[::2])    # [0, 2, 4]\nprint(a[4:1:-1]) # [4, 3, 2]\nprint(a[1:4:-1]) # []\nprint(\"abc\"[::-1])  # cba"
+   },
+   "after": [
+    "범위를 벗어난 슬라이스는 오류 없이 있는 데까지만 가져온다(a[3:100]은 [3, 4, 5]). 인덱싱 a[100]은 IndexError다."
+   ]
+  },
+  {
+   "title": "메서드가 돌려주는 값",
+   "map": {
+    "label": "메서드 반환값",
+    "leaves": [
+     "append·extend·insert·sort·remove는 **None**",
+     "pop은 **꺼낸 값**",
+     "find 실패는 **-1**, get 실패는 **None**"
+    ]
+   },
+   "body": [
+    "리스트 메서드 대부분은 리스트를 **그 자리에서 바꾸고 None을 돌려준다**. 그래서 b = a.sort()이면 b는 None이다. 새 리스트가 필요하면 sorted(a)를 쓴다.",
+    "문자열은 바꿀 수 없는(immutable) 자료형이라 upper·replace·strip 같은 메서드는 **새 문자열을 돌려주고 원본은 그대로**다. s.upper()만 쓰고 결과를 받지 않으면 s는 바뀌지 않는다."
+   ],
+   "table": {
+    "head": [
+     "메서드",
+     "하는 일",
+     "반환"
+    ],
+    "rows": [
+     [
+      "a.append(x)",
+      "x를 **원소 하나**로 끝에 추가",
+      "None"
+     ],
+     [
+      "a.extend(it)",
+      "it의 원소를 **하나씩** 끝에 추가",
+      "None"
+     ],
+     [
+      "a.insert(i, x)",
+      "i번 자리에 x 끼우기",
+      "None"
+     ],
+     [
+      "a.pop() / a.pop(i)",
+      "끝(또는 i번) 원소 꺼내기",
+      "꺼낸 값"
+     ],
+     [
+      "a.remove(x)",
+      "**처음 나오는** x 하나 삭제",
+      "None"
+     ],
+     [
+      "s.find(t)",
+      "t가 처음 나오는 위치",
+      "없으면 -1"
+     ],
+     [
+      "s.split(sep)",
+      "sep로 잘라 리스트",
+      "리스트"
+     ],
+     [
+      "sep.join(리스트)",
+      "원소 사이에 sep 넣어 잇기",
+      "문자열"
+     ],
+     [
+      "s.replace(a, b, n)",
+      "a를 b로 (n개만)",
+      "새 문자열"
+     ],
+     [
+      "d.get(k, 기본값)",
+      "키가 없으면 기본값(생략 시 None)",
+      "값"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "연산자·range·내장 함수",
+   "map": {
+    "label": "연산자",
+    "leaves": [
+     "/ 는 항상 **실수** (8 / 4 → 2.0)",
+     "// 는 **내림**, -7 // 2 → -4",
+     "** 는 **오른쪽부터** (2**3**2 = 512)"
+    ]
+   },
+   "body": [
+    "/ 는 나누어떨어져도 결과가 float라 2.0처럼 소수점이 붙는다. // 는 몫을 **작은 쪽으로 내림**하므로 음수에서 C·Java와 다르다(C는 0 쪽으로 버림: -7 / 2 = -3). % 의 부호는 나누는 수를 따른다: -7 % 2 = 1.",
+    "range(시작, 끝, 간격)도 끝을 포함하지 않는다. range(10, 0, -3)은 10, 7, 4, 1이다.",
+    "map·filter는 결과를 바로 보여 주지 않으므로 list()로 감싸야 [ ] 모양으로 출력된다. sorted(key=함수)는 각 원소에 함수를 적용한 값으로 비교하고, 값이 같은 원소는 **원래 순서를 유지**한다(안정 정렬). reverse=True여도 같은 값끼리의 순서는 그대로다."
+   ],
+   "code": {
+    "lang": "python",
+    "src": "print(7 // 2, -7 // 2, 7 % -2, -7 % 2)  # 3 -4 -1 1\nprint(2 ** 3 ** 2, 9 / 3)                # 512 3.0\nprint(list(map(lambda x: x * 10, [1, 2])))  # [10, 20]"
+   }
+  },
+  {
+   "title": "클래스·상속 추적",
+   "map": {
+    "label": "클래스",
+    "leaves": [
+     "객체 생성 때 **__init__** 자동 실행",
+     "self.x는 객체마다, 클래스 변수는 **공유**",
+     "자식에 같은 이름 메서드 → **자식 것 실행**"
+    ]
+   },
+   "body": [
+    "Counter(5)처럼 객체를 만들면 __init__(self, start)가 자동으로 불리고, self는 방금 만든 객체다. self.n은 객체마다 따로, 클래스 안 바로 아래에 쓴 변수(클래스 변수)는 모든 객체가 함께 쓴다.",
+    "부모 메서드 안에서 self.메서드()를 부르면 **실제 객체의 클래스**에서 먼저 찾는다. 자식이 그 메서드를 재정의(오버라이딩)했으면 자식 것이 실행된다. super().__init__(…)는 부모의 생성자를 부른다.",
+    "추적할 때는 객체마다 칸을 만들어 속성 값을 적고, 메서드 호출을 만날 때마다 '어느 클래스의 메서드인가'부터 정한다."
+   ]
+  },
+  {
+   "title": "자주 틀리는 부분: Python 출력",
+   "kind": "warn",
+   "map": {
+    "label": "헷갈리는 점",
+    "leaves": [
+     "b = a는 **같은 리스트** (복사 아님)",
+     "append([1, 2])는 **원소 1개** 추가",
+     "True·False·None **첫 글자 대문자**",
+     "집합 출력 순서는 **정해지지 않음**"
+    ]
+   },
+   "body": [
+    "**참조 공유**: b = a 뒤 b.append(4)를 하면 a도 바뀐다. a[:]나 a.copy()로 만든 것은 다른 리스트다. a is b는 같은 객체인지, a == b는 값이 같은지 본다.",
+    "**append와 extend**: a.append([1, 2])는 리스트 자체를 원소 하나로 넣고(길이 +1), a.extend([1, 2])는 1과 2를 따로 넣는다(길이 +2).",
+    "**실수 출력**: 7 / 2는 3.5, 8 / 4는 2.0이다. 답에 2라고 쓰면 틀린다.",
+    "**불리언·None**: print(3 > 2)는 True, 값을 돌려주지 않는 함수의 결과를 찍으면 None이다. true·none처럼 소문자로 쓰지 않는다.",
+    "**집합**: {3, 1, 2}를 그대로 출력하면 순서가 보장되지 않는다. 시험 코드에서 집합은 대개 sorted()나 len()으로 감싸 나오므로 그 결과(정렬된 리스트, 개수)를 쓴다.",
+    "**딕셔너리 순서**: Python 3.7부터 딕셔너리는 **넣은 순서**를 기억한다. 이미 있는 키의 값을 바꿔도 자리는 그대로다."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = [10, 20, 30, 40, 50, 60, 70]\nprint(a[2:5])\nprint(a[-3:])\nprint(a[::3])\nprint(a[5:1:-2])"
+   },
+   "output": true,
+   "answer": [
+    "[30, 40, 50]\n[50, 60, 70]\n[10, 40, 70]\n[60, 40]"
+   ],
+   "explain": "a[2:5]는 2·3·4번(5번 제외)으로 [30, 40, 50]이다. a[-3:]은 길이 7이니 4번부터 끝까지 [50, 60, 70]. a[::3]은 0·3·6번으로 [10, 40, 70]. a[5:1:-2]는 5번에서 왼쪽으로 2칸씩 5·3번(1번 제외)이라 [60, 40]이다. 출력은 쉼표 뒤 공백을 넣은 리스트 모양 그대로 쓴다."
+  },
+  {
+   "id": "q2",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "s = \"ENGINEER\"\nprint(s[::-1])\nprint(s[1:6:2])\nprint(s[-3:-1] + s[:2])"
+   },
+   "output": true,
+   "answer": [
+    "REENIGNE\nNIE\nEEEN"
+   ],
+   "explain": "[::-1]은 문자열을 뒤집어 REENIGNE가 된다. s[1:6:2]는 1·3·5번 글자 N, I, E로 NIE. s[-3:-1]은 길이 8이라 5·6번 글자 EE이고, s[:2]는 EN이므로 이어 붙이면 EEEN이다. 문자열을 print하면 따옴표 없이 나온다."
+  },
+  {
+   "id": "q3",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = [3, 1, 4]\na.append([1, 5])\na.extend([9, 2])\na.insert(1, 7)\nprint(a)\nx = a.pop()\na.remove(1)\nprint(a, x, len(a))"
+   },
+   "output": true,
+   "answer": [
+    "[3, 7, 1, 4, [1, 5], 9, 2]\n[3, 7, 4, [1, 5], 9] 2 5"
+   ],
+   "explain": "append([1, 5])는 리스트를 원소 하나로 넣어 [3, 1, 4, [1, 5]], extend([9, 2])는 9와 2를 따로 넣는다. insert(1, 7)로 1번 자리에 7이 들어가 첫 줄이 된다. pop()은 마지막 원소 2를 꺼내 x에 담고, remove(1)은 **처음 나오는 1**(2번 자리)만 지운다. [1, 5] 안의 1은 별개 원소라 그대로다. 남은 원소는 5개다."
+  },
+  {
+   "id": "q4",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "nums = [n * n for n in range(1, 8) if n % 2 == 1]\nprint(nums)\npairs = [x + y for x in \"ab\" for y in \"12\"]\nprint(pairs)\nprint(sum([v // 3 for v in nums]))"
+   },
+   "output": true,
+   "answer": [
+    "[1, 9, 25, 49]\n['a1', 'a2', 'b1', 'b2']\n27"
+   ],
+   "explain": "range(1, 8)은 1~7이고 홀수 1, 3, 5, 7만 제곱해 [1, 9, 25, 49]다. for가 두 번 나오는 컴프리헨션은 **앞의 for가 바깥 반복**이라 a1, a2, b1, b2 순서다. 문자열 원소는 작은따옴표로 출력된다. 마지막 줄은 1//3 + 9//3 + 25//3 + 49//3 = 0 + 3 + 8 + 16 = 27이다."
+  },
+  {
+   "id": "q5",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "s = \"2026-12-10\"\nparts = s.split(\"-\")\nprint(parts)\nprint(\"/\".join(parts[::-1]))\nt = \"banana\"\nprint(t.find(\"an\"), t.find(\"x\"), t.count(\"a\"))\nprint(t.replace(\"a\", \"o\", 2))"
+   },
+   "output": true,
+   "answer": [
+    "['2026', '12', '10']\n10/12/2026\n1 -1 3\nbonona"
+   ],
+   "explain": "split(\"-\")의 결과는 **문자열 리스트**라 따옴표가 붙는다. parts[::-1]로 뒤집어 \"/\"로 이으면 10/12/2026이다. find(\"an\")은 처음 나오는 위치 1(b가 0번), 없는 글자는 -1이다(index()는 없으면 오류). count(\"a\")는 3. replace의 세 번째 인자 2는 앞에서부터 2개만 바꾼다는 뜻이라 bonona가 된다."
+  },
+  {
+   "id": "q6",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "name = \"  Kim Jisu  \"\nn = name.strip()\nprint(n.upper(), n.lower(), sep=\"|\")\nprint(len(name), len(n))\nscore = 87.456\nprint(f\"{n}: {score:.1f}\")\nprint(\"{1}-{0}-{1}\".format(\"A\", \"B\"))"
+   },
+   "output": true,
+   "answer": [
+    "KIM JISU|kim jisu\n12 8\nKim Jisu: 87.5\nB-A-B"
+   ],
+   "explain": "strip()은 양쪽 공백만 지우고 가운데 공백은 남긴다. sep=\"|\"라 두 값 사이에 공백 대신 |가 들어간다. name은 앞뒤 공백 2칸씩 포함해 12글자, n은 8글자다. {score:.1f}는 소수 첫째 자리까지 반올림해 87.5. format의 {1}, {0}은 인자 순서 번호라 B-A-B가 된다."
+  },
+  {
+   "id": "q7",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = \"ab\"\nb = a * 3 + \"c\"\nprint(b, len(b))\nc = \"-\" * 2 + a.upper() * 2\nprint(c)\nprint(b.count(\"ab\"), b[2:4] * 2)"
+   },
+   "output": true,
+   "answer": [
+    "abababc 7\n--ABAB\n3 abab"
+   ],
+   "explain": "문자열 * 정수는 반복, + 는 이어 붙이기다. 곱하기가 먼저라 b는 \"ababab\" + \"c\" = abababc(7글자). c는 \"--\" + \"ABAB\". b에서 ab는 3번 나오고, b[2:4]는 2·3번 글자 ab를 두 번 반복해 abab다."
+  },
+  {
+   "id": "q8",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "d = {\"kor\": 90, \"eng\": 75}\nd[\"math\"] = 80\nd[\"eng\"] += 10\nprint(d)\nprint(d.get(\"sci\"), d.get(\"sci\", 0))\ntotal = 0\nfor k, v in d.items():\n    if v >= 85:\n        total += v\nprint(total, list(d.keys())[-1])"
+   },
+   "output": true,
+   "answer": [
+    "{'kor': 90, 'eng': 85, 'math': 80}\nNone 0\n175 math"
+   ],
+   "explain": "새 키 math는 맨 뒤에 추가되고, 이미 있는 eng는 값만 85로 바뀌고 자리는 그대로다(3.7+는 넣은 순서 유지). 없는 키를 d[\"sci\"]로 읽으면 KeyError지만 get은 None, 기본값을 주면 그 값을 돌려준다. 85 이상인 값은 90과 85라 합이 175, 마지막 키는 math다."
+  },
+  {
+   "id": "q9",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = {1, 2, 3, 4, 5}\nb = {4, 5, 6, 7}\nprint(sorted(a | b))\nprint(sorted(a & b), sorted(a - b), sorted(b - a))\nprint(len(a ^ b))"
+   },
+   "output": true,
+   "answer": [
+    "[1, 2, 3, 4, 5, 6, 7]\n[4, 5] [1, 2, 3] [6, 7]\n5"
+   ],
+   "explain": "| 는 합집합, & 는 교집합, - 는 차집합(앞 집합에만 있는 것), ^ 는 대칭차집합(한쪽에만 있는 것)이다. 집합은 출력 순서가 정해지지 않지만 sorted()가 **정렬된 리스트**를 돌려주므로 [ ] 모양으로 쓴다. a ^ b = {1, 2, 3, 6, 7}로 5개다."
+  },
+  {
+   "id": "q10",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a, b = 3, 8\na, b = b, a % b\nprint(a, b)\nt = (1, 2, 3, 4, 5)\nx, *y, z = t\nprint(x, y, z)\np = (7,)\nprint(type(p).__name__, len(t[1:4]))"
+   },
+   "output": true,
+   "answer": [
+    "8 3\n1 [2, 3, 4] 5\ntuple 3"
+   ],
+   "explain": "튜플 대입은 오른쪽을 **먼저 모두 계산**한 뒤 넣으므로 a, b = 8, 3 % 8 = 8, 3이다(한 줄씩 넣는다고 착각하면 틀린다). *y는 앞뒤에 하나씩 주고 남은 것을 **리스트**로 모아 [2, 3, 4]가 된다. (7,)은 쉼표가 있어 튜플이다((7)은 그냥 정수 7). t[1:4]는 원소 3개다."
+  },
+  {
+   "id": "q11",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "print(list(range(10, 0, -3)))\nprint(17 // 5, 17 % 5, -17 // 5, -17 % 5)\nprint(2 ** 3 ** 2, 7 / 2, 8 / 4)"
+   },
+   "output": true,
+   "answer": [
+    "[10, 7, 4, 1]\n3 2 -4 3\n512 3.5 2.0"
+   ],
+   "explain": "range(10, 0, -3)은 10에서 3씩 줄이며 0 직전까지라 10, 7, 4, 1이다. // 는 **내림** 나눗셈이라 -17 // 5는 -3.4를 내린 -4이고, % 는 -17 - (5 × -4) = 3이다(C·Java는 -3, -2). ** 는 오른쪽부터 계산해 2 ** 9 = 512. / 는 항상 실수라 8 / 4도 2.0으로 출력된다."
+  },
+  {
+   "id": "q12",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "nums = [5, -3, 8, -1, 2]\nprint(list(map(lambda x: x * 2, nums)))\nprint(list(filter(lambda x: x > 0, nums)))\nprint(sorted(nums, key=abs))\nwords = [\"kiwi\", \"fig\", \"banana\", \"apple\"]\nprint(sorted(words, key=len, reverse=True))"
+   },
+   "output": true,
+   "answer": [
+    "[10, -6, 16, -2, 4]\n[5, 8, 2]\n[-1, 2, -3, 5, 8]\n['banana', 'apple', 'kiwi', 'fig']"
+   ],
+   "explain": "map은 모든 원소에 함수를 적용하고, filter는 함수 결과가 참인 원소만 남긴다. sorted(key=abs)는 절댓값 1, 2, 3, 5, 8 순으로 놓되 **원래 값**을 출력하므로 [-1, 2, -3, 5, 8]이다. key=len, reverse=True는 글자 수 6, 5, 4, 3 순이다. sorted는 원본 nums를 바꾸지 않는다."
+  },
+  {
+   "id": "q13",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "class Counter:\n    total = 0\n\n    def __init__(self, start):\n        self.n = start\n        Counter.total += 1\n\n    def up(self, k=1):\n        self.n += k\n        return self.n\n\na = Counter(5)\nb = Counter(10)\na.up()\na.up(3)\nprint(a.n, b.up(2), Counter.total)"
+   },
+   "output": true,
+   "answer": [
+    "9 12 2"
+   ],
+   "explain": "객체를 만들 때마다 __init__이 실행되어 self.n이 정해지고 클래스 변수 total이 1씩 늘어 2가 된다. a.up()은 기본값 k=1로 6, a.up(3)으로 9가 된다. b는 a와 별개 객체라 10에서 2를 더해 12를 돌려준다. total은 두 객체가 함께 쓰는 클래스 변수다."
+  },
+  {
+   "id": "q14",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def speak(self):\n        return self.name + \":\" + self.sound()\n\nclass Dog(Animal):\n    def sound(self):\n        return \"Woof\"\n\nclass Puppy(Dog):\n    def __init__(self, name):\n        super().__init__(name * 2)\n\nfor x in [Animal(\"A\"), Dog(\"B\"), Puppy(\"C\")]:\n    print(x.speak())"
+   },
+   "output": true,
+   "answer": [
+    "A:...\nB:Woof\nCC:Woof"
+   ],
+   "explain": "speak는 Animal에만 있지만, 그 안의 self.sound()는 **실제 객체의 클래스**에서 먼저 찾는다. Dog 객체는 Dog의 sound(재정의)를 써서 Woof다. Puppy는 sound가 없어 부모 Dog의 것을 쓰고, 생성자에서 super().__init__(\"C\" * 2)로 name이 CC가 된다."
+  },
+  {
+   "id": "q15",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "for i in range(1, 4):\n    print(i, end=\" \")\nprint()\nprint(\"A\", \"B\", \"C\", sep=\"\")\nprint(1, 2, sep=\"-\", end=\"!\\n\")\nprint(\"x\", [\"x\"], (\"x\",))"
+   },
+   "output": true,
+   "answer": [
+    "1 2 3\nABC\n1-2!\nx ['x'] ('x',)"
+   ],
+   "explain": "end=\" \"라 줄을 바꾸지 않고 1 2 3을 한 줄에 찍고, 빈 print()가 줄을 바꾼다. sep=\"\"는 값 사이 공백을 없앤다. sep=\"-\", end=\"!\\n\"이면 1-2 뒤에 !를 찍고 줄을 바꾼다. 문자열 자체는 따옴표 없이, 리스트·튜플 안의 문자열은 작은따옴표와 함께 나오고, 원소 하나짜리 튜플은 ('x',)처럼 쉼표가 붙는다."
+  },
+  {
+   "id": "q16",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nc.append(5)\nprint(a, len(c))\ns = \"abc\"\nt = s.upper()\nprint(s, t, a is b, a == c)"
+   },
+   "output": true,
+   "answer": [
+    "[1, 2, 3, 4] 4\nabc ABC True False"
+   ],
+   "explain": "b = a는 복사가 아니라 **같은 리스트에 이름을 하나 더** 붙인 것이라 b.append(4)가 a에도 보인다. c = a[:]는 새 리스트를 만들므로 c.append(5)는 a와 상관없다(c는 [1, 2, 3, 5]). 문자열 upper()는 새 문자열을 돌려줄 뿐 s는 그대로 abc다. a is b는 같은 객체라 True, a와 c는 값이 달라 a == c는 False다."
+  },
+  {
+   "id": "q17",
+   "type": "write",
+   "q": "다음은 회문(앞뒤로 읽어도 같은 단어)만 골라 출력하는 Python 프로그램이다. 실행 결과가 ['Level', 'Noon']이 되도록 빈칸 ①, ②에 들어갈 코드를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def is_pal(s):\n    s = s.lower()\n    return s == s[ ① ]\n\nwords = \"Level up Noon\".( ② )()\nprint([w for w in words if is_pal(w)])"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "::-1"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "split"
+     ]
+    }
+   ],
+   "explain": "s[::-1]은 문자열을 뒤집는다. 소문자로 바꾼 level, noon은 뒤집어도 같고 up은 pu가 되어 빠진다. split()은 인자 없이 쓰면 공백(연속 공백 포함)으로 잘라 리스트를 만든다. 출력은 원래 대소문자를 유지한 w이므로 ['Level', 'Noon']이다."
+  },
+  {
+   "id": "q18",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과가 1600이 되도록 빈칸 ①, ②, ③에 들어갈 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "class Account:\n    def ( ① )(self, owner, money):\n        ( ② ).owner = owner\n        self.money = money\n\n    def deposit(self, m):\n        self.money += m\n        return self.money\n\nclass Saving(( ③ )):\n    def deposit(self, m):\n        return super().deposit(m + 100)\n\nacc = Saving(\"Lee\", 1000)\nprint(acc.deposit(500))"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "__init__"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "self"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "Account"
+     ]
+    }
+   ],
+   "explain": "생성자 이름은 앞뒤 밑줄 두 개씩인 __init__이고, 첫 매개변수 self가 만들어지는 객체다. 속성은 self.owner처럼 self에 붙인다. class 자식(부모) 형식이라 ③은 Account다. Saving의 deposit은 500 + 100을 부모 deposit에 넘겨 1000 + 600 = 1600을 돌려준다. 밑줄을 하나만 쓰는 _init_ 은 생성자로 인식되지 않으니 철자에 주의한다."
+  },
+  {
+   "id": "q19",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과가 주석과 같도록 빈칸 ①, ②에 들어갈 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "s = \"hello\"\nd = {}\nfor ch in s:\n    d[ch] = d.( ① )(ch, 0) + 1\nprint(d)    # {'h': 1, 'e': 1, 'l': 2, 'o': 1}\n\nsq = [x ( ② ) 2 for x in range(5) if x % 2 == 0]\nprint(sq)   # [0, 4, 16]"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "get"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "**"
+     ]
+    }
+   ],
+   "explain": "d.get(ch, 0)은 키가 없으면 0을 돌려주므로 처음 나온 글자도 오류 없이 1이 된다(d[ch]로 읽으면 KeyError). 짝수 0, 2, 4를 제곱해 [0, 4, 16]이 되려면 거듭제곱 연산자 ** 이다. x * 2라면 [0, 4, 8]이 된다."
+  }
+ ]
+}

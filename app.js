@@ -35,8 +35,12 @@ const md = s => s ? s.slice(5).replace('-', '.') : '';
 
 // ───────── 데이터 접근 ─────────
 const SUBJ = () => Object.keys(C.subjects);
-const subj = id => C.subjects[id] || { name: id, short: id, color: '#888', majors: [] };
-const subjLabel = id => `${subj(id).no}과목 ${subj(id).name}`;
+// 실기('prac')는 과목이 아니라 C.practical에 따로 있음: 주요항목 자리에 유형 묶음(groups)
+const PRAC = 'prac';
+const P = () => C.practical;
+const subj = id => C.subjects[id] || (id === PRAC && P() ? { ...P().subject, majors: P().groups } : { name: id, short: id, color: '#888', majors: [] });
+const subjLabel = id => id === PRAC ? `실기 · ${P().exam.subject}` : `${subj(id).no}과목 ${subj(id).name}`;
+const homeOf = id => id === PRAC ? '#prac' : '#study-' + id; // 단원 목록 주소
 const qkey = (u, q) => u.id + ':' + q.id;
 const unitsOf = s => C.units.filter(u => !s || u.subject === s);
 const loadUnit = id => {
@@ -121,7 +125,7 @@ function hydrateFigs(root = view) {
 }
 
 // cell: 칸 글자를 HTML로 바꾸는 함수 (단원 카드에서는 용어 링크까지 거는 함수를 넘김). 칸에서도 **강조**가 형광펜으로 보이게 rich
-const table = (t, cell = rich) => `<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${rich(h)}</th>`).join('')}</tr></thead>
+const table = (t, cell = rich) => `${t.caption ? `<p class="tcap">${esc(t.caption)}</p>` : ''}<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${rich(h)}</th>`).join('')}</tr></thead>
   <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 // ───────── 용어 사전 (data/terms/과목.json, catalog.json의 glossaries에 등록) ─────────
@@ -342,6 +346,7 @@ async function subjProg(s) {
 // ───────── 화면: 홈 ─────────
 async function vHome() {
   const ps = await Promise.all(SUBJ().map(subjProg));
+  const pr = P() ? await subjProg(PRAC) : null;
   const wrongN = Object.values(stats).filter(s => s.last === 0).length;
   const last = store.get('mocks', [])[0];
   return `${examCard()}
@@ -350,6 +355,9 @@ async function vHome() {
   <div class="subjects">${SUBJ().map((s, i) => { const { us, p } = ps[i]; return `<a class="subj" href="#study-${esc(s)}" style="--c:${esc(subj(s).color)}">
       <small>${subj(s).no}과목</small><b>${esc(subj(s).name)}</b>
       <span>${us.length ? `단원 ${us.length}개 · 문제 ${p.n}개` : '준비 중'}</span>${us.length ? bar(p) : ''}</a>`; }).join('')}</div>
+  ${pr ? `<h2>실기 준비</h2><div class="subjects"><a class="subj" href="#prac" style="--c:${esc(P().subject.color)}">
+      <small>${esc(P().exam.format)} · ${esc(P().exam.subject)}</small><b>실기</b>
+      <span>${pr.us.length ? `단원 ${pr.us.length}개 · 문제 ${pr.p.n}개` : '준비 중'}</span>${pr.us.length ? bar(pr.p) : ''}</a></div>` : ''}
   ${wrongN ? `<a class="wrongbox" href="#wrong">오답노트에 <b>${wrongN}문제</b>가 모여 있어요. 다시 풀어 보기</a>` : ''}
   ${installBox()}`;
 }
@@ -375,6 +383,28 @@ async function vStudy(subject) {
   ${g.list.length ? `<a class="glossbtn" href="#terms-${esc(cur)}"><b>${esc(S.short)} 용어 사전</b><span>용어 ${g.list.length}개 뜻풀이</span></a>` : ''}
   ${us.length ? `<a class="btn ghost submock" href="#mock-${esc(cur)}">${esc(S.short)} 모의고사 ${Math.min(S.questions, us.reduce((t, u) => t + u.questions.length, 0))}문제</a>` : ''}
   ${majors}`;
+}
+// ───────── 화면: 실기 (#prac) — 시험 안내, 유형 묶음별 단원, 실기 모의고사, 출제기준 12개 주요항목 ─────────
+const unitLi = u => { const p = progress(u); return `<li><a href="#unit-${esc(u.id)}"><b>${esc(u.title)}</b><small>${p.done}/${p.n}</small>${bar(p)}</a></li>`; };
+const pracMockN = us => Math.min(P().exam.questions, us.reduce((t, u) => t + u.questions.length, 0));
+async function vPrac() {
+  const { exam: ex, groups, majors } = P();
+  const { us } = await subjProg(PRAC);
+  const n = pracMockN(us), mins = Math.round(n * ex.minutes / ex.questions);
+  return `<h1>실기</h1>
+  <div class="exam prac"><div class="exam-t"><span>${esc(ex.name)} · ${esc(ex.subject)}</span><b>${esc(ex.format)} ${ex.questions}문항 안팎 · ${clock(ex.minutes * 60e3).replace(/:00$/, '').replace(':', '시간 ')}분</b></div>
+    <div class="exam-s"><span>100점 만점 ${ex.pass}점 이상 합격</span><span>여러 칸은 칸마다 부분 점수</span><span>필기 합격 후 응시</span></div></div>
+  <section class="card tips"><h3>답 쓰는 법</h3><ul class="rules">
+    <li><b>실행 결과</b>는 출력 그대로 적는다. 줄이 바뀌면 줄을 바꿔 쓴다.</li>
+    <li><b>용어</b>는 한글이나 영문 중 하나를 정확히. 이 앱은 띄어쓰기·대소문자는 따지지 않는다.</li>
+    <li><b>SQL 작성</b>처럼 답이 여러 모양인 문제는 써 본 뒤 모범 답안과 비교해 스스로 채점한다.</li>
+    <li>표기만 달라 틀렸다고 나오면 <b>맞게 썼어요</b>를 누른다.</li></ul></section>
+  ${n ? `<a class="btn" href="#mock-prac">실기 모의고사 ${n}문제 · ${mins}분</a>` : ''}
+  ${groups.map(g => { const gu = us.filter(u => u.major === g.no); return gu.length ? `<section class="major"><h2 class="ugroup"><span class="mno">${g.no}</span>${esc(g.title)}</h2><ol class="units">${gu.map(unitLi).join('')}</ol></section>` : ''; }).join('') || '<div class="empty">실기 단원을 준비하고 있어요.</div>'}
+  <details class="card crit"><summary>실기 출제기준 주요항목 ${majors.length}개와 단원</summary>
+    <ol class="critlist">${majors.map(m => { const mu = us.filter(u => u.areas?.includes(m.no)); return `<li><b>${esc(m.title)}</b><small>${m.items.map(esc).join(' · ')}</small>
+      ${mu.length ? `<span>${mu.map(u => `<a href="#unit-${esc(u.id)}">${esc(u.title.split(':')[0])}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ol>
+    <p class="src">${esc(ex.basis)}</p></details>`;
 }
 // 마인드맵: 가운데(단원) → 가지(개념 카드의 map.label) → 잎(map.leaves)
 const BRANCH = ['#0f766e', '#e8590c', '#7b3fe4', '#2350d8', '#c2255c', '#b7791f', '#2f9e44', '#5c7cfa', '#d6336c'];
@@ -425,10 +455,14 @@ async function vUnit(id) {
   const major = subj(u.subject).majors.find(m => m.no === u.major);
   const n = u.questions.length;
   let k = 0;
-  return `<a class="back" href="#study-${esc(u.subject)}">← ${esc(subj(u.subject).short)} 단원 목록</a>
+  const areas = u.subject === PRAC ? (u.areas || []).map(no => P().majors.find(m => m.no === no)).filter(Boolean) : [];
+  const rel = (u.related || []).map(id => C.units.find(x => x.id === id)).filter(Boolean);
+  return `<a class="back" href="${homeOf(u.subject)}">← ${esc(subj(u.subject).short)} 단원 목록</a>
   <h1>${esc(u.title)}</h1>
-  <p class="sub">${subjLabel(u.subject)}${major ? ` · ${major.no}. ${esc(major.title)}` : ''}</p>
+  <p class="sub">${subjLabel(u.subject)}${major ? ` · ${u.subject === PRAC ? '' : major.no + '. '}${esc(major.title)}` : ''}</p>
   ${u.covers?.length ? `<p class="covers"><b>출제기준</b>${u.covers.map(esc).join(' · ')}</p>` : ''}
+  ${areas.length ? `<p class="covers"><b>실기 출제기준</b>${areas.map(m => `${m.no}. ${esc(m.title)}`).join(' · ')}</p>` : ''}
+  ${rel.length ? `<div class="see rel"><b>개념은 필기 단원에서</b>${rel.map(x => `<a class="chip" href="#unit-${esc(x.id)}">${esc(subj(x.subject).short)} · ${esc(x.title.split(':')[0])}</a>`).join('')}</div>` : ''}
   ${u.summary ? `<p class="lead">${linkTerms(rich(u.summary), g, u.id)}</p>` : ''}
   ${mindmap(u)}
   ${key.length ? `<section class="keyterms"><h3>이 단원 용어 <small>눌러서 뜻 보기</small></h3><div>${key.map(t => `<button type="button" class="chip" data-g="${g.key}" data-term="${esc(t.id)}">${esc(t.term)}</button>`).join('')}</div></section>` : ''}
@@ -460,6 +494,7 @@ async function vExams() {
     ${ready.length < SUBJ().length ? `<p class="sub mt">아직 문제가 있는 과목만 나와요: ${ready.map(x => esc(subj(x.s).short)).join(', ')}</p>` : ''}
     <div class="mocklist">${ready.map(x => `<a class="btn ghost" href="#mock-${esc(x.s)}">${esc(subj(x.s).short)} ${x.n}문제</a>`).join('')}</div>`
     : '<div class="empty">아직 문제가 없어요.</div>'}
+  ${unitsOf(PRAC).length ? `<p class="sub mt">실기 모의고사(필답형)는 <a href="#prac">실기</a> 탭에서 볼 수 있어요.</p>` : ''}
   ${mocks.length ? `<h2>지난 기록</h2><ol class="hist">${mocks.map(m => `<li class="${m.pass ? 'ok' : 'ng'}">
       <div><b>${esc(m.title)}</b><small>${new Date(m.t).toLocaleDateString('ko-KR')}</small></div>
       <span>${m.avg}점 ${esc(m.label || (m.pass ? '합격' : '불합격'))}</span>
@@ -531,6 +566,14 @@ async function startQuiz(kind, id) {
   if (kind === 'quiz') {
     const u = await loadUnit(id);
     Q = { title: u.title, items: u.questions.map(q => ({ u, q })), back: '#unit-' + u.id };
+  } else if (kind === 'mock' && id === PRAC) {
+    // 실기: 유형 묶음마다 정해진 수(groups[].mock)만큼 단원별로 번갈아 뽑고, 실제 시험처럼 섞어서
+    const us = await Promise.all(unitsOf(PRAC).map(m => loadUnit(m.id)));
+    const pick = P().groups.flatMap(g => roundRobin(shuffle(us.filter(u => u.major === g.no).map(u => shuffle(u.questions.map(q => ({ u, q })))))).slice(0, g.mock));
+    const items = shuffle(pick).slice(0, P().exam.questions);
+    if (!items.length) throw new Error('실기 문제가 아직 없어요');
+    Q = { title: '실기 모의고사', items, back: '#prac', mock: true, prac: true, start: Date.now(),
+      deadline: Date.now() + Math.round(items.length * P().exam.minutes / P().exam.questions) * 60e3 };
   } else if (kind === 'mock') {
     // #mock-all → 전 과목, #mock-과목 → 그 과목만. 과목마다 단원별로 번갈아 뽑아 한 단원에 몰리지 않게, 실제 시험처럼 과목 순서대로
     const subs = id === 'all' ? SUBJ() : [id];
@@ -561,14 +604,17 @@ function renderQ() {
     ans = `<div class="choices">${cur.order.map((k, pos) => `<button type="button" class="ch" data-act="pick" data-v="${k + 1}"><span>${CIRC[pos]}</span><span style="color:inherit;font-weight:inherit">${rich(q.choices[k])}</span></button>`).join('')}</div>`;
   }
   else if (q.type === 'ox') ans = `<div class="ox"><button type="button" class="ch" data-act="pick" data-v="O">O</button><button type="button" class="ch" data-act="pick" data-v="X">X</button></div>`;
+  else if (q.type === 'write') ans = writeForm(q);
+  else if (q.type === 'self') ans = `<div class="selfbox" id="selfbox"><textarea id="selfans" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 답을 써 보세요 (종이에 써도 돼요)" aria-label="내 답"></textarea>
+    <button type="button" class="btn" data-act="reveal">모범 답안 보고 채점하기</button></div>`;
   else ans = `<form class="short"><input id="ans" inputmode="${q.numeric ? 'decimal' : 'text'}" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="답을 입력하세요" aria-label="답"><button class="btn">확인</button></form>`;
-  const from = Q.mock ? `${subjLabel(u.subject)}` : esc(u.title);
+  const from = Q.mock && !Q.prac ? `${subjLabel(u.subject)}` : esc(u.title);
   return `<div class="qtop"><a class="back" href="${esc(Q.back)}">← 그만 풀기</a>${Q.deadline ? '<span id="timer" class="timer"></span>' : ''}<span>${Q.i + 1} / ${n}</span></div>
   <div class="bar"><i style="width:${Math.round(Q.i * 100 / n)}%"></i></div>
   <section class="paper" id="paper">
     <p class="qfrom">${from}</p>
     <p class="qtext"><b>${Q.i + 1}.</b>${rich(q.q)}</p>
-    ${q.table ? table(q.table) : ''}
+    ${[].concat(q.table || []).map(t => table(t)).join('')}
     ${codeBlock(q.code)}
     ${figs(q.figure)}
     ${ans}
@@ -592,31 +638,121 @@ const answerText = (q, order) => {
   const k = q.answer - 1, pos = order ? order.indexOf(k) : k;
   return CIRC[pos] + ' ' + q.choices[k];
 };
-function grade(given) {
-  const cur = Q.items[Q.i], { u, q } = cur;
+// ───────── 실기 쓰기(write): 답 하나 / 여러 칸(blanks) / 보기에서 골라 쓰기(pool) / 실행 결과(output, 여러 줄) ─────────
+const blanksOf = q => q.blanks || [{ label: '', answer: q.answer, numeric: q.numeric }];
+function writeForm(q) {
+  const bs = blanksOf(q), one = bs.length === 1;
+  const field = (b, i) => q.output
+    ? `<textarea data-b="${i}" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="실행 결과 (줄이 바뀌면 줄을 바꿔서)" aria-label="실행 결과"></textarea>`
+    : `<input data-b="${i}" inputmode="${b.numeric ? 'decimal' : 'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="${i + 1 < bs.length ? 'next' : 'done'}" placeholder="${one ? '답을 입력하세요' : '답'}" aria-label="${one ? '답' : esc(b.label) + ' 답'}">`;
+  return `${q.pool ? `<div class="pool" aria-label="보기"><b>보기</b>${q.pool.map(x => `<button type="button" class="chip" data-act="pool">${esc(x)}</button>`).join('')}</div>` : ''}
+  <form class="wform${one ? ' one' : ''}">${bs.map((b, i) => one ? field(b, i) : `<label class="blank"><span>${esc(b.label)}</span>${field(b, i)}</label>`).join('')}
+    <button class="btn">${one && !q.output ? '확인' : '채점하기'}</button></form>`;
+}
+// 실행 결과 비교: 줄 단위. 줄 앞뒤 공백·줄 안의 연속 공백은 하나로, 빈 줄은 무시
+const outLines = s => String(s).replace(/\r/g, '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+const sameOut = (as, v) => [].concat(as).some(a => outLines(a) === outLines(v));
+// 코드 빈칸(칸 번호가 코드 안에 있는 칸): 공백만 무시하고 글자 그대로 비교('::-1'과 '::1'은 다름). SQL만 대소문자 무시
+const codeOf = (q, b) => b.label && [].concat(q.code || []).find(c => c.src.includes(b.label));
+const squash = (s, ci) => { s = String(s).replace(/\s+/g, ''); return ci ? s.toUpperCase() : s; };
+function okBlank(q, b, v) {
+  if (!v.trim()) return false;
+  if (q.output) return sameOut(b.answer, v);
+  const c = codeOf(q, b);
+  if (c) return [].concat(b.answer).some(a => squash(a, c.lang === 'sql') === squash(v, c.lang === 'sql'));
+  return [].concat(b.answer).some(a => sameShort(b, a, v));
+}
+// 보기 누르기: 지금 고른 칸(없으면 비어 있는 첫 칸)에 넣고 다음 빈칸을 고름. 휴대폰 자판이 뜨지 않게 포커스는 옮기지 않음
+let curBlank = null;
+view.addEventListener('focusin', e => { if (e.target.matches?.('.wform [data-b]')) setBlank(e.target); });
+function setBlank(el) { view.querySelectorAll('.wform .cur').forEach(x => x.classList.remove('cur')); curBlank = el; el?.classList.add('cur'); }
+function poolPick(text) {
+  const ins = [...view.querySelectorAll('.wform [data-b]:not(:disabled)')];
+  if (!ins.length) return;
+  const el = ins.includes(curBlank) ? curBlank : ins.find(x => !x.value.trim()) || ins[ins.length - 1];
+  el.value = text;
+  setBlank(ins.slice(ins.indexOf(el) + 1).find(x => !x.value.trim()) || el);
+}
+
+// 채점 결과 기록. part: 실기 부분 점수(0~1). 기록 전 상태를 두어 '맞게 썼어요'로 고칠 수 있게
+function finish(ok, part, detail = '') {
+  const cur = Q.items[Q.i], { u, q } = cur, key = qkey(u, q);
   if (cur.done) return;
   cur.done = true;
-  const ok = q.type === 'short' ? [].concat(q.answer).some(a => sameShort(q, a, given)) : String(q.answer) === String(given);
-  cur.ok = ok;
-  record(qkey(u, q), ok);
+  cur.prev = stats[key] ? { ...stats[key] } : null;
+  Object.assign(cur, { ok, part, detail });
+  record(key, ok);
   if (ok) Q.score++; else Q.wrong.push({ u, q });
-  const paper = $('#paper');
-  paper.querySelectorAll('.ch').forEach(b => {
+  $('#paper').insertAdjacentHTML('afterbegin', `<div class="mark ${ok ? 'o' : 'x'}" aria-hidden="true"></div>`);
+  showResult();
+  $('#result .btn[data-act=next]').focus({ preventScroll: true });
+  $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function showResult() {
+  const cur = Q.items[Q.i], { u, q, ok } = cur;
+  const partial = !ok && cur.part > 0 ? ` <small>(${Math.round(cur.part * blanksOf(q).length)}/${blanksOf(q).length}칸)</small>` : '';
+  const right = q.type === 'write' || q.type === 'self' ? '' : ok ? '' : '정답: ' + esc(answerText(q, cur.order));
+  $('#result').innerHTML = `<div class="res"><b>${ok ? '맞았어요' : '틀렸어요'}</b>${partial}${right}</div>
+    ${cur.detail || ''}
+    ${!ok && q.type === 'write' ? '<button type="button" class="linkbtn fix" data-act="fix">표기만 다르고 맞게 썼어요</button>' : ''}
+    ${q.explain ? `<div class="explain"><b>풀이</b>${linkTerms(rich(q.explain), glossNow(u.subject), u.id)}${figs(q.explainFigure)}</div>` : ''}
+    <button type="button" class="btn" data-act="next">${Q.i + 1 < Q.items.length ? '다음 문제' : '결과 보기'}</button>`;
+  hydrateFigs($('#result'));
+}
+// '맞게 썼어요': 방금 기록을 되돌리고 맞은 것으로 다시 기록
+function fixRight() {
+  const cur = Q.items[Q.i], { u, q } = cur, key = qkey(u, q);
+  if (!cur.done || cur.ok) return;
+  if (cur.prev) stats[key] = cur.prev; else delete stats[key];
+  record(key, true);
+  Object.assign(cur, { ok: true, part: 1 });
+  Q.score++; Q.wrong = Q.wrong.filter(x => x.q !== q || x.u !== u);
+  $('#paper .mark').className = 'mark o';
+  $('#paper').querySelectorAll('.wform .ng').forEach(x => x.classList.replace('ng', 'ok'));
+  showResult();
+}
+function gradeWrite(vals) {
+  const { q } = Q.items[Q.i], bs = blanksOf(q);
+  const oks = bs.map((b, i) => okBlank(q, b, vals[i] || ''));
+  const n = oks.filter(Boolean).length;
+  view.querySelectorAll('.wform [data-b]').forEach((el, i) => { el.disabled = true; el.classList.add(oks[i] ? 'ok' : 'ng'); });
+  view.querySelectorAll('.wform .btn, .pool .chip').forEach(x => { x.disabled = true; });
+  setBlank(null);
+  const alt = a => [].concat(a).length > 1 ? `<small>다른 표기: ${[].concat(a).slice(1).map(esc).join(', ')}</small>` : '';
+  const shown = b => q.output ? `<pre class="outv">${esc([].concat(b.answer)[0])}</pre>` : `<b>${esc([].concat(b.answer)[0])}</b>`;
+  const detail = `<div class="answers">${bs.map((b, i) => `<div class="${oks[i] ? 'ok' : 'ng'}">${b.label ? `<span class="lb">${esc(b.label)}</span>` : '<span class="lb">정답</span>'}<div>${shown(b)}${alt(b.answer)}</div></div>`).join('')}</div>`;
+  finish(n === bs.length, n / bs.length, detail);
+}
+// 직접 채점(self): 내 답은 그대로 두고 모범 답안·채점 포인트를 보여 준 뒤 맞음/틀림을 고르게
+function revealSelf() {
+  const { q } = Q.items[Q.i], a = q.answer;
+  $('#selfans').disabled = true;
+  $('#selfbox .btn').remove();
+  $('#selfbox').insertAdjacentHTML('beforeend', `<div class="model"><b>모범 답안</b>${typeof a === 'string' ? `<p>${rich(a)}</p>` : codeBlock(a)}
+    ${q.points?.length ? `<p class="sub">채점 포인트</p><ul class="rules">${q.points.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}</div>
+    <p class="sub">내 답과 비교해서 골라 주세요. 같은 뜻이면 다르게 써도 맞아요.</p>
+    <div class="row selfpick"><button type="button" class="btn" data-act="self" data-v="1">맞았어요</button><button type="button" class="btn ghost" data-act="self" data-v="0">틀렸어요</button></div>`);
+  $('#selfbox .model').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function grade(given) {
+  const cur = Q.items[Q.i], { q } = cur;
+  if (cur.done) return;
+  const ok = q.type === 'short' ? [].concat(q.answer).some(a => sameShort(q, a, given)) : String(q.answer) === String(given);
+  $('#paper').querySelectorAll('.ch').forEach(b => {
     b.disabled = true;
     if (b.dataset.v === String(q.answer)) b.classList.add('right');
     else if (b.dataset.v === String(given)) b.classList.add('picked');
   });
-  paper.querySelectorAll('.short input, .short button').forEach(x => { x.disabled = true; });
-  paper.insertAdjacentHTML('afterbegin', `<div class="mark ${ok ? 'o' : 'x'}" aria-hidden="true"></div>`);
-  $('#result').innerHTML = `<div class="res"><b>${ok ? '맞았어요' : '틀렸어요'}</b>${ok ? '' : '정답: ' + esc(answerText(q, cur.order))}</div>
-    ${q.explain ? `<div class="explain"><b>풀이</b>${linkTerms(rich(q.explain), glossNow(u.subject), u.id)}${figs(q.explainFigure)}</div>` : ''}
-    <button type="button" class="btn" data-act="next">${Q.i + 1 < Q.items.length ? '다음 문제' : '결과 보기'}</button>`;
-  hydrateFigs($('#result'));
-  $('#result .btn').focus({ preventScroll: true });
-  $('#result').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  $('#paper').querySelectorAll('.short input, .short button').forEach(x => { x.disabled = true; });
+  finish(ok, ok ? 1 : 0);
 }
 // 모의고사 채점: 과목마다 100점 환산, 과락(cut 미만), 평균(pass 이상) 합격
 function mockResult() {
+  if (Q.prac) { // 실기: 문항마다 같은 배점, 여러 칸은 맞힌 칸만큼. 100점 만점으로 환산
+    const pts = Math.round(Q.items.reduce((t, x) => t + (x.part || 0), 0) * 100 / Q.items.length * 10) / 10;
+    const pass = pts >= P().exam.pass;
+    return { subs: { [PRAC]: [pts, 100] }, scores: [], avg: pts, cuts: [], pass, label: pass ? '합격' : '불합격', prac: true };
+  }
   const subs = {};
   Q.items.forEach(x => { const s = subs[x.u.subject] || (subs[x.u.subject] = [0, 0]); s[1]++; if (x.ok) s[0]++; });
   const scores = Object.entries(subs).map(([s, [ok, n]]) => ({ s, ok, n, score: Math.round(ok * 100 / n) }));
@@ -637,7 +773,8 @@ function renderEnd() {
       store.set('mocks', [{ t: Date.now(), title: Q.title, avg: r.avg, pass: r.pass, label: r.label, cuts: r.cuts, subs: r.subs }, ...store.get('mocks', [])].slice(0, 20));
     }
     const used = Q.start ? clock((Q.ended || (Q.ended = Date.now())) - Q.start) : '';
-    mock = `<div class="verdict ${r.pass ? 'ok' : 'ng'}">${r.label}<small>평균 ${r.avg}점${r.cuts.length ? ` · 과락 ${r.cuts.map(x => esc(subj(x).short)).join(', ')}` : ''}</small></div>
+    mock = r.prac ? `<div class="verdict ${r.pass ? 'ok' : 'ng'}">${r.label}<small>${r.avg}점 / 100 · ${P().exam.pass}점 이상 합격 (여러 칸은 부분 점수)</small></div>
+      ${used ? `<p class="sub">걸린 시간 ${used}</p>` : ''}` : `<div class="verdict ${r.pass ? 'ok' : 'ng'}">${r.label}<small>평균 ${r.avg}점${r.cuts.length ? ` · 과락 ${r.cuts.map(x => esc(subj(x).short)).join(', ')}` : ''}</small></div>
       <div class="scroll"><table class="scores"><thead><tr><th>과목</th><th>맞힘</th><th>점수</th><th></th></tr></thead><tbody>
       ${r.scores.map(x => `<tr class="${x.score < C.exam.cut ? 'cut' : ''}"><td>${esc(subj(x.s).short)}</td><td>${x.ok}/${x.n}</td><td><b>${x.score}</b></td><td>${x.score < C.exam.cut ? '과락' : ''}</td></tr>`).join('')}
       </tbody></table></div>
@@ -661,13 +798,28 @@ view.addEventListener('click', e => {
   if (!b || !Q) return;
   const a = b.dataset.act;
   if (a === 'pick') grade(b.dataset.v);
+  else if (a === 'pool') poolPick(b.textContent);
+  else if (a === 'reveal') revealSelf();
+  else if (a === 'self') { view.querySelectorAll('.selfpick .btn').forEach(x => { x.disabled = true; }); finish(b.dataset.v === '1', b.dataset.v === '1' ? 1 : 0); }
+  else if (a === 'fix') fixRight();
   else if (a === 'next') { Q.i++; paint(renderQ()); }
-  else if (a === 'again') { Object.assign(Q, { title: Q.title + ' (틀린 문제)', items: Q.wrong.map(x => ({ u: x.u, q: x.q })), wrong: [], i: 0, score: 0, mock: false, deadline: null }); paint(renderQ()); }
+  else if (a === 'again') { Object.assign(Q, { title: Q.title + ' (틀린 문제)', items: Q.wrong.map(x => ({ u: x.u, q: x.q })), wrong: [], i: 0, score: 0, mock: false, prac: false, deadline: null }); paint(renderQ()); }
 });
 view.addEventListener('submit', e => {
   e.preventDefault();
+  if (e.target.classList.contains('wform')) {
+    const vals = [...e.target.querySelectorAll('[data-b]')].map(x => x.value);
+    if (vals.some(v => v.trim())) gradeWrite(vals); else e.target.querySelector('[data-b]')?.focus();
+    return;
+  }
   const v = $('#ans')?.value.trim();
   if (v) grade(v);
+});
+// 여러 칸: 엔터를 누르면 다음 칸으로 (마지막 칸에서는 채점)
+view.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || !e.target.matches('.wform input[data-b]')) return;
+  const ins = [...e.target.form.querySelectorAll('input[data-b]')], i = ins.indexOf(e.target);
+  if (i + 1 < ins.length) { e.preventDefault(); ins[i + 1].focus(); }
 });
 view.addEventListener('change', e => {
   if (e.target.id !== 'myDate') return;
@@ -675,16 +827,17 @@ view.addEventListener('change', e => {
   store.set('prefs', prefs); route();
 });
 
-// ───────── 라우터 (#home, #study-과목, #unit-ID, #quiz-ID, #exams, #mock-all|과목, #wrong, #retry, #terms-과목) ─────────
+// ───────── 라우터 (#home, #study-과목, #prac, #unit-ID, #quiz-ID, #exams, #mock-all|과목|prac, #wrong, #retry, #terms-과목) ─────────
 const TAB = { unit: 'study', quiz: 'study', terms: 'study', mock: 'exams', retry: 'wrong' };
-const VIEWS = { home: vHome, study: vStudy, exams: vExams, unit: vUnit, wrong: vWrong, terms: vTerms };
+const VIEWS = { home: vHome, study: vStudy, exams: vExams, unit: vUnit, wrong: vWrong, terms: vTerms, prac: vPrac };
 let ticket = 0;
 async function route() {
   const my = ++ticket;
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
-  const m = h.match(/^(home|study|exams|unit|quiz|mock|retry|wrong|terms)(?:-(.+))?$/) || [h, 'home'];
+  const m = h.match(/^(home|study|exams|unit|quiz|mock|retry|wrong|terms|prac)(?:-(.+))?$/) || [h, 'home'];
   const [, r, arg] = m;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (TAB[r] || r)));
+  const tab = arg === PRAC || arg?.startsWith(PRAC + '-') ? 'prac' : TAB[r] || r; // 실기 단원·문제·모의고사는 실기 탭
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
   const t = target();
   $('#who').textContent = t ? `${t.mine ? '내 시험' : '다음 시험'} ${ddayOf(t)}` : '';
   try {

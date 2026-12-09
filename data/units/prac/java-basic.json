@@ -1,0 +1,530 @@
+{
+ "id": "prac-java-basic",
+ "summary": "Java 코드 결과 쓰기의 기초. **생성자·this와 static 공유**, **정수 나눗셈·char 연산·문자열 연결**, **==와 equals()**, switch fall-through, 재귀처럼 한 글자로 점수가 갈리는 함정을 실제 실행 결과로 익힌다.",
+ "cards": [
+  {
+   "title": "Java 결과 쓰기 기본 요령",
+   "map": {
+    "label": "추적 요령",
+    "leaves": [
+     "**변수표**를 그려 값 변화를 한 줄씩 기록",
+     "print는 줄바꿈 없음, **println**은 줄바꿈",
+     "true/false는 **소문자**, double은 **3.0**처럼 소수점"
+    ]
+   },
+   "body": [
+    "실기의 Java 문제는 대부분 '실행 결과를 쓰시오'다. 클래스가 여러 개여도 실행은 **public class Main의 main()**에서 시작한다. main부터 한 줄씩 따라가며 객체가 만들어질 때마다 필드 값을 변수표에 적는다.",
+    "출력 형식이 곧 점수다. print()는 줄을 바꾸지 않고, println()은 출력 뒤 줄을 바꾼다. boolean은 true/false(소문자), double은 값이 정수여도 3.0처럼 소수점 한 자리가 붙는다. 출력에 없는 공백·따옴표를 덧붙이면 틀린다."
+   ],
+   "table": {
+    "head": [
+     "코드",
+     "출력"
+    ],
+    "rows": [
+     [
+      "System.out.println(7 / 2);",
+      "3"
+     ],
+     [
+      "System.out.println(7 / 2.0);",
+      "3.5"
+     ],
+     [
+      "System.out.println((double) 6);",
+      "6.0"
+     ],
+     [
+      "System.out.println(3 > 2);",
+      "true"
+     ],
+     [
+      "System.out.println('A' + 1);",
+      "66"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "생성자·this·static",
+   "map": {
+    "label": "생성자·static",
+    "leaves": [
+     "this(…)는 **다른 생성자를 먼저** 실행",
+     "static 변수는 **모든 객체가 하나를 공유**",
+     "static 메서드 안에서는 **this 사용 불가**"
+    ]
+   },
+   "body": [
+    "생성자는 클래스 이름과 같고 반환형이 없다. 매개변수만 달리해 여러 개 둘 수 있는데(생성자 오버로딩), 생성자 첫 줄의 this(…)는 같은 클래스의 다른 생성자를 먼저 실행하고 돌아온다. 그래서 **나중에 불린 생성자의 출력이 먼저** 나온다.",
+    "static 변수(클래스 변수)는 객체마다 생기지 않고 클래스에 하나만 있다. a.count, b.count, Ticket.count는 모두 같은 변수다. 생성자에서 증가시키면 '지금까지 만든 객체 수'가 된다. static이 없는 인스턴스 변수는 객체마다 따로다."
+   ],
+   "code": {
+    "lang": "java",
+    "src": "class P {\n    static int cnt = 0;   // 모든 객체가 공유\n    int id;               // 객체마다 따로\n    P() { cnt++; id = cnt; }\n}\n\nP a = new P();   // cnt=1, a.id=1\nP b = new P();   // cnt=2, b.id=2\n// a.cnt, b.cnt, P.cnt 모두 2"
+   },
+   "after": [
+    "static 메서드는 객체 없이 클래스이름.메서드()로 부른다. 특정 객체가 없으므로 안에서 this나 인스턴스 변수를 직접 쓸 수 없다."
+   ]
+  },
+  {
+   "title": "연산 함정: 정수 나눗셈·char·문자열 연결",
+   "map": {
+    "label": "연산 함정",
+    "leaves": [
+     "int / int는 **몫만** (7 / 2 = 3)",
+     "char + int는 **정수** ('a' + 1 = 98)",
+     "문자열을 만난 뒤로는 **이어 붙이기**"
+    ]
+   },
+   "formula": [
+    "7 / 2 = 3,  (double) 7 / 2 = 3.5,  -7 / 2 = -3,  -7 % 2 = -1",
+    "(char) ('A' + 2) = 'C'",
+    "1 + 2 + \"3\" = \"33\",  \"3\" + 1 + 2 = \"312\""
+   ],
+   "body": [
+    "정수끼리 나누면 소수점 아래를 버린다(0 쪽으로 버려 음수도 -3). 결과를 double 변수에 넣어도 이미 버린 뒤라 3.0이 된다. 나머지 %의 부호는 왼쪽 피연산자를 따른다.",
+    "+는 왼쪽부터 계산한다. 문자열이 나오기 전까지는 숫자 덧셈, 문자열을 만난 뒤로는 이어 붙이기다. char는 문자 코드값(정수)이라 'a' + 1은 98이고, 문자로 보려면 (char)로 바꿔야 한다. s.charAt(i) + 1도 같은 함정이다.",
+    "증감 연산자: a++는 지금 값을 쓰고 나서 증가, ++a는 먼저 증가한 뒤 그 값을 쓴다. Java는 식을 왼쪽부터 평가하도록 정해져 있어 a++ + ++a도 결과가 하나로 정해진다."
+   ],
+   "kind": "warn"
+  },
+  {
+   "title": "비트·시프트 연산",
+   "map": {
+    "label": "비트 연산",
+    "leaves": [
+     "&·|·^는 **2진수로 바꿔** 자리별 계산",
+     "~a = **-(a + 1)**",
+     "<< 1은 ×2, >> 1은 ÷2 (부호 유지)"
+    ]
+   },
+   "table": {
+    "head": [
+     "연산",
+     "규칙",
+     "예 (12 = 1100, 10 = 1010)"
+    ],
+    "rows": [
+     [
+      "&",
+      "둘 다 1이면 1",
+      "12 & 10 = 1000 = 8"
+     ],
+     [
+      "|",
+      "하나라도 1이면 1",
+      "12 | 10 = 1110 = 14"
+     ],
+     [
+      "^",
+      "서로 다르면 1",
+      "12 ^ 10 = 0110 = 6"
+     ],
+     [
+      "~",
+      "0과 1을 뒤집기",
+      "~12 = -13"
+     ],
+     [
+      "<<",
+      "왼쪽으로 밀고 0 채움",
+      "12 << 2 = 48"
+     ],
+     [
+      ">>",
+      "오른쪽으로 밀고 부호 비트 채움",
+      "-16 >> 2 = -4"
+     ],
+     [
+      ">>>",
+      "오른쪽으로 밀고 0 채움",
+      "-16 >>> 28 = 15"
+     ]
+    ]
+   },
+   "after": [
+    "8·4·2·1 자리표를 그려 두면 빠르다. ~는 2의 보수 표현 때문에 항상 -(a + 1)이다. >>는 음수가 음수로 남고(산술 시프트), >>>는 빈자리를 0으로 채워 음수가 양수가 된다(논리 시프트, C에는 없고 Java에 있다)."
+   ]
+  },
+  {
+   "title": "String 비교와 StringBuilder",
+   "map": {
+    "label": "String",
+    "leaves": [
+     "==는 **같은 객체인지**, equals()는 **내용**",
+     "리터럴은 **문자열 풀**에서 공유, new는 새 객체",
+     "String은 **불변**, StringBuilder는 자기 자신을 바꿈"
+    ]
+   },
+   "body": [
+    "\"java\"처럼 리터럴로 만든 문자열은 문자열 상수 풀(String Constant Pool)에 하나만 만들어져 공유된다. 그래서 같은 리터럴을 담은 두 변수는 ==도 true다. new String(\"java\")는 내용이 같아도 새 객체를 만들므로 리터럴과 ==로 비교하면 **false**, equals()로 비교하면 true다.",
+    "String은 불변(immutable)이다. s.toUpperCase(), s.concat(\"x\")는 새 문자열을 돌려줄 뿐 s를 바꾸지 않으므로, 결과를 다시 대입하지 않으면 원래 값이 그대로 출력된다. StringBuilder의 append·insert·reverse는 객체 자체를 바꾸고 자기 자신을 돌려주어 sb.append(\"a\").reverse()처럼 이어 쓸 수 있다."
+   ],
+   "table": {
+    "head": [
+     "메서드",
+     "\"PROGRAM\"에 적용한 결과"
+    ],
+    "rows": [
+     [
+      "length()",
+      "7"
+     ],
+     [
+      "charAt(1)",
+      "'R' (인덱스는 0부터)"
+     ],
+     [
+      "substring(2, 5)",
+      "\"OGR\" (끝 인덱스 5는 빠짐)"
+     ],
+     [
+      "substring(4)",
+      "\"RAM\" (4부터 끝까지)"
+     ],
+     [
+      "indexOf(\"R\")",
+      "1 (처음 나온 위치, 없으면 -1)"
+     ]
+    ]
+   },
+   "kind": "warn"
+  },
+  {
+   "title": "배열·switch·재귀",
+   "map": {
+    "label": "배열·제어",
+    "leaves": [
+     "배열을 넘기면 **같은 배열**을 고친다",
+     "switch는 break까지 **아래로 계속** (fall-through)",
+     "재귀는 끝까지 내려간 뒤 **돌아오며** 계산"
+    ]
+   },
+   "body": [
+    "배열은 참조형이다. 메서드에 배열을 넘기면 주소가 복사되므로 메서드 안에서 arr[0]을 바꾸면 원본도 바뀐다. 그러나 메서드 안에서 arr = new int[…]로 새 배열을 대입하면 그때부터 arr는 다른 배열이라 원본과 무관하다. int 같은 기본형 매개변수는 값만 복사된다.",
+    "2차원 배열은 '배열의 배열'이라 행마다 길이가 다를 수 있다. a.length는 행 수, a[i].length는 i행의 칸 수다. 향상된 for(for (int[] row : a))는 행을 하나씩 꺼낸다. new int[3][3]의 빈 칸은 0으로 초기화된다.",
+    "switch는 맞는 case부터 break를 만날 때까지 아래 case 문장도 이어서 실행한다. 재귀는 f(6) → f(4) → f(2) → f(0)처럼 종료 조건까지 내려간 뒤 거꾸로 올라오며 값을 채운다. 재귀 호출 앞의 출력은 내려갈 때, 뒤의 출력은 올라올 때 찍힌다."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Point {\n    int x, y;\n\n    Point() {\n        this(1, 1);\n        System.out.print(\"A\");\n    }\n\n    Point(int x) {\n        this(x, x * 2);\n        System.out.print(\"B\");\n    }\n\n    Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n        System.out.print(\"C\");\n    }\n\n    int sum() {\n        return x + y;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Point p1 = new Point();\n        Point p2 = new Point(3);\n        System.out.println();\n        System.out.println(p1.sum() + p2.sum());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "CACB\n11"
+   ],
+   "explain": "new Point()는 첫 줄 this(1, 1)로 Point(int, int)를 먼저 실행해 C를 찍고, 돌아와 A를 찍는다(x=1, y=1). new Point(3)은 this(3, 6)으로 C를 찍고 돌아와 B(x=3, y=6). 첫 줄은 CACB, println()으로 줄을 바꾼 뒤 2 + 9 = 11. this(…)로 넘어간 생성자의 출력이 먼저 나온다는 점을 놓치면 ACBC로 틀린다."
+  },
+  {
+   "id": "q2",
+   "type": "write",
+   "q": "다음 설명에 해당하는 용어를 보기에서 골라 쓰시오.\n한 클래스 안에 이름이 같은 메서드(또는 생성자)를 **매개변수의 개수나 타입을 다르게** 하여 여러 개 정의하는 것. 호출할 때 넘긴 인자에 맞는 것이 선택된다.",
+   "pool": [
+    "오버로딩",
+    "오버라이딩",
+    "캡슐화",
+    "상속",
+    "정보 은닉",
+    "다형성",
+    "인스턴스화",
+    "추상화"
+   ],
+   "answer": [
+    "오버로딩",
+    "Overloading",
+    "중복 정의",
+    "메서드 오버로딩"
+   ],
+   "explain": "오버로딩(Overloading, 중복 정의)이다. 반환형만 다르고 매개변수가 같으면 오버로딩이 아니라 컴파일 오류다. 상속받은 메서드를 같은 이름·매개변수로 다시 정의하는 오버라이딩(Overriding, 재정의)과 구분하고, 영문 철자도 외워 둔다."
+  },
+  {
+   "id": "q3",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Ticket {\n    static int count = 0;\n    int no;\n\n    Ticket() {\n        count++;\n        no = count * 10;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Ticket a = new Ticket();\n        Ticket b = new Ticket();\n        Ticket c = new Ticket();\n        a.count += 5;\n        System.out.println(a.no + \" \" + b.no + \" \" + c.no);\n        System.out.println(Ticket.count + \" \" + c.count);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "10 20 30\n8 8"
+   ],
+   "explain": "count는 static이라 세 객체가 하나를 공유한다. 객체를 만들 때마다 count가 1, 2, 3이 되고, no는 그때의 count × 10이라 10, 20, 30이 객체마다 따로 저장된다. a.count += 5는 공유 변수를 바꾸므로 Ticket.count와 c.count 모두 8이다. 이미 계산된 no 값은 바뀌지 않는다."
+  },
+  {
+   "id": "q4",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Calc {\n    static int total = 0;\n    int value;\n\n    Calc(int value) {\n        this.value = value;\n        total += value;\n    }\n\n    static int twice(int n) {\n        return n * 2;\n    }\n\n    int add() {\n        value += total;\n        return value;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Calc a = new Calc(3);\n        Calc b = new Calc(4);\n        System.out.println(a.add());\n        System.out.println(Calc.twice(b.add()));\n        System.out.println(Calc.total);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "10\n22\n7"
+   ],
+   "explain": "생성자에서 static total에 3, 4를 더해 total = 7. a.add()는 a.value = 3 + 7 = 10. b.add()는 4 + 7 = 11이고 static 메서드 twice()로 22. add()는 인스턴스 변수 value만 바꾸므로 total은 그대로 7이다. static 메서드는 객체 없이 Calc.twice()처럼 클래스 이름으로 부른다."
+  },
+  {
+   "id": "q5",
+   "type": "write",
+   "q": "다음은 객체를 만들 때마다 번호를 매기는 Java 프로그램이다. 실행 결과가 3 3이 되도록 빈칸 ①~③에 들어갈 키워드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Counter {\n    ( ① ) int total = 0;\n    int id;\n\n    Counter() {\n        total++;\n        ( ② ).id = total;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Counter[] arr = ( ③ ) Counter[3];\n        for (int i = 0; i < arr.length; i++) {\n            arr[i] = new Counter();\n        }\n        System.out.println(arr[2].id + \" \" + Counter.total);\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "static"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "this"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "new"
+     ]
+    }
+   ],
+   "explain": "① 모든 객체가 total 하나를 공유해야 마지막 객체의 id와 Counter.total이 모두 3이 된다. Counter.total처럼 클래스 이름으로 접근하는 것도 static이어야 가능하다. ② 생성 중인 객체 자신의 필드는 this.id로 가리킨다. ③ 배열도 new로 만든다. new Counter[3]은 참조 3칸만 만들 뿐 객체는 아직 없으므로(null) 반복문에서 new Counter()로 하나씩 만든다."
+  },
+  {
+   "id": "q6",
+   "type": "write",
+   "q": "클래스 이름과 같고 반환형이 없으며, new로 객체를 만들 때 자동으로 호출되어 필드를 초기화하는 특수한 메서드를 무엇이라 하는지 쓰시오.",
+   "answer": [
+    "생성자",
+    "Constructor"
+   ],
+   "explain": "생성자(Constructor)다. 하나도 작성하지 않으면 컴파일러가 매개변수 없는 기본 생성자를 넣어 주지만, 매개변수 있는 생성자를 하나라도 만들면 기본 생성자는 자동으로 생기지 않는다. 앞에 void를 붙이면 생성자가 아니라 이름만 같은 일반 메서드가 된다."
+  },
+  {
+   "id": "q7",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int a = 7, b = 2;\n        double d1 = a / b;\n        double d2 = (double) a / b;\n        char c = 'A';\n        int n = c + 2;\n        char c2 = (char) (c + 2);\n        System.out.println(d1 + \" \" + d2);\n        System.out.println(n + \" \" + c2);\n        System.out.println(-7 / 2 + \" \" + -7 % 2);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3.0 3.5\n67 C\n-3 -1"
+   ],
+   "explain": "a / b는 int끼리라 3이 먼저 계산되고 double에 넣어 3.0. (double) a / b는 a를 먼저 실수로 바꿔 3.5. c + 2는 'A'(65) + 2 = 67(int)이고, (char)로 바꾸면 'C'. -7 / 2는 0 쪽으로 버려 -3, -7 % 2는 왼쪽 부호를 따라 -1. double 출력의 .0을 빼먹지 않는다."
+  },
+  {
+   "id": "q8",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int x = 1, y = 2;\n        char ch = 'a';\n        System.out.println(x + y + \"3\" + x + y);\n        System.out.println(\"\" + x + y + (x + y));\n        System.out.println(ch + 1 + \"b\" + ch);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3312\n123\n98ba"
+   ],
+   "explain": "+는 왼쪽부터 계산한다. 첫 줄: x + y = 3(숫자 덧셈) → \"3\"을 만나 \"33\" → 이후는 이어 붙이기라 \"331\", \"3312\". 둘째 줄: \"\"로 시작해 처음부터 문자열이라 \"12\"가 되고, 괄호 안 (x + y)만 먼저 3으로 계산되어 \"123\". 셋째 줄: ch + 1 = 97 + 1 = 98(char는 정수) → \"98b\" → 'a'를 붙여 \"98ba\"."
+  },
+  {
+   "id": "q9",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = a++ + ++a;\n        int c = a-- - --a;\n        System.out.println(a + \" \" + b + \" \" + c);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 12 2"
+   ],
+   "explain": "a = 5. a++는 5를 쓰고 a = 6, ++a는 a = 7로 만든 뒤 7을 써서 b = 5 + 7 = 12. a--는 7을 쓰고 a = 6, --a는 a = 5로 만든 뒤 5를 써서 c = 7 - 5 = 2. 최종 a = 5. Java는 피연산자를 왼쪽부터 평가하도록 정해져 있어 결과가 하나로 정해진다(C에서 같은 식은 정의되지 않은 동작이다)."
+  },
+  {
+   "id": "q10",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int a = 12, b = 10;\n        System.out.println((a & b) + \" \" + (a | b) + \" \" + (a ^ b));\n        System.out.println((a << 2) + \" \" + (a >> 2) + \" \" + (~a));\n        System.out.println((-16 >> 2) + \" \" + (-16 >>> 28));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "8 14 6\n48 3 -13\n-4 15"
+   ],
+   "explain": "12 = 1100, 10 = 1010. & = 1000(8), | = 1110(14), ^ = 0110(6). 12 << 2 = 12 × 4 = 48, 12 >> 2 = 12 ÷ 4 = 3, ~12 = -(12 + 1) = -13. -16 >> 2는 부호를 유지해 -16 ÷ 4 = -4. -16은 32비트로 1111…1111 0000이라 >>> 28로 0을 채우며 밀면 맨 위 1 네 개만 남아 1111 = 15."
+  },
+  {
+   "id": "q11",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[][] a = { {1, 2, 3}, {4, 5}, {6} };\n        int sum = 0;\n        for (int[] row : a) {\n            sum += row[row.length - 1];\n        }\n        System.out.println(a.length + \" \" + a[1].length);\n        System.out.println(sum);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2\n14"
+   ],
+   "explain": "a는 행 길이가 3, 2, 1인 2차원 배열이다. a.length는 행 수 3, a[1].length는 1행 {4, 5}의 길이 2. 향상된 for로 각 행의 마지막 원소 3, 5, 6을 더해 14."
+  },
+  {
+   "id": "q12",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[][] m = new int[3][3];\n        int n = 1;\n        for (int i = 0; i < 3; i++) {\n            for (int j = 0; j <= i; j++) {\n                m[i][j] = n++;\n            }\n        }\n        int s = 0;\n        for (int i = 0; i < 3; i++) {\n            s += m[i][2 - i];\n        }\n        System.out.println(m[2][1] + \" \" + s);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 7"
+   ],
+   "explain": "j <= i까지만 채우므로 왼쪽 아래 삼각형에 1~6이 들어간다.\n1 0 0\n2 3 0\n4 5 6\nm[2][1] = 5. m[i][2 - i]는 오른쪽 위에서 왼쪽 아래로 가는 대각선 m[0][2] = 0, m[1][1] = 3, m[2][0] = 4로 합 7. new int[3][3]의 빈 칸은 0으로 초기화된다."
+  },
+  {
+   "id": "q13",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void change(int[] arr, int n) {\n        arr[0] = 100;\n        n = 100;\n        arr = new int[] {9, 9, 9};\n        arr[1] = 50;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3};\n        int n = 1;\n        change(a, n);\n        System.out.println(a[0] + \" \" + a[1] + \" \" + n);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "100 2 1"
+   ],
+   "explain": "arr는 a와 같은 배열을 가리키므로 arr[0] = 100은 원본을 바꾼다. 이어서 arr에 새 배열을 대입하면 arr만 새 배열을 가리키게 되어 arr[1] = 50은 원본과 무관하다. n은 기본형이라 값만 복사되어 main의 n은 1 그대로다."
+  },
+  {
+   "id": "q14",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"java\";\n        String s2 = \"java\";\n        String s3 = new String(\"java\");\n        String s4 = s3;\n        System.out.println(s1 == s2);\n        System.out.println(s1 == s3);\n        System.out.println(s3 == s4);\n        System.out.println(s1.equals(s3));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "true\nfalse\ntrue\ntrue"
+   ],
+   "explain": "s1, s2는 같은 리터럴이라 문자열 풀의 한 객체를 가리켜 ==도 true. s3는 new로 만든 별개 객체라 s1 == s3는 false. s4 = s3는 같은 객체를 가리키므로 true. equals()는 내용을 비교해 true. 출력은 소문자 true/false로 쓴다."
+  },
+  {
+   "id": "q15",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String s = \"PROGRAMMING\";\n        System.out.println(s.length() + \" \" + s.indexOf(\"RA\"));\n        System.out.println(s.substring(3, 7) + s.substring(8));\n        System.out.println(s.charAt(4) + s.indexOf('O'));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "11 4\nGRAMING\n84"
+   ],
+   "explain": "인덱스: P0 R1 O2 G3 R4 A5 M6 M7 I8 N9 G10, 길이 11. \"RA\"가 처음 나오는 곳은 4. substring(3, 7)은 3~6번 GRAM, substring(8)은 8번부터 ING. 셋째 줄은 charAt(4) = 'R'(82)과 indexOf('O') = 2를 더하는 **숫자 덧셈**이라 84다. 문자열이 끼지 않은 char + int는 이어 붙이기가 아니다."
+  },
+  {
+   "id": "q16",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"abc\");\n        sb.append(\"de\").insert(2, \"X\");\n        System.out.println(sb);\n        sb.reverse();\n        System.out.println(sb + \" \" + sb.length());\n        String t = \"abc\";\n        t.toUpperCase();\n        t.concat(\"Z\");\n        System.out.println(t);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "abXcde\nedcXba 6\nabc"
+   ],
+   "explain": "StringBuilder는 자기 자신을 바꾼다. abc → append(\"de\") → abcde → insert(2, \"X\")는 2번 자리에 끼워 넣어 abXcde. reverse()로 edcXba, 길이 6. String t는 불변이라 toUpperCase(), concat()의 결과를 대입하지 않았으므로 t는 그대로 abc다."
+  },
+  {
+   "id": "q17",
+   "type": "write",
+   "q": "다음은 회문(앞뒤로 읽어도 같은 문자열)인지 검사하는 Java 프로그램이다. 실행 결과가 true false가 되도록 빈칸 ①~③에 알맞은 클래스 또는 메서드 이름을 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static boolean isPal(String s) {\n        String r = new ( ① )(s).( ② )().toString();\n        return s.( ③ )(r);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isPal(\"level\") + \" \" + isPal(\"java\"));\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "StringBuilder",
+      "StringBuffer"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "reverse"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "equals"
+     ]
+    }
+   ],
+   "explain": "String에는 뒤집는 메서드가 없어 StringBuilder(또는 StringBuffer)의 reverse()를 쓰고 toString()으로 다시 String을 만든다. 내용 비교는 equals()다. 여기서 ==로 비교하면 뒤집어 새로 만든 문자열은 다른 객체라 \"level\"도 false가 된다. 메서드 이름은 대소문자를 정확히(equals, reverse) 쓴다."
+  },
+  {
+   "id": "q18",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 4; i++) {\n            switch (i % 3) {\n                case 0:\n                    sum += 100;\n                case 1:\n                    sum += 10;\n                    break;\n                default:\n                    sum += 1;\n            }\n        }\n        System.out.println(sum);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "131"
+   ],
+   "explain": "i=1: 1 % 3 = 1 → case 1에서 +10 후 break(10). i=2: 2 → default에서 +1(11). i=3: 0 → case 0에서 +100, break가 없어 case 1로 흘러 +10 후 break(121). i=4: 1 → +10(131). break가 없으면 다음 case의 문장까지 실행하는 fall-through가 핵심이다."
+  },
+  {
+   "id": "q19",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int f(int n) {\n        return (n <= 1) ? 1 : n + f(n - 2) * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(f(6) + \" \" + f(5));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "30 15"
+   ],
+   "explain": "삼항 연산자로 n이 1 이하면 1, 아니면 n + f(n - 2) × 2. f(0) = 1 → f(2) = 2 + 1 × 2 = 4 → f(4) = 4 + 4 × 2 = 12 → f(6) = 6 + 12 × 2 = 30. f(1) = 1 → f(3) = 3 + 1 × 2 = 5 → f(5) = 5 + 5 × 2 = 15. 맨 아래부터 거꾸로 채운다. 곱셈이 덧셈보다 먼저다."
+  },
+  {
+   "id": "q20",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void p(int n) {\n        if (n == 0) {\n            return;\n        }\n        System.out.print(n);\n        p(n - 1);\n        System.out.print(n);\n    }\n\n    public static void main(String[] args) {\n        p(3);\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "321123"
+   ],
+   "explain": "p(3)이 3 출력 → p(2)가 2 → p(1)이 1 → p(0)은 바로 return. 돌아오면서 p(1)이 1, p(2)가 2, p(3)이 3을 출력한다. 재귀 호출 앞의 출력은 내려가는 순서, 뒤의 출력은 올라오는 순서로 찍혀 321123이 된다."
+  }
+ ]
+}

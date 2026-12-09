@@ -25,7 +25,7 @@ a{color:inherit}
 .brand{font-weight:800;text-decoration:none;font-size:17px;min-height:32px;display:flex;align-items:center}
 #who{font-size:14px;opacity:.9}
 main{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom))}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-size:15px;color:var(--sub);font-weight:600}
 .tabs a.on{color:var(--pen);box-shadow:inset 0 3px 0 var(--pen)}
 h1{font-size:32px;line-height:1.1;margin:6px 0 6px;text-wrap:balance}
@@ -272,3 +272,41 @@ html:has(dialog.figview[open]){overflow:hidden}
 .card td{white-space:normal;text-align:left;min-width:5em}
 .card th{white-space:nowrap}
 .code:has(.lang) pre{padding-top:22px}
+
+/* ───── 실기: 쓰기 문제(답 하나·여러 칸·보기·실행 결과), 직접 채점, 실기 화면 ───── */
+textarea{font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
+.pool{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.pool>b{width:100%;font-size:13px;color:var(--sub)}
+.pool .chip{min-height:38px;font-size:14px}
+.pool .chip:disabled{opacity:.55;cursor:default}
+.wform{display:grid;gap:8px}
+.wform.one:not(:has(textarea)){grid-template-columns:1fr auto}.wform.one:not(:has(textarea)) .btn{width:auto;min-height:44px}
+.blank{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:6px}
+.blank>span{font-weight:800;color:var(--pen);text-align:center;font-size:18px}
+.wform .cur{border-color:var(--pen)}
+.wform .ok{border-color:var(--pen);background:var(--soft)}
+.wform .ng{border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.wform textarea.ng{text-decoration:none}
+.answers{display:grid;gap:6px;margin:0 0 10px}
+.answers>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line)}
+.answers>div.ok{border-color:var(--pen)}.answers>div.ng{border-color:var(--red)}
+.answers .lb{font-weight:800;color:var(--pen);font-size:14px;min-width:28px}
+.answers .ng .lb{color:var(--red)}
+.answers small{display:block}
+.outv{margin:0;font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;font-weight:700}
+.linkbtn.fix{margin:0 0 10px;color:var(--pen)}
+.selfbox{display:grid;gap:10px}
+.model{padding:12px 14px;border-radius:12px;border:1.5px solid var(--pen);background:var(--paper)}
+.model>b{color:var(--pen)}.model .code{margin:8px 0}.model p{margin:6px 0}
+.selfpick{margin-top:0}
+.exam.prac{background:light-dark(#7a2a91,#5c2370)}
+.tips .rules li{margin-bottom:6px}
+.crit{margin-top:22px}
+.crit summary{font-weight:800;cursor:pointer;min-height:32px}
+.critlist{padding-left:22px;margin:12px 0}
+.critlist li{margin-bottom:12px}
+.critlist small{display:block}
+.critlist span{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px}
+.critlist a{color:var(--pen);font-weight:700}
+.see.rel{margin:-4px 0 12px}
+.tcap{margin:10px 0 4px;font-size:14px;font-weight:800;color:var(--sub)}

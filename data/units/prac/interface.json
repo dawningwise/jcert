@@ -1,0 +1,1185 @@
+{
+ "id": "prac-interface",
+ "summary": "인터페이스·화면·패키징은 실기에서 **약어와 도구 이름을 쓰는** 단답이 대부분이다. EAI 구축 유형(Point-to-Point·Hub & Spoke·Message Bus·Hybrid), 데이터 포맷과 웹 서비스(JSON·XML·AJAX·REST·SOAP·WSDL·UDDI), 인터페이스 보안·검증 도구, UI 유형과 설계 원칙, **DRM 구성 요소**, **형상관리 절차**, 버전관리 용어와 Git 명령, 빌드 도구를 설명만 보고 쓸 수 있게 정리한다.",
+ "cards": [
+  {
+   "title": "EAI 유형·연계 방식·데이터 포맷",
+   "map": {
+    "label": "인터페이스 연계",
+    "leaves": [
+     "**Point-to-Point**·**Hub & Spoke**·**Message Bus**·**Hybrid**",
+     "ESB: 서비스 중심, 버스로 느슨한 결합",
+     "직접 연계(DB 링크·API) vs 간접 연계(EAI·ESB·소켓)",
+     "JSON·XML·YAML, AJAX는 비동기 일부 갱신"
+    ]
+   },
+   "table": {
+    "head": [
+     "EAI 유형",
+     "구조",
+     "실기 키워드"
+    ],
+    "rows": [
+     [
+      "Point-to-Point",
+      "애플리케이션끼리 1:1 직접 연결",
+      "미들웨어 없음, 변경·재사용 어려움"
+     ],
+     [
+      "Hub & Spoke",
+      "가운데 **허브**를 거쳐 연결(별 모양)",
+      "중앙 집중 관리, **허브 장애 시 전체 영향**"
+     ],
+     [
+      "Message Bus(ESB 방식)",
+      "애플리케이션 사이에 **버스**(미들웨어)",
+      "확장성, 대용량 처리"
+     ],
+     [
+      "Hybrid",
+      "그룹 안은 Hub & Spoke, 그룹 사이는 Message Bus",
+      "필요에 따라 섞어 씀"
+     ]
+    ]
+   },
+   "body": [
+    "**EAI**(Enterprise Application Integration)는 기업 안 여러 애플리케이션을 연계·통합하는 솔루션이다. **ESB**(Enterprise Service Bus)는 애플리케이션보다 **서비스** 중심으로, 표준 기반의 버스를 두어 시스템끼리 **느슨하게 결합**하도록 통합한다.",
+    "연계 방식은 중간 솔루션 없이 바로 잇는 **직접 연계**(DB 링크, DB 연결, API/Open API, JDBC, 화면 링크)와 연계 솔루션을 거치는 **간접 연계**(EAI, ESB, 웹 서비스, 소켓)로 나눈다.",
+    "데이터 포맷: **JSON**(JavaScript Object Notation, 속성-값 쌍의 가벼운 텍스트), **XML**(eXtensible Markup Language, 태그로 구조를 정의하는 마크업 언어), **YAML**(YAML Ain't Markup Language, 들여쓰기로 구조를 나타내 사람이 읽기 쉬움, 설정 파일에 많이 씀). **AJAX**(Asynchronous JavaScript and XML)는 페이지 전체를 새로 읽지 않고 **비동기**로 필요한 부분만 갱신하는 기술이다."
+   ]
+  },
+  {
+   "title": "웹 서비스·인터페이스 보안·검증 도구",
+   "map": {
+    "label": "웹 서비스·보안·도구",
+    "leaves": [
+     "SOAP 프로토콜 · WSDL 설명서 · UDDI 등록부",
+     "REST: URI로 자원, HTTP 메서드로 행위",
+     "보안: IPSec·SSL/TLS·S-HTTP",
+     "xUnit·STAF·FitNesse·NTAF·Selenium·watir, 감시는 APM"
+    ]
+   },
+   "table": {
+    "head": [
+     "용어",
+     "풀이",
+     "실기 키워드"
+    ],
+    "rows": [
+     [
+      "SOAP",
+      "Simple Object Access Protocol",
+      "HTTP 등 위에서 **XML 메시지**를 주고받는 프로토콜"
+     ],
+     [
+      "WSDL",
+      "Web Services Description Language",
+      "웹 서비스 이름·위치·메시지 형식을 적은 **XML 설명서**"
+     ],
+     [
+      "UDDI",
+      "Universal Description, Discovery and Integration",
+      "웹 서비스 정보를 **등록·검색**하는 저장소"
+     ],
+     [
+      "REST",
+      "Representational State Transfer",
+      "**URI**로 자원 표시, GET·POST·PUT·DELETE로 조작"
+     ],
+     [
+      "IPSec",
+      "IP Security",
+      "**네트워크 계층**에서 IP 패킷 암호화·인증"
+     ],
+     [
+      "SSL/TLS",
+      "Secure Sockets Layer / Transport Layer Security",
+      "전송 계층 위에서 통신 구간 암호화(HTTPS)"
+     ],
+     [
+      "S-HTTP",
+      "Secure HTTP",
+      "웹 **메시지 단위**로 암호화"
+     ],
+     [
+      "xUnit",
+      "JUnit·CppUnit·NUnit 등",
+      "여러 언어의 **단위 테스트** 프레임워크"
+     ],
+     [
+      "STAF",
+      "Software Testing Automation Framework",
+      "분산 환경에 **데몬**을 두고 서비스 호출·컴포넌트 재사용"
+     ],
+     [
+      "FitNesse",
+      "-",
+      "**웹 기반**(위키)으로 테스트 케이스 표 작성·실행·결과 확인"
+     ],
+     [
+      "NTAF",
+      "NHN Test Automation Framework",
+      "**STAF + FitNesse** 장점 통합"
+     ],
+     [
+      "Selenium",
+      "-",
+      "여러 브라우저·언어 지원 **웹** 애플리케이션 테스트"
+     ],
+     [
+      "watir",
+      "Web Application Testing in Ruby",
+      "**Ruby** 기반 웹 애플리케이션 테스트"
+     ],
+     [
+      "APM",
+      "Application Performance Management/Monitoring",
+      "운영 중 리소스·트랜잭션 성능 **감시**(스카우터, 제니퍼 등)"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "UI 유형·설계 원칙·UX·설계 산출물",
+   "map": {
+    "label": "화면 설계",
+    "leaves": [
+     "CLI·GUI·NUI·OUI·VUI",
+     "원칙: **직관성·유효성·학습성·유연성**",
+     "와이어프레임 → 스토리보드, 목업(정적) vs 프로토타입(동작)",
+     "UX = 사용하며 느끼는 총체적 경험"
+    ]
+   },
+   "table": {
+    "head": [
+     "구분",
+     "용어",
+     "실기 키워드"
+    ],
+    "rows": [
+     [
+      "UI 유형",
+      "CLI(Command Line Interface)",
+      "**명령어**를 텍스트로 입력"
+     ],
+     [
+      "UI 유형",
+      "GUI(Graphical User Interface)",
+      "아이콘·창을 **마우스**로 조작"
+     ],
+     [
+      "UI 유형",
+      "NUI(Natural User Interface)",
+      "터치·제스처 등 **신체의 자연스러운 동작**"
+     ],
+     [
+      "UI 유형",
+      "OUI(Organic User Interface)",
+      "현실의 **모든 사물**이 입출력 장치로 바뀜"
+     ],
+     [
+      "UI 유형",
+      "VUI(Voice User Interface)",
+      "**음성**으로 조작(음성 비서)"
+     ],
+     [
+      "설계 원칙",
+      "직관성",
+      "누구나 쉽게 **이해**하고 사용"
+     ],
+     [
+      "설계 원칙",
+      "유효성",
+      "사용자의 목적을 **정확하고 완벽하게** 달성"
+     ],
+     [
+      "설계 원칙",
+      "학습성",
+      "누구나 쉽게 **배우고 익힘**"
+     ],
+     [
+      "설계 원칙",
+      "유연성",
+      "사용자 요구를 최대한 수용, **실수 최소화**"
+     ],
+     [
+      "설계 산출물",
+      "와이어프레임(Wireframe)",
+      "선과 상자로 화면 **배치(뼈대)**만"
+     ],
+     [
+      "설계 산출물",
+      "스토리보드(Storyboard)",
+      "와이어프레임 + 설명·화면 흐름, **최종 설계 문서**"
+     ],
+     [
+      "설계 산출물",
+      "목업(Mockup)",
+      "실제처럼 **보이는** 정적 모형, 동작 안 함"
+     ],
+     [
+      "설계 산출물",
+      "프로토타입(Prototype)",
+      "실제처럼 **동작**하는 시제품(인터랙션 포함)"
+     ]
+    ]
+   },
+   "after": [
+    "**UX**(User Experience)는 사용자가 제품·서비스를 쓰며 느끼고 생각하는 총체적 경험이다. UI는 UX를 이루는 수단이다."
+   ]
+  },
+  {
+   "title": "DRM 구성 요소와 형상관리 절차",
+   "map": {
+    "label": "DRM·형상관리",
+    "leaves": [
+     "제공자 → **패키저** → 분배자 → 소비자",
+     "**클리어링 하우스**: 키·라이선스·결제",
+     "**보안 컨테이너**·**DRM 컨트롤러**",
+     "형상 식별 → 통제 → 감사 → 기록"
+    ]
+   },
+   "table": {
+    "head": [
+     "DRM 구성 요소",
+     "역할"
+    ],
+    "rows": [
+     [
+      "콘텐츠 제공자(Contents Provider)",
+      "콘텐츠를 만들고 **저작권**을 가진 쪽"
+     ],
+     [
+      "콘텐츠 분배자(Contents Distributor)",
+      "암호화된 콘텐츠를 **유통**(쇼핑몰 등)"
+     ],
+     [
+      "패키저(Packager)",
+      "콘텐츠를 메타데이터와 함께 배포 가능한 **단위로 묶고 암호화**"
+     ],
+     [
+      "보안 컨테이너(Security Container)",
+      "원본을 안전하게 유통하는 **전자적 보안 장치**"
+     ],
+     [
+      "DRM 컨트롤러(DRM Controller)",
+      "배포된 콘텐츠의 **이용 권한을 통제**"
+     ],
+     [
+      "클리어링 하우스(Clearing House)",
+      "**키 관리·라이선스 발급**·사용 권한·결제 관리"
+     ],
+     [
+      "콘텐츠 소비자(Customer)",
+      "콘텐츠를 구매해 사용"
+     ]
+    ]
+   },
+   "body": [
+    "**형상관리**(SCM, Software Configuration Management)는 개발 산출물의 변경을 식별·통제·추적하는 활동이다. 절차는 **형상 식별**(관리 대상을 정하고 이름·번호 부여) → **형상 통제**(변경 요청을 검토·승인, 형상 통제 위원회) → **형상 감사**(변경이 제대로 됐는지 검토·승인) → **형상 기록**(변경 내용을 기록·보고, 상태 보고) 순이다. 교재에 따라 식별 다음에 **버전 제어**를 넣어 5단계로 쓰기도 한다."
+   ]
+  },
+  {
+   "title": "버전관리 도구·Git 명령·빌드 도구",
+   "map": {
+    "label": "버전관리·빌드",
+    "leaves": [
+     "공유 폴더(RCS·SCCS) / 클라이언트-서버(CVS·SVN) / 분산 저장소(Git)",
+     "checkout 받기 · commit 반영 · update 최신화 · merge 병합",
+     "add → commit → push, pull = fetch + merge",
+     "Ant·Maven·Gradle 빌드, Jenkins CI"
+    ]
+   },
+   "table": {
+    "head": [
+     "구분",
+     "용어",
+     "실기 키워드"
+    ],
+    "rows": [
+     [
+      "도구 유형",
+      "공유 폴더 방식",
+      "공유 폴더에 복사, RCS·SCCS"
+     ],
+     [
+      "도구 유형",
+      "클라이언트/서버 방식",
+      "**중앙 저장소** 하나, CVS·SVN(Subversion)"
+     ],
+     [
+      "도구 유형",
+      "분산 저장소 방식",
+      "로컬에도 **전체 저장소**, Git·Mercurial·Bitkeeper"
+     ],
+     [
+      "용어",
+      "checkout(체크아웃)",
+      "저장소에서 파일을 작업 공간으로 **받아 옴**"
+     ],
+     [
+      "용어",
+      "commit(커밋)",
+      "변경 내용을 저장소에 **반영**(충돌 시 diff로 해결)"
+     ],
+     [
+      "용어",
+      "update(동기화)",
+      "저장소의 **최신 버전**을 작업 공간에 반영"
+     ],
+     [
+      "용어",
+      "branch / merge / tag",
+      "갈래 만들기 / 갈래 **합치기** / 특정 버전에 이름표"
+     ],
+     [
+      "용어",
+      "import / conflict / diff",
+      "처음 저장소에 넣기 / 같은 곳 동시 수정 **충돌** / 차이 보기"
+     ],
+     [
+      "Git",
+      "init · clone",
+      "새 저장소 만들기 · 원격 저장소 **복제**"
+     ],
+     [
+      "Git",
+      "add · commit · push",
+      "스테이징 영역에 올림 · 로컬 저장소 기록 · 원격에 올림"
+     ],
+     [
+      "Git",
+      "fetch · pull",
+      "원격 변경 가져오기만 · 가져와 **병합까지**"
+     ],
+     [
+      "Git",
+      "branch · checkout(switch) · merge",
+      "브랜치 만들기 · 이동 · 합치기"
+     ],
+     [
+      "빌드",
+      "Ant",
+      "Apache, **XML**(build.xml), 정해진 규칙이 적어 자유롭지만 복잡"
+     ],
+     [
+      "빌드",
+      "Maven",
+      "Apache, **pom.xml**, **의존성(라이브러리) 자동 관리**·생명주기"
+     ],
+     [
+      "빌드",
+      "Gradle",
+      "**Groovy**(Kotlin) 스크립트, 안드로이드 공식 빌드 도구"
+     ],
+     [
+      "CI",
+      "Jenkins",
+      "Java 기반 **지속적 통합(CI)** 서버, 웹 화면"
+     ]
+    ]
+   },
+   "after": [
+    "제품 매뉴얼은 설치 방법·환경·절차를 적은 **설치 매뉴얼**과 기능별 사용법·문제 해결을 적은 **사용자 매뉴얼**로 나눈다."
+   ]
+  },
+  {
+   "title": "헷갈리는 짝",
+   "kind": "warn",
+   "map": {
+    "label": "헷갈리는 짝",
+    "leaves": [
+     "허브 하나 = Hub & Spoke, 공용 버스 = Message Bus",
+     "WSDL 설명서 vs UDDI 등록부",
+     "NTAF = STAF + FitNesse, watir = Ruby",
+     "fetch는 병합 안 함, pull은 병합까지"
+    ]
+   },
+   "table": {
+    "head": [
+     "헷갈리는 짝",
+     "가르는 기준"
+    ],
+    "rows": [
+     [
+      "Hub & Spoke vs Message Bus",
+      "허브 하나에 모임(허브 장애 = 전체 장애) vs 버스 미들웨어로 확장"
+     ],
+     [
+      "EAI vs ESB",
+      "애플리케이션 통합 vs **서비스** 중심 통합(웹 서비스·SOA)"
+     ],
+     [
+      "SOAP vs REST",
+      "XML 메시지 **프로토콜**(무겁고 엄격) vs URI + HTTP 메서드 **방식**(가벼움)"
+     ],
+     [
+      "WSDL vs UDDI",
+      "서비스를 **설명**하는 문서 vs 서비스를 **등록·검색**하는 저장소"
+     ],
+     [
+      "IPSec vs SSL/TLS vs S-HTTP",
+      "IP 계층 패킷 vs 전송 계층 위 통신 구간 vs 웹 메시지 단위"
+     ],
+     [
+      "STAF vs FitNesse vs NTAF",
+      "데몬·분산 서비스 vs 웹 위키 표 vs 둘을 합친 것"
+     ],
+     [
+      "Selenium vs watir",
+      "여러 브라우저·언어 vs Ruby 전용"
+     ],
+     [
+      "NUI vs OUI",
+      "자연스러운 신체 동작(터치·제스처) vs 사물 자체가 입출력"
+     ],
+     [
+      "목업 vs 프로토타입",
+      "보이기만(정적) vs 동작까지(동적)"
+     ],
+     [
+      "패키저 vs 분배자",
+      "묶고 암호화 vs 유통"
+     ],
+     [
+      "클리어링 하우스 vs DRM 컨트롤러",
+      "라이선스 발급·결제 관리 vs 사용자 쪽에서 이용 권한 통제"
+     ],
+     [
+      "fetch vs pull",
+      "가져오기만 vs 가져와서 merge까지"
+     ],
+     [
+      "Gradle vs Jenkins",
+      "빌드 도구 vs CI 서버"
+     ]
+    ]
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "type": "write",
+   "q": "EAI(Enterprise Application Integration) 구축 유형에 대한 설명이다. 빈칸에 알맞은 유형을 보기에서 골라 쓰시오.\n\n① 미들웨어 없이 애플리케이션끼리 1:1로 직접 연결한다. 변경과 재사용이 어렵다.\n② 가운데 허브 시스템을 두고 모든 데이터를 허브를 거쳐 전송한다. 관리는 쉽지만 허브에 장애가 나면 전체가 영향을 받는다.\n③ 애플리케이션 사이에 미들웨어(버스)를 두어 처리한다. 확장성이 뛰어나고 대용량 처리에 알맞다.\n④ 그룹 안에서는 허브 방식을, 그룹 사이에서는 버스 방식을 함께 쓴다.",
+   "pool": [
+    "Point-to-Point",
+    "Hub & Spoke",
+    "Message Bus",
+    "Hybrid",
+    "Peer-to-Peer",
+    "Client-Server",
+    "Broker",
+    "Mesh"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "Point-to-Point",
+      "포인트 투 포인트",
+      "Point to Point"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "Hub & Spoke",
+      "Hub and Spoke",
+      "허브 앤 스포크",
+      "허브 앤드 스포크",
+      "Hub&Spoke",
+      "허브 스포크"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "Message Bus",
+      "메시지 버스",
+      "Message Bus 방식",
+      "ESB 방식"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "Hybrid",
+      "하이브리드",
+      "혼합형"
+     ]
+    }
+   ],
+   "explain": "1:1 직접 연결은 **Point-to-Point**, 허브 하나를 거치면 **Hub & Spoke**, 공용 버스 미들웨어를 두면 **Message Bus**, 둘을 섞으면 **Hybrid**다. Hub & Spoke의 약점(허브 단일 장애점)과 Message Bus의 강점(확장성)이 자주 묻힌다. Message Bus 방식을 ESB 방식이라고도 한다."
+  },
+  {
+   "id": "q2",
+   "type": "write",
+   "q": "다음 설명에 해당하는 인터페이스 연계 솔루션을 영문 약어로 쓰시오.\n\n애플리케이션보다 서비스 중심으로 통합을 지향하며, 표준 기반의 버스를 이용해 이기종 애플리케이션을 느슨하게 결합한다. 웹 서비스 중심의 표준화된 데이터·버스를 써서 서비스 지향 아키텍처(SOA) 구현의 기반이 된다.",
+   "answer": [
+    "ESB",
+    "Enterprise Service Bus",
+    "엔터프라이즈 서비스 버스"
+   ],
+   "explain": "서비스 중심, 버스, 느슨한 결합이 나오면 **ESB(Enterprise Service Bus)**다. EAI가 애플리케이션 사이의 통합에 초점을 둔다면 ESB는 서비스 단위의 통합에 초점을 둔다."
+  },
+  {
+   "id": "q3",
+   "type": "write",
+   "q": "다음 설명에 해당하는 내외부 시스템 연계 방식을 쓰시오.\n\n송신 시스템과 수신 시스템 사이에 EAI, ESB, 웹 서비스, 소켓 같은 연계 솔루션을 두어 데이터를 주고받는다. 서로 다른 네트워크·프로토콜을 다루기 쉽고 장애나 오류를 관리하기 좋지만, 성능이 떨어지고 개발·테스트 기간이 길어질 수 있다.",
+   "answer": [
+    "간접 연계",
+    "간접 연계 방식",
+    "간접",
+    "간접연계방식",
+    "Indirect"
+   ],
+   "explain": "중간에 연계 솔루션을 두면 **간접 연계**다. DB 링크, DB 연결, API/Open API, JDBC, 화면 링크처럼 중간 솔루션 없이 바로 잇는 것은 **직접 연계**로, 단순하고 빠르지만 시스템 사이 결합이 강하다. 소켓과 웹 서비스를 직접 연계로 고르는 실수가 많다."
+  },
+  {
+   "id": "q4",
+   "type": "write",
+   "q": "다음 설명에 해당하는 기술을 보기에서 골라 쓰시오.\n\n① 속성-값 쌍(attribute-value pair)으로 이루어진 데이터 객체를 주고받는 개방형 표준 텍스트 포맷이다. 사람이 읽기 쉽고 가볍다.\n② 특수한 목적을 갖는 마크업 언어를 만드는 데 쓰는 다목적 마크업 언어로, 태그를 사용자가 정의한다.\n③ 들여쓰기로 데이터 구조를 나타내어 사람이 읽고 쓰기 쉽게 만든 데이터 직렬화 형식으로, 설정 파일에 많이 쓴다.\n④ 웹 페이지 전체를 다시 불러오지 않고, 자바스크립트로 서버와 비동기 통신해 화면의 일부만 갱신한다.",
+   "pool": [
+    "JSON",
+    "XML",
+    "YAML",
+    "AJAX",
+    "HTML",
+    "CSV",
+    "REST",
+    "SOAP"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "JSON",
+      "JavaScript Object Notation",
+      "제이슨"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "XML",
+      "eXtensible Markup Language",
+      "Extensible Markup Language"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "YAML",
+      "YAML Ain't Markup Language",
+      "야믈"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "AJAX",
+      "Ajax",
+      "Asynchronous JavaScript and XML"
+     ]
+    }
+   ],
+   "explain": "속성-값 쌍은 **JSON**, 사용자 정의 태그는 **XML**, 들여쓰기 기반 설정 형식은 **YAML**, 비동기 부분 갱신은 **AJAX**다. AJAX는 데이터 포맷이 아니라 기술(방식)이며, 주고받는 데이터는 XML이나 JSON을 쓴다."
+  },
+  {
+   "id": "q5",
+   "type": "write",
+   "q": "다음 설명에 해당하는 웹 서비스 방식을 보기에서 골라 쓰시오.\n\n자원을 URI로 표시하고, HTTP 메서드(GET, POST, PUT, DELETE)로 그 자원에 대한 행위를 표현하는 소프트웨어 아키텍처 스타일이다. 별도의 메시지 규격 없이 HTTP를 그대로 쓰므로 가볍다.",
+   "pool": [
+    "REST",
+    "SOAP",
+    "WSDL",
+    "UDDI",
+    "AJAX",
+    "RPC",
+    "ESB"
+   ],
+   "answer": [
+    "REST",
+    "RESTful",
+    "Representational State Transfer",
+    "레스트"
+   ],
+   "explain": "URI로 자원, HTTP 메서드로 행위를 나타내면 **REST(Representational State Transfer)**다. XML 메시지 형식(봉투, Envelope)을 엄격히 따르는 SOAP보다 가볍다. REST 규칙을 지켜 만든 API를 RESTful API라 한다."
+  },
+  {
+   "id": "q6",
+   "type": "write",
+   "q": "웹 서비스를 이루는 구성 요소이다. 빈칸에 알맞은 용어를 영문 약어로 쓰시오.\n\n① HTTP, HTTPS, SMTP 등을 이용해 XML 기반의 메시지를 네트워크에서 주고받는 프로토콜이다.\n② 웹 서비스의 이름, 제공 위치, 메시지 형식, 프로토콜 정보 등을 XML로 기술한 언어(설명서)이다.\n③ 웹 서비스에 대한 정보를 등록하고 검색할 수 있는 저장소이다.",
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "SOAP",
+      "Simple Object Access Protocol"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "WSDL",
+      "Web Services Description Language",
+      "Web Service Description Language"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "UDDI",
+      "Universal Description, Discovery and Integration",
+      "Universal Description Discovery and Integration"
+     ]
+    }
+   ],
+   "explain": "XML 메시지 **프로토콜**은 **SOAP**, 서비스 **설명서**는 **WSDL**, 서비스 **등록·검색** 저장소는 **UDDI**다. 서비스 제공자가 WSDL로 서비스를 기술해 UDDI에 등록하면, 사용자가 UDDI에서 찾아 SOAP으로 호출하는 흐름으로 기억한다."
+  },
+  {
+   "id": "q7",
+   "type": "write",
+   "q": "인터페이스의 네트워크 구간을 보호하는 보안 기술이다. 빈칸에 알맞은 기술을 보기에서 골라 쓰시오.\n\n① 네트워크 계층에서 IP 패킷 단위로 데이터를 암호화하고 인증한다. AH와 ESP 프로토콜을 쓴다.\n② 전송 계층과 응용 계층 사이에서 클라이언트와 서버 사이 통신 구간 전체를 암호화한다. HTTPS에 쓰인다.\n③ 웹에서 클라이언트와 서버가 주고받는 메시지를 하나씩 암호화하는 HTTP 확장 방식이다.",
+   "pool": [
+    "IPSec",
+    "SSL/TLS",
+    "S-HTTP",
+    "SSH",
+    "PGP",
+    "SET",
+    "Kerberos",
+    "RADIUS"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "IPSec",
+      "IP Security",
+      "IPsec"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "SSL/TLS",
+      "TLS",
+      "SSL",
+      "SSL TLS"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "S-HTTP",
+      "Secure HTTP",
+      "SHTTP"
+     ]
+    }
+   ],
+   "explain": "IP 패킷 단위는 **IPSec**(네트워크 계층), 통신 구간(세션) 암호화는 **SSL/TLS**, 웹 메시지 단위는 **S-HTTP**다. 인터페이스 보안은 네트워크 영역(이 세 가지), 애플리케이션 영역(시큐어 코딩), 데이터베이스 영역(암호화·접근 통제)으로 나눠 적용한다."
+  },
+  {
+   "id": "q8",
+   "type": "write",
+   "q": "인터페이스 구현 검증 도구에 대한 설명이다. 빈칸에 알맞은 도구를 보기에서 골라 쓰시오.\n\n① Java(JUnit), C++(CppUnit), .NET(NUnit) 등 다양한 언어를 지원하는 단위 테스트 프레임워크이다.\n② 서비스 호출과 컴포넌트 재사용 등 다양한 환경을 지원하며, 각 테스트 대상 분산 환경에 데몬을 두어 테스트를 수행·통합한다.\n③ 웹 기반으로 테스트 케이스 표를 작성하고 실행·결과 확인을 지원하는 테스트 프레임워크이다.\n④ ②와 ③의 장점을 통합한 NHN의 테스트 자동화 프레임워크이다.\n⑤ Ruby를 사용하는 애플리케이션 테스트 프레임워크로, 웹 브라우저를 제어해 웹 애플리케이션을 테스트한다.",
+   "pool": [
+    "xUnit",
+    "STAF",
+    "FitNesse",
+    "NTAF",
+    "Selenium",
+    "watir",
+    "Jenkins",
+    "Mantis"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "xUnit",
+      "X Unit"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "STAF",
+      "Software Testing Automation Framework"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "FitNesse",
+      "피트니스"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "NTAF",
+      "NHN Test Automation Framework"
+     ]
+    },
+    {
+     "label": "⑤",
+     "answer": [
+      "watir",
+      "Watir",
+      "와티르"
+     ]
+    }
+   ],
+   "explain": "언어별 단위 테스트는 **xUnit**, 데몬·분산 환경은 **STAF**, 웹 기반 표는 **FitNesse**, 둘을 합친 것은 **NTAF**, Ruby는 **watir**다. Selenium도 웹 테스트 도구지만 여러 브라우저와 여러 언어를 지원한다는 점이 다르다. Jenkins는 CI 도구, Mantis는 결함 관리 도구다."
+  },
+  {
+   "id": "q9",
+   "type": "write",
+   "q": "다음 설명에 해당하는 도구를 영문 약어로 쓰시오.\n\n운영 중인 애플리케이션의 리소스 사용량과 처리 시간, 트랜잭션 흐름을 실시간으로 수집·분석해 성능 문제를 찾아내는 인터페이스 감시 도구이다. 스카우터(Scouter), 제니퍼(Jennifer) 등이 있다.",
+   "answer": [
+    "APM",
+    "Application Performance Management",
+    "Application Performance Monitoring",
+    "애플리케이션 성능 관리"
+   ],
+   "explain": "운영 중 성능·트랜잭션을 감시하는 도구는 **APM(Application Performance Management/Monitoring)**이다. 데이터베이스·웹 서버·애플리케이션의 리소스와 엔드투엔드(End-to-End) 트랜잭션을 모니터링한다. 구현 단계의 검증 도구(xUnit, STAF 등)와 운영 중 감시 도구를 구분한다."
+  },
+  {
+   "id": "q10",
+   "type": "write",
+   "q": "사용자 인터페이스(UI)의 유형이다. 빈칸에 알맞은 유형을 보기에서 골라 영문 약어로 쓰시오.\n\n① 키보드로 명령어를 텍스트로 입력해 조작한다.\n② 아이콘·창·메뉴 같은 그래픽 요소를 마우스로 조작한다.\n③ 터치, 제스처 등 사람의 자연스러운 신체 동작으로 조작한다.\n④ 현실의 모든 사물이 입출력 장치로 변화할 수 있는 사용자 인터페이스이다.\n⑤ 사람의 음성으로 기기를 조작한다.",
+   "pool": [
+    "CLI",
+    "GUI",
+    "NUI",
+    "OUI",
+    "VUI",
+    "UX",
+    "API",
+    "AR"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "CLI",
+      "Command Line Interface"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "GUI",
+      "Graphical User Interface"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "NUI",
+      "Natural User Interface"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "OUI",
+      "Organic User Interface"
+     ]
+    },
+    {
+     "label": "⑤",
+     "answer": [
+      "VUI",
+      "Voice User Interface"
+     ]
+    }
+   ],
+   "explain": "명령어 텍스트는 **CLI**, 그래픽·마우스는 **GUI**, 자연스러운 신체 동작은 **NUI**, 사물 자체가 입출력이 되는 것은 **OUI**, 음성은 **VUI**다. NUI와 OUI를 헷갈리기 쉬우니 OUI의 O(Organic, 유기적)를 '사물'과 묶어 외운다."
+  },
+  {
+   "id": "q11",
+   "type": "write",
+   "q": "UI 설계 원칙에 대한 설명이다. 빈칸에 알맞은 원칙을 보기에서 골라 쓰시오.\n\n① 누구나 쉽게 이해하고 쉽게 사용할 수 있어야 한다.\n② 사용자의 목적을 정확하고 완벽하게 달성할 수 있어야 한다.\n③ 누구나 쉽게 배우고 익힐 수 있어야 한다.\n④ 사용자의 요구사항을 최대한 수용하고, 실수를 최소화해야 한다.",
+   "pool": [
+    "직관성",
+    "유효성",
+    "학습성",
+    "유연성",
+    "일관성",
+    "가시성",
+    "접근성",
+    "효율성"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "직관성",
+      "Intuitiveness"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "유효성",
+      "Efficiency",
+      "Effectiveness"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "학습성",
+      "Learnability"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "유연성",
+      "Flexibility"
+     ]
+    }
+   ],
+   "explain": "UI 설계 4원칙은 **직관성**(쉽게 이해), **유효성**(목적을 정확히 달성), **학습성**(쉽게 배움), **유연성**(요구 수용·실수 최소화)이다. 일관성·가시성 등은 UI 설계 지침이나 사용성 휴리스틱에 나오는 말로, 4원칙에는 들어가지 않는다. 유효성의 영문은 교재에 Efficiency로 적힌 경우가 많다."
+  },
+  {
+   "id": "q12",
+   "type": "write",
+   "q": "다음 설명에 해당하는 용어를 영문 약어로 쓰시오.\n\n사용자가 제품이나 서비스를 이용하면서 느끼고 생각하는 총체적인 경험을 말한다. 기능·화면 같은 겉모습뿐 아니라 만족감, 편리함, 감정까지 포함하며 주관성·정황성·총체성이라는 특성이 있다.",
+   "answer": [
+    "UX",
+    "User Experience",
+    "사용자 경험"
+   ],
+   "explain": "사용하며 느끼는 **총체적 경험**은 **UX(User Experience)**다. UI(User Interface)는 사용자와 시스템이 만나는 화면·조작 방식이고, UX를 이루는 수단 가운데 하나다. 'UI는 수단, UX는 경험'으로 구분한다."
+  },
+  {
+   "id": "q13",
+   "type": "write",
+   "q": "UI 설계 산출물에 대한 설명이다. 빈칸에 알맞은 용어를 보기에서 골라 쓰시오.\n\n① 화면 단위의 레이아웃을 선과 상자로만 간단히 그린 뼈대이다.\n② ①에 콘텐츠 설명, 페이지 사이 이동 흐름, 처리 정책 등을 더해, 디자이너와 개발자가 최종적으로 참고하는 설계 문서이다.\n③ 실제와 비슷하게 동작하도록 만들어 사용자가 직접 써 보며 피드백을 줄 수 있는 모형이다.\n④ 디자인·사용 방법 설명·평가를 위해 실제 화면과 비슷하게 만든 정적인 모형으로, 실제로 동작하지는 않는다.",
+   "pool": [
+    "와이어프레임",
+    "스토리보드",
+    "프로토타입",
+    "목업",
+    "유스케이스",
+    "레이아웃",
+    "스타일 가이드",
+    "시나리오"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "와이어프레임",
+      "Wireframe",
+      "와이어 프레임"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "스토리보드",
+      "Storyboard",
+      "스토리 보드"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "프로토타입",
+      "Prototype",
+      "프로토타이핑",
+      "시제품"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "목업",
+      "Mockup",
+      "Mock-up",
+      "목 업"
+     ]
+    }
+   ],
+   "explain": "선과 상자만은 **와이어프레임**, 설명과 흐름을 더한 최종 설계 문서는 **스토리보드**, 동작하는 모형은 **프로토타입**, 보이기만 하는 정적 모형은 **목업**이다. 목업과 프로토타입을 가르는 기준은 '실제로 동작하는가'다."
+  },
+  {
+   "id": "q14",
+   "type": "write",
+   "q": "DRM(Digital Rights Management)의 구성 요소에 대한 설명이다. 빈칸에 알맞은 구성 요소를 보기에서 골라 쓰시오.\n\n① 콘텐츠를 메타데이터와 함께 배포 가능한 형태로 묶고 암호화한다.\n② 저작권에 대한 사용 권한, 라이선스 발급, 암호화 키 관리, 결제 관리를 수행한다.\n③ 배포된 콘텐츠를 이용할 때 그 이용 권한을 통제한다.\n④ 콘텐츠 원본을 안전하게 유통하기 위한 전자적 보안 장치이다.",
+   "pool": [
+    "콘텐츠 제공자",
+    "콘텐츠 분배자",
+    "패키저",
+    "보안 컨테이너",
+    "DRM 컨트롤러",
+    "클리어링 하우스",
+    "콘텐츠 소비자",
+    "인증 기관"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "패키저",
+      "Packager"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "클리어링 하우스",
+      "Clearing House",
+      "클리어링하우스"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "DRM 컨트롤러",
+      "DRM Controller",
+      "DRM 제어기"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "보안 컨테이너",
+      "Security Container"
+     ]
+    }
+   ],
+   "explain": "묶고 암호화하는 **패키저**, 라이선스·키·결제를 관리하는 **클리어링 하우스**, 이용 권한을 통제하는 **DRM 컨트롤러**, 원본을 안전하게 담아 유통하는 **보안 컨테이너**다. 콘텐츠 제공자는 저작권자, 콘텐츠 분배자는 쇼핑몰처럼 유통을 맡는 쪽이다."
+  },
+  {
+   "id": "q15",
+   "type": "write",
+   "q": "소프트웨어 형상관리 절차를 순서대로 나열하려고 한다. 빈칸에 알맞은 활동을 보기에서 골라 쓰시오.\n\n( ① ) → ( ② ) → ( ③ ) → ( ④ )\n\n① 관리할 형상 항목을 정하고 이름과 관리 번호를 붙인다.\n② 형상 항목의 변경 요구를 검토·승인해 기준선(베이스라인)에 반영되도록 조정한다.\n③ 변경이 계획대로 정확히 이루어졌는지 객관적으로 검토하고 확인한다.\n④ 형상의 식별·통제·감사 결과를 기록하고 보고서를 작성한다.",
+   "pool": [
+    "형상 식별",
+    "형상 통제",
+    "형상 감사",
+    "형상 기록",
+    "형상 분석",
+    "형상 배포"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "형상 식별",
+      "식별",
+      "Configuration Identification"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "형상 통제",
+      "통제",
+      "Configuration Control"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "형상 감사",
+      "감사",
+      "Configuration Audit"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "형상 기록",
+      "기록",
+      "형상 상태 보고",
+      "상태 보고",
+      "Configuration Status Accounting"
+     ]
+    }
+   ],
+   "explain": "형상관리 절차는 **형상 식별 → 형상 통제 → 형상 감사 → 형상 기록(상태 보고)** 순이다. 형상 통제에서 변경을 승인하는 기구를 형상 통제 위원회(CCB, Configuration Control Board)라 한다. 교재에 따라 식별 다음에 '버전 제어'를 넣어 5단계로 쓰기도 한다."
+  },
+  {
+   "id": "q16",
+   "type": "write",
+   "q": "소프트웨어 버전관리 용어에 대한 설명이다. 빈칸에 알맞은 용어를 보기에서 골라 쓰시오.\n\n① 저장소에서 파일을 받아 작업 공간(로컬)으로 가져온다.\n② 작업 공간에서 수정한 내용을 저장소에 새로운 버전으로 반영한다. 다른 사람과 충돌이 나면 diff로 비교해 해결한다.\n③ 저장소에 있는 최신 버전으로 자신의 작업 공간을 동기화한다.\n④ 갈라져 나간 다른 브랜치의 변경 내용을 현재 브랜치에 합친다.",
+   "pool": [
+    "import",
+    "checkout",
+    "commit",
+    "update",
+    "merge",
+    "branch",
+    "tag",
+    "conflict"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "checkout",
+      "체크아웃",
+      "check-out"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "commit",
+      "커밋",
+      "체크인",
+      "check-in"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "update",
+      "업데이트",
+      "동기화"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "merge",
+      "머지",
+      "병합"
+     ]
+    }
+   ],
+   "explain": "받아 오기는 **checkout**, 반영하기는 **commit**, 최신으로 맞추기는 **update**(동기화), 합치기는 **merge**다. import는 아무것도 없는 저장소에 처음으로 파일을 넣는 것, branch는 갈래를 만드는 것, tag는 특정 버전에 이름을 붙이는 것, conflict는 같은 부분을 동시에 고쳐 생긴 충돌이다."
+  },
+  {
+   "id": "q17",
+   "type": "write",
+   "q": "Git 명령어에 대한 설명이다. 빈칸에 알맞은 명령어를 쓰시오(git 다음에 오는 단어만 쓴다).\n\n① 원격 저장소 전체를 내 컴퓨터로 복제해 새 로컬 저장소를 만든다.\n② 작업 디렉터리에서 수정한 파일을 커밋할 대상으로 스테이징 영역에 올린다.\n③ 로컬 저장소에 기록한 커밋을 원격 저장소에 올린다.\n④ 원격 저장소의 변경 내용을 가져와 현재 브랜치에 병합까지 한다.",
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "clone",
+      "git clone",
+      "클론"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "add",
+      "git add"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "push",
+      "git push",
+      "푸시"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "pull",
+      "git pull",
+      "풀"
+     ]
+    }
+   ],
+   "explain": "복제는 **clone**, 스테이징은 **add**, 원격에 올리기는 **push**, 가져와서 병합까지는 **pull**이다. 일반적인 흐름은 add → commit → push다. **fetch**는 원격 변경을 가져오기만 하고 병합하지 않으므로, pull = fetch + merge로 기억한다."
+  },
+  {
+   "id": "q18",
+   "type": "write",
+   "q": "빌드 자동화 도구에 대한 설명이다. 빈칸에 알맞은 도구를 보기에서 골라 쓰시오.\n\n① Apache 재단이 만든 Java 빌드 도구로 XML(build.xml)로 빌드 과정을 적는다. 정해진 규칙이 적어 자유롭지만 스크립트가 복잡해지기 쉽다.\n② Apache 재단의 빌드 도구로 pom.xml에 필요한 라이브러리를 적으면 의존성을 자동으로 내려받고 관리한다.\n③ Groovy(또는 Kotlin) 기반 스크립트로 빌드를 정의하며, 안드로이드 앱 개발의 공식 빌드 도구이다.\n④ Java 기반의 오픈 소스 지속적 통합(CI) 도구로, 웹 화면에서 여러 버전관리 도구와 연동해 빌드·테스트를 자동으로 수행한다.",
+   "pool": [
+    "Ant",
+    "Maven",
+    "Gradle",
+    "Jenkins",
+    "Git",
+    "SVN",
+    "Make",
+    "Selenium"
+   ],
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "Ant",
+      "앤트",
+      "Apache Ant"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "Maven",
+      "메이븐",
+      "Apache Maven"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "Gradle",
+      "그래들",
+      "그레이들"
+     ]
+    },
+    {
+     "label": "④",
+     "answer": [
+      "Jenkins",
+      "젠킨스"
+     ]
+    }
+   ],
+   "explain": "build.xml은 **Ant**, pom.xml과 의존성 관리는 **Maven**, Groovy와 안드로이드는 **Gradle**, CI 서버는 **Jenkins**다. Jenkins는 빌드 스크립트를 직접 정의하는 빌드 도구가 아니라, 다른 빌드 도구를 불러 빌드·테스트를 자동으로 돌리는 CI 도구라는 점을 구분한다."
+  },
+  {
+   "id": "q19",
+   "type": "write",
+   "q": "다음 설명에 해당하는 버전관리 도구의 유형을 보기에서 골라 쓰시오.\n\n중앙 원격 저장소와 별도로 개발자마다 자기 컴퓨터에 저장소 전체 복사본(로컬 저장소)을 가진다. 네트워크에 연결되지 않아도 로컬에서 커밋·이력 조회가 가능하며, Git, Mercurial, Bitkeeper가 이 유형이다.",
+   "pool": [
+    "공유 폴더 방식",
+    "클라이언트/서버 방식",
+    "분산 저장소 방식",
+    "중앙 집중 방식",
+    "단일 저장소 방식"
+   ],
+   "answer": [
+    "분산 저장소 방식",
+    "분산 저장소",
+    "분산형",
+    "분산 방식",
+    "분산 버전 관리",
+    "DVCS",
+    "Distributed Repository",
+    "Distributed Version Control System"
+   ],
+   "explain": "개발자마다 저장소 전체를 가지면 **분산 저장소 방식**(Git·Mercurial·Bitkeeper)이다. 중앙 저장소 하나에만 이력이 있는 것은 **클라이언트/서버 방식**(CVS·SVN), 공유 폴더에 파일을 복사해 관리하는 것은 **공유 폴더 방식**(RCS·SCCS)이다."
+  },
+  {
+   "id": "q20",
+   "type": "self",
+   "q": "EAI 구축 유형 중 Hub & Spoke 방식의 장점과 단점을 한 가지씩 쓰시오.",
+   "answer": "장점: 모든 데이터가 가운데 허브를 거치므로 연결 수가 줄고 중앙에서 한꺼번에 관리할 수 있어 확장과 유지보수가 쉽다. 단점: 허브에 장애가 생기면 시스템 전체가 영향을 받는다(허브가 단일 장애점이 된다).",
+   "points": [
+    "장점: 중앙 집중 관리로 확장·유지보수 쉬움",
+    "단점: 허브 장애 시 전체 시스템 영향"
+   ],
+   "explain": "Hub & Spoke의 핵심은 '허브 하나'다. 그래서 관리가 쉽다는 장점과 허브가 멈추면 다 멈춘다는 단점이 함께 나온다. Point-to-Point는 연결 수가 많아 변경이 어렵고, Message Bus는 버스 미들웨어로 확장성이 뛰어나다는 점과 비교해 쓰면 좋다."
+  }
+ ]
+}
