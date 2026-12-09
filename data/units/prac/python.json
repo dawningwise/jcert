@@ -502,6 +502,216 @@
     }
    ],
    "explain": "d.get(ch, 0)은 키가 없으면 0을 돌려주므로 처음 나온 글자도 오류 없이 1이 된다(d[ch]로 읽으면 KeyError). 짝수 0, 2, 4를 제곱해 [0, 4, 16]이 되려면 거듭제곱 연산자 ** 이다. x * 2라면 [0, 4, 8]이 된다."
+  },
+  {
+   "id": "q20",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = [[1, 2], [3, 4]]\nb = a[:]\nc = [row[:] for row in a]\nb[0].append(9)\nb[1] = [7]\nc[0][0] = 0\nprint(a)\nprint(b)\nprint(c)"
+   },
+   "output": true,
+   "answer": [
+    "[[1, 2, 9], [3, 4]]\n[[1, 2, 9], [7]]\n[[0, 2], [3, 4]]"
+   ],
+   "explain": "a[:]는 **얕은 복사**다. 바깥 리스트만 새로 만들고 안쪽 리스트 [1, 2], [3, 4]는 a와 b가 함께 가리킨다. 그래서 b[0].append(9)는 a[0]에도 보인다. b[1] = [7]은 b의 칸에 다른 리스트를 넣은 것이라 a는 그대로다. c는 안쪽 리스트까지 하나씩 복사했으므로(c가 만들어진 때는 9를 넣기 전) c[0][0] = 0은 c에만 반영된다."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "m = [[0] * 3] * 2\nm[0][1] = 5\nprint(m)\nn = [[0] * 3 for _ in range(2)]\nn[0][1] = 5\nprint(n)"
+   },
+   "output": true,
+   "answer": [
+    "[[0, 5, 0], [0, 5, 0]]\n[[0, 5, 0], [0, 0, 0]]"
+   ],
+   "explain": "[[0] * 3] * 2는 [0, 0, 0] 리스트 **하나**를 두 번 가리키는 바깥 리스트를 만든다. 그래서 m[0][1]을 바꾸면 m[1]도 같은 리스트라 함께 바뀐다. 컴프리헨션은 반복마다 [0] * 3을 새로 만들어 두 행이 서로 다른 리스트다. 2차원 리스트는 컴프리헨션으로 만들어야 한다."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "scores = {\"Kim\": 82, \"Lee\": 95, \"Park\": 67, \"Choi\": 90}\ngrade = {k: (\"A\" if v >= 90 else \"B\" if v >= 80 else \"C\") for k, v in scores.items()}\nprint(grade)\ninv = {v: k for k, v in grade.items()}\nprint(inv)\nprint({n: n % 3 for n in range(5) if n})"
+   },
+   "output": true,
+   "answer": [
+    "{'Kim': 'B', 'Lee': 'A', 'Park': 'C', 'Choi': 'A'}\n{'B': 'Kim', 'A': 'Choi', 'C': 'Park'}\n{1: 1, 2: 2, 3: 0, 4: 1}"
+   ],
+   "explain": "딕셔너리 컴프리헨션 {키: 값 for …}은 넣은 순서대로 쌓인다. 등급은 82→B, 95→A, 67→C, 90→A. 키와 값을 뒤집으면 'A'가 두 번 나오는데, 같은 키에 다시 넣으면 **자리는 처음 그대로, 값만 나중 것(Choi)**으로 바뀐다. 마지막 줄의 if n은 0을 거짓으로 보아 빼므로 1~4만 남는다."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "s = \"PROGRAM\"\nr = \"\"\nfor i in range(len(s) - 1, -1, -2):\n    r += s[i]\nprint(r)\nfor k in range(1, 4):\n    print(s[k:-k], s[-k])"
+   },
+   "output": true,
+   "answer": [
+    "MROP\nROGRA M\nOGR A\nG R"
+   ],
+   "explain": "길이 7이라 i는 6, 4, 2, 0이고 M, R, O, P를 이어 MROP다. range의 끝 -1은 '0까지 포함'하려고 쓴 값이다. k=1: s[1:-1]은 양 끝 한 글자씩 뺀 ROGRA, s[-1]은 M. k=2: OGR, s[-2]는 A. k=3: s[3:-3]은 가운데 G, s[-3]은 R이다."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def f(n):\n    if n <= 1:\n        return n\n    return f(n - 1) + 2 * f(n - 2)\n\ndef p(n):\n    if n == 0:\n        return\n    print(n, end=\" \")\n    p(n - 1)\n    print(n, end=\" \")\n\nprint(f(5))\np(3)\nprint()"
+   },
+   "output": true,
+   "answer": [
+    "11\n3 2 1 1 2 3"
+   ],
+   "explain": "f는 아래부터 표로 채운다: f(0)=0, f(1)=1, f(2)=1+0=1, f(3)=1+2×1=3, f(4)=3+2×1=5, f(5)=5+2×3=11. p는 재귀 호출 **앞**에서 3, 2, 1을 찍고, p(0)에서 돌아오면서 호출 **뒤**의 print가 1, 2, 3 순으로 실행된다. 재귀 호출 뒤의 문장은 역순으로 실행된다는 점이 핵심이다."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\n    def area(self):\n        return 0\n\n    def info(self):\n        return f\"{self.name}={self.area()}\"\n\nclass Rect(Shape):\n    def __init__(self, w, h):\n        super().__init__(\"Rect\")\n        self.w, self.h = w, h\n\n    def area(self):\n        return self.w * self.h\n\nclass Square(Rect):\n    def __init__(self, s):\n        super().__init__(s, s)\n        self.name = \"Square\"\n\n    def info(self):\n        return \"[\" + super().info() + \"]\"\n\nshapes = [Shape(\"S\"), Rect(2, 3), Square(4)]\nfor s in shapes:\n    print(s.info())\nprint(sum(s.area() for s in shapes))"
+   },
+   "output": true,
+   "answer": [
+    "S=0\nRect=6\n[Square=16]\n22"
+   ],
+   "explain": "Rect의 생성자는 부모에게 \"Rect\"를 넘기고, Square는 super().__init__(4, 4)로 Rect 생성자를 거친 뒤 name을 Square로 덮어쓴다. Square의 info는 super().info()로 Shape의 info를 부르는데, 그 안의 self.area()는 **실제 객체(Square)** 기준으로 찾아 Rect의 area(4×4=16)가 실행된다. 넓이 합은 0 + 6 + 16 = 22다."
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "class Item:\n    count = 0\n    tags = []\n\n    def __init__(self, name):\n        self.name = name\n        Item.count += 1\n        self.count = Item.count * 10\n        self.tags.append(name)\n\na = Item(\"x\")\nb = Item(\"y\")\na.count += 1\nprint(a.count, b.count, Item.count)\nprint(Item.tags, a.tags is b.tags)"
+   },
+   "output": true,
+   "answer": [
+    "11 20 2\n['x', 'y'] True"
+   ],
+   "explain": "Item.count는 클래스 변수라 객체를 만들 때마다 1, 2로 늘어난다. self.count = …는 객체에 **같은 이름의 인스턴스 변수**를 새로 만들어 클래스 변수를 가린다: a.count=10, b.count=20. a.count += 1은 a의 것만 11로 바꾼다. 반면 self.tags.append는 대입이 아니라 클래스 변수 리스트를 고치는 것이라 모든 객체가 같은 ['x', 'y']를 본다."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def add(x, box=[]):\n    box.append(x)\n    return box\n\ndef add2(x, box=None):\n    if box is None:\n        box = []\n    box.append(x)\n    return box\n\nprint(add(1), add(2))\nprint(add(3, []), add(4))\nprint(add2(5), add2(6))"
+   },
+   "output": true,
+   "answer": [
+    "[1, 2] [1, 2]\n[3] [1, 2, 4]\n[5] [6]"
+   ],
+   "explain": "기본값 [ ]는 함수를 **정의할 때 한 번만** 만들어져 호출마다 같은 리스트가 쓰인다. add(1)과 add(2)는 같은 리스트를 돌려주고, print는 두 호출이 모두 끝난 뒤 출력하므로 둘 다 [1, 2]다. add(3, [])는 새 리스트를 넘겨 [3]이고, add(4)는 다시 기본 리스트에 붙어 [1, 2, 4]가 된다. None을 기본값으로 두고 안에서 새로 만드는 add2가 올바른 방법이다."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "names = [\"Ann\", \"Bob\", \"Cy\"]\npts = [70, 85, 90, 100]\nfor i, (n, p) in enumerate(zip(names, pts), start=1):\n    print(i, n, p)\nprint(list(zip(\"ab\", [1, 2, 3])))\nprint(dict(zip(names, pts)))"
+   },
+   "output": true,
+   "answer": [
+    "1 Ann 70\n2 Bob 85\n3 Cy 90\n[('a', 1), ('b', 2)]\n{'Ann': 70, 'Bob': 85, 'Cy': 90}"
+   ],
+   "explain": "zip은 **짧은 쪽에 맞춰** 끝나므로 100은 버려진다. enumerate(…, start=1)은 번호를 1부터 붙인다(기본은 0). zip 결과를 list로 보면 튜플의 리스트, dict로 감싸면 앞을 키·뒤를 값으로 한 딕셔너리다."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = set(\"banana\")\nb = set(\"bandana\")\nc = set(\"cab\")\nprint(sorted(a), len(b))\nprint(sorted((a | c) - b))\nprint(sorted(b ^ c), a <= b)"
+   },
+   "output": true,
+   "answer": [
+    "['a', 'b', 'n'] 4\n['c']\n['c', 'd', 'n'] True"
+   ],
+   "explain": "set(문자열)은 글자를 원소로 하되 중복을 없앤다: a = {b, a, n}, b = {b, a, n, d}, c = {c, a, b}. (a | c) - b = {a, b, n, c} - {a, b, n, d} = {c}. b ^ c는 한쪽에만 있는 n, d, c이고, sorted는 글자 순으로 정렬한 리스트를 돌려준다. a <= b는 a가 b의 부분집합인지라 True다."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "data = [(\"Kim\", 3, 88), (\"Lee\", 2, 92), (\"Park\", 3, 95), (\"Choi\", 2, 92)]\nr1 = sorted(data, key=lambda x: (x[1], -x[2]))\nprint([d[0] for d in r1])\nr2 = sorted(data, key=lambda x: (-x[2], x[0]))\nprint([d[0] for d in r2])\nprint(max(data, key=lambda x: x[2] - x[1])[0])"
+   },
+   "output": true,
+   "answer": [
+    "['Lee', 'Choi', 'Park', 'Kim']\n['Park', 'Choi', 'Lee', 'Kim']\nPark"
+   ],
+   "explain": "key가 튜플이면 첫 값으로 비교하고 같으면 다음 값으로 비교한다. 숫자에 -를 붙이면 그 기준만 내림차순이 된다. r1은 학년 오름차순, 점수 내림차순: 2학년 Lee·Choi(92점 동점이라 원래 순서 유지), 3학년 Park(95)·Kim(88). r2는 점수 내림차순, 이름 오름차순이라 92점 동점에서 Choi가 Lee보다 앞이다. 마지막은 점수-학년이 85, 90, 92, 90이라 Park이다."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def div(a, b):\n    try:\n        r = a // b\n    except ZeroDivisionError:\n        print(\"zero\", end=\" \")\n        return -1\n    else:\n        print(\"ok\", end=\" \")\n        return r\n    finally:\n        print(\"end\")\n\nprint(div(7, 2))\nprint(div(1, 0))"
+   },
+   "output": true,
+   "answer": [
+    "ok end\n3\nzero end\n-1"
+   ],
+   "explain": "예외가 없으면 try 다음 else가 실행되고, 예외가 나면 except가 실행된다. finally는 **return이 있어도 함수가 끝나기 직전에 반드시** 실행된다. 그래서 ok를 찍은 뒤 finally의 end가 같은 줄에 붙고, 그다음 함수 밖 print가 돌려받은 3을 찍는다. 0으로 나누면 zero, end, -1 순이다."
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "items = [\"10\", \"x\", \"0\", \"5\"]\ntotal = 0\nfor s in items:\n    try:\n        total += 100 // int(s)\n    except ValueError:\n        total += 1\n    except ZeroDivisionError:\n        total -= 1\n        continue\n    finally:\n        total += 1000\nprint(total)"
+   },
+   "output": true,
+   "answer": [
+    "4030"
+   ],
+   "explain": "\"10\": 100 // 10 = 10 → 10, finally로 1010. \"x\": int(\"x\")에서 ValueError → +1 → 1011, finally → 2011. \"0\": ZeroDivisionError → -1 → 2010, continue를 만나도 **finally는 실행**되어 3010. \"5\": +20 → 3030, finally → 4030. 예외가 나면 그 줄의 += 는 실행되지 않는다."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def gen(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i * i\n\ng = gen(7)\nprint(next(g), next(g))\nprint(list(g))\nprint(sum(gen(5)), list(g))"
+   },
+   "output": true,
+   "answer": [
+    "0 4\n[16, 36]\n20 []"
+   ],
+   "explain": "yield가 있는 함수는 **제너레이터**를 돌려주고, 값을 하나 꺼낼 때마다 다음 yield까지만 실행한다. gen(7)은 0, 4, 16, 36을 차례로 낸다. next 두 번으로 0, 4를 꺼냈으니 list(g)에는 남은 [16, 36]만 담긴다. sum(gen(5))는 새 제너레이터라 0 + 4 + 16 = 20이고, 이미 다 쓴 g는 빈 리스트 []가 된다."
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def shift(s, k):\n    out = []\n    for ch in s:\n        if ch.isupper():\n            out.append(chr((ord(ch) - 65 + k) % 26 + 65))\n        else:\n            out.append(ch)\n    return \"\".join(out)\n\ne = shift(\"XYZ-AB\", 3)\nprint(e)\nprint(shift(e, -3), ord(\"a\") - ord(\"A\"))"
+   },
+   "output": true,
+   "answer": [
+    "ABC-DE\nXYZ-AB 32"
+   ],
+   "explain": "ord는 문자의 코드값(A=65), chr는 그 반대다. 대문자만 3칸 밀고 % 26으로 Z 다음을 A로 돌린다: X→A, Y→B, Z→C, A→D, B→E. -는 대문자가 아니라 그대로다. -3으로 밀면 원래대로 돌아온다(Python의 %는 음수에서도 0~25를 돌려준다). 소문자 a(97)와 대문자 A(65)의 차이는 32다."
   }
  ]
 }

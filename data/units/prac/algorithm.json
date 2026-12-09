@@ -603,6 +603,216 @@
     }
    ],
    "explain": "스택(LIFO): [A B] pop → B, [A C D] pop → D, pop → C, [A E F] pop → F. 나온 순서 B D C F, 남은 스택은 바닥부터 A E라 top은 E다. 큐(FIFO): [A B] 삭제 → A, [B C D] 삭제 → B, 삭제 → C, [D E F] 삭제 → D. 큐는 넣은 순서대로 나오므로 A B C D다."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "moves = []\n\ndef hanoi(n, src, via, dst):\n    if n == 0:\n        return\n    hanoi(n - 1, src, dst, via)\n    moves.append(src + dst)\n    hanoi(n - 1, via, src, dst)\n\nhanoi(3, \"A\", \"B\", \"C\")\nprint(len(moves))\nprint(moves[1], moves[3], moves[4])"
+   },
+   "output": true,
+   "answer": [
+    "7\nAB AC BA"
+   ],
+   "explain": "하노이의 탑은 n-1개를 보조 기둥으로 옮기고, 가장 큰 원판을 목표로 옮긴 뒤, n-1개를 다시 목표로 옮긴다. 이동 횟수는 2ⁿ - 1이라 n=3이면 7번이다. 이동 순서는 AC, AB, CB, AC, BA, BC, AC이다. 가운데(4번째) 이동이 가장 큰 원판의 A→C 이동이다."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int calls = 0;\n\n    static int fib(int n) {\n        calls++;\n        if (n <= 1) return n;\n        return fib(n - 1) + fib(n - 2);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(6));\n        System.out.println(calls);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "8\n25"
+   ],
+   "explain": "fib(6)은 0, 1, 1, 2, 3, 5, 8에서 8이다. 호출 횟수 C(n)은 자기 자신 1번 + C(n-1) + C(n-2)이고 C(0) = C(1) = 1이다. C(2)=3, C(3)=5, C(4)=9, C(5)=15, C(6)=25. 값(8)과 호출 횟수(25)를 헷갈리지 않는다."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int b[3][3];\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3; j++)\n            b[j][2 - i] = a[i][j];\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++)\n            printf(\"%d\", b[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "741\n852\n963"
+   ],
+   "explain": "a의 i행 j열이 b의 j행 (2-i)열로 간다. a의 0행(1 2 3)은 b의 마지막 열에, a의 2행(7 8 9)은 b의 첫 열에 세로로 들어가므로 시계 방향 90도 회전이다. printf에 공백이 없어 숫자가 붙어서 나온다."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(m)\nfor i in range(n):\n    for j in range(i + 1, n):\n        m[i][j], m[j][i] = m[j][i], m[i][j]\nprint(m[0], m[2])\nprint(sum(m[i][n - 1 - i] for i in range(n)))"
+   },
+   "output": true,
+   "answer": [
+    "[1, 4, 7] [3, 6, 9]\n15"
+   ],
+   "explain": "j가 i + 1부터라 대각선 위쪽 칸만 아래쪽과 한 번씩 바꾸어 **전치 행렬**이 된다(j를 0부터 돌리면 두 번 바뀌어 원래대로 돌아온다). 0행은 원래 0열 1, 4, 7, 2행은 원래 2열 3, 6, 9다. m[i][n-1-i]는 오른쪽 위에서 왼쪽 아래로 가는 대각선 7, 5, 3이라 합이 15다."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int n = 4;\n        int[][] a = new int[n][n];\n        int top = 0, bottom = n - 1, left = 0, right = n - 1, v = 1;\n        while (v <= n * n) {\n            for (int j = left; j <= right; j++) a[top][j] = v++;\n            top++;\n            for (int i = top; i <= bottom; i++) a[i][right] = v++;\n            right--;\n            for (int j = right; j >= left; j--) a[bottom][j] = v++;\n            bottom--;\n            for (int i = bottom; i >= top; i--) a[i][left] = v++;\n            left++;\n        }\n        for (int[] row : a) {\n            StringBuilder sb = new StringBuilder();\n            for (int x : row) sb.append(x).append(\" \");\n            System.out.println(sb.toString().trim());\n        }\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "1 2 3 4\n12 13 14 5\n11 16 15 6\n10 9 8 7"
+   ],
+   "explain": "달팽이 배열이다. 위쪽 행 왼→오(1~4), 오른쪽 열 위→아래(5~7), 아래쪽 행 오→왼(8~10), 왼쪽 열 아래→위(11~12)로 바깥 테두리를 채우고, 경계를 한 칸씩 안으로 좁혀 13, 14, 15, 16을 같은 방향으로 채운다."
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[6] = {3, -1, 4, 1, -5, 9};\n    int s[7] = {0};\n    for (int i = 0; i < 6; i++)\n        s[i + 1] = s[i] + a[i];\n    for (int i = 1; i <= 6; i++)\n        printf(\"%d \", s[i]);\n    printf(\"\\n%d %d\\n\", s[5] - s[2], s[6] - s[3]);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2 6 7 2 11\n0 5"
+   ],
+   "explain": "s[i]는 a[0]부터 a[i-1]까지의 **누적 합**이다(s[0] = 0). 3, 3-1=2, 2+4=6, 6+1=7, 7-5=2, 2+9=11. 구간 합 a[2]~a[4]는 s[5] - s[2] = 2 - 2 = 0(4 + 1 - 5), a[3]~a[5]는 s[6] - s[3] = 11 - 6 = 5(1 - 5 + 9)다."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint isPal(const char *s) {\n    int i = 0, j = (int)strlen(s) - 1;\n    while (i < j) {\n        if (s[i] != s[j]) return 0;\n        i++;\n        j--;\n    }\n    return 1;\n}\n\nint main(void) {\n    char s[] = \"stressed\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n / 2; i++) {\n        char t = s[i];\n        s[i] = s[n - 1 - i];\n        s[n - 1 - i] = t;\n    }\n    printf(\"%s\\n\", s);\n    printf(\"%d %d %d\\n\", isPal(\"racecar\"), isPal(\"abca\"), isPal(\"x\"));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "desserts\n1 0 1"
+   ],
+   "explain": "양 끝 글자를 바꾸며 가운데로 오는 뒤집기다. 반복은 n / 2 = 4번이며, n번까지 돌리면 두 번 바뀌어 원래대로 돌아온다. stressed를 뒤집으면 desserts. isPal은 양 끝을 비교하며 다르면 0이다. racecar는 회문, abca는 b와 c가 달라 0, 한 글자는 반복 없이 1이다."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def bits(n):\n    c = 0\n    while n:\n        n &= n - 1\n        c += 1\n    return c\n\nprint(bits(13), bits(255), bin(13))\nprint(13 & 6, 13 | 6, 13 ^ 6, 13 << 2, 13 >> 1)"
+   },
+   "output": true,
+   "answer": [
+    "3 8 0b1101\n4 15 11 52 6"
+   ],
+   "explain": "n & (n - 1)은 가장 오른쪽 1비트 하나를 지우므로, 반복 횟수가 1의 개수다. 13 = 1101(2)라 3개, 255 = 11111111(2)라 8개다. bin()은 앞에 0b를 붙인다. 1101과 0110의 AND는 0100(4), OR는 1111(15), XOR는 1011(11)이다. << 2는 × 4로 52, >> 1은 ÷ 2의 몫으로 6이다."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String b = \"110101\";\n        int v = 0;\n        for (int i = 0; i < b.length(); i++)\n            v = v * 2 + (b.charAt(i) - '0');\n        System.out.println(v);\n        System.out.println(Integer.toBinaryString(v + 11) + \" \" + Integer.toHexString(v * 4).toUpperCase());\n        System.out.println(Integer.toOctalString(v));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "53\n1000000 D4\n65"
+   ],
+   "explain": "왼쪽 자리부터 v = v × 2 + 자릿값을 반복하면 2진수를 10진수로 바꾼다: 1, 3, 6, 13, 26, 53. charAt(i) - '0'은 문자 '1'을 숫자 1로 바꾼다. 53 + 11 = 64 = 2⁶이라 1000000, 53 × 4 = 212 = 13 × 16 + 4라 16진수 D4(toHexString은 소문자라 toUpperCase로 바꿈), 53 = 6 × 8 + 5라 8진수 65다."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Main {\n    public static void main(String[] args) {\n        Queue<Integer> q = new ArrayDeque<>();\n        for (int i = 1; i <= 7; i++) q.offer(i);\n        StringBuilder sb = new StringBuilder();\n        while (q.size() > 1) {\n            for (int k = 0; k < 2; k++) q.offer(q.poll());\n            sb.append(q.poll()).append(\" \");\n        }\n        System.out.println(sb.toString().trim());\n        System.out.println(q.peek());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 6 2 7 5 1\n4"
+   ],
+   "explain": "**요세푸스 문제**다. 앞의 두 명을 꺼내 뒤로 보내고(offer(poll())) 세 번째를 제거한다. 1~7 → 3 제거(4 5 6 7 1 2) → 6 제거(7 1 2 4 5) → 2 제거(4 5 7 1) → 7 제거(1 4 5) → 5 제거(1 4) → 1 제거, 남은 사람은 4다. poll은 앞에서 꺼내기, offer는 뒤에 넣기, peek은 꺼내지 않고 맨 앞 보기다."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def check(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    st = []\n    for i, ch in enumerate(s):\n        if ch in \"([{\":\n            st.append(ch)\n        elif ch in pairs:\n            if not st or st.pop() != pairs[ch]:\n                return i\n    return -1 if not st else len(s)\n\nfor t in [\"{a[b(c)]}\", \"(a]\", \"((b)\", \"x)(\"]:\n    print(check(t), end=\" \")\nprint()"
+   },
+   "output": true,
+   "answer": [
+    "-1 2 4 1"
+   ],
+   "explain": "여는 괄호는 push, 닫는 괄호를 만나면 pop한 것이 짝인지 본다. {a[b(c)]}는 모두 짝이 맞고 스택도 비어 -1. (a]는 2번 ]에서 꺼낸 (가 짝이 아니라 2. ((b)는 끝까지 갔는데 ( 하나가 남아 길이 4. x)(는 1번 )에서 스택이 비어 있어 1이다. not st가 먼저 검사되므로 빈 스택에서 pop하는 오류는 나지 않는다."
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1, t;\n    for (int j = lo; j < hi; j++) {\n        if (a[j] < pivot) {\n            i++;\n            t = a[i]; a[i] = a[j]; a[j] = t;\n        }\n    }\n    t = a[i + 1]; a[i + 1] = a[hi]; a[hi] = t;\n    return i + 1;\n}\n\nint main(void) {\n    int a[7] = {8, 3, 9, 1, 7, 2, 5};\n    int p = partition(a, 0, 6);\n    for (int k = 0; k < 7; k++) printf(\"%d \", a[k]);\n    printf(\"\\n%d\\n\", p);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 1 2 5 7 9 8\n3"
+   ],
+   "explain": "퀵 정렬의 1회 분할이다(마지막 원소를 피벗으로 쓰는 방식). 피벗 5보다 작은 값을 만날 때마다 i를 늘려 앞쪽으로 보낸다: 3 → 3 8 9 1 7 2, 1 → 3 1 9 8 7 2, 2 → 3 1 2 8 7 9. 끝으로 a[i+1](8)과 피벗을 바꿔 3 1 2 5 7 9 8. 피벗 왼쪽은 모두 작고 오른쪽은 모두 크며, 피벗 위치 3을 돌려준다. 분할 방식(첫 원소 피벗 등)은 교재마다 다르니 코드를 그대로 따라간다."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "def merge(a, b):\n    i = j = cmp = 0\n    r = []\n    while i < len(a) and j < len(b):\n        cmp += 1\n        if a[i] <= b[j]:\n            r.append(a[i])\n            i += 1\n        else:\n            r.append(b[j])\n            j += 1\n    r += a[i:] + b[j:]\n    return r, cmp\n\nres, c = merge([2, 5, 9, 12], [3, 4, 10])\nprint(res)\nprint(c)"
+   },
+   "output": true,
+   "answer": [
+    "[2, 3, 4, 5, 9, 10, 12]\n6"
+   ],
+   "explain": "정렬된 두 리스트의 앞을 비교해 작은 쪽을 붙이는 **병합**이다. 2·3 → 2, 5·3 → 3, 5·4 → 4, 5·10 → 5, 9·10 → 9, 12·10 → 10으로 6번 비교하면 b가 바닥난다. 남은 12는 비교 없이 a[i:]로 붙는다. 그래서 비교 횟수는 전체 개수 7 - 1 = 6이다."
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid toBin(int n) {\n    if (n > 1) toBin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint sumDigits(int n) {\n    return n < 10 ? n : n % 10 + sumDigits(n / 10);\n}\n\nint main(void) {\n    toBin(22);\n    printf(\"\\n%d\\n\", sumDigits(98765));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "10110\n35"
+   ],
+   "explain": "toBin은 **먼저 재귀로 내려간 뒤** 나머지를 찍으므로, 나머지를 아래부터 위로 읽은 2진수가 바로 나온다: 22 → 11 → 5 → 2 → 1, 출력은 1, 0, 1, 1, 0 순이라 10110이다. sumDigits는 마지막 자리 + 나머지 자리들의 합이라 9 + 8 + 7 + 6 + 5 = 35다."
+  },
+  {
+   "id": "q35",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String s = \"aaabccddddA\";\n        StringBuilder sb = new StringBuilder();\n        int cnt = 1;\n        for (int i = 1; i <= s.length(); i++) {\n            if (i < s.length() && s.charAt(i) == s.charAt(i - 1)) {\n                cnt++;\n            } else {\n                sb.append(s.charAt(i - 1)).append(cnt);\n                cnt = 1;\n            }\n        }\n        System.out.println(sb);\n        System.out.println(sb.length());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "a3b1c2d4A1\n10"
+   ],
+   "explain": "같은 글자가 이어지는 동안 cnt를 늘리고, 글자가 바뀌거나 끝(i == 길이)에 이르면 '글자 + 개수'를 붙인다(런 길이 부호화). i가 s.length()까지 도는 것은 마지막 묶음 A를 붙이기 위해서다. 대소문자가 다르면 다른 글자다. 결과 a3b1c2d4A1은 10글자다."
   }
  ]
 }

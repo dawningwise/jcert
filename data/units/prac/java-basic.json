@@ -525,6 +525,216 @@
     "321123"
    ],
    "explain": "p(3)이 3 출력 → p(2)가 2 → p(1)이 1 → p(0)은 바로 return. 돌아오면서 p(1)이 1, p(2)가 2, p(3)이 3을 출력한다. 재귀 호출 앞의 출력은 내려가는 순서, 뒤의 출력은 올라오는 순서로 찍혀 321123이 된다."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Box {\n    static int count;\n    int id;\n\n    static {\n        count = 10;\n        System.out.print(\"S\");\n    }\n\n    {\n        id = ++count;\n        System.out.print(\"I\");\n    }\n\n    Box() {\n        System.out.print(\"C\" + id);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.print(\"M\");\n        new Box();\n        new Box();\n        System.out.println();\n        System.out.println(Box.count);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "MSIC11IC12\n12"
+   ],
+   "explain": "Box는 main에서 처음 쓰일 때 클래스가 로드되므로 M이 먼저 찍힌다. 그 순간 static 블록이 **딱 한 번** 실행되어 count = 10, S. 객체를 만들 때마다 인스턴스 초기화 블록 { }이 생성자 본문보다 먼저 실행된다: 첫 객체 id = ++count = 11, I, C11. 둘째 객체 id = 12, I, C12. 두 번째 new에서 static 블록은 다시 실행되지 않는다. count는 12."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Node {\n    static int total = 0;\n    int value;\n\n    Node(int value) {\n        value += total;\n        this.value = value * 2;\n        total += this.value;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Node[] ns = new Node[3];\n        for (int i = 0; i < ns.length; i++) {\n            ns[i] = new Node(i + 1);\n        }\n        System.out.println(ns[0].value + \" \" + ns[1].value + \" \" + ns[2].value);\n        System.out.println(Node.total);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 8 26\n36"
+   ],
+   "explain": "생성자 안의 value는 매개변수라 같은 이름의 필드를 가린다. value += total은 매개변수만 바꾸고, this.value에 그 2배를 넣는다. i=0: 1 + 0 = 1 → 2, total = 2. i=1: 2 + 2 = 4 → 8, total = 10. i=2: 3 + 10 = 13 → 26, total = 36. this가 붙은 쪽이 필드, 붙지 않은 쪽이 매개변수다."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Money {\n    int won;\n\n    Money(int won) {\n        this.won = won;\n    }\n\n    Money add(Money o) {\n        return new Money(this.won + o.won);\n    }\n\n    static Money of(int man) {\n        return new Money(man * 10000);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Money a = Money.of(2);\n        Money b = new Money(500);\n        Money c = a.add(b).add(b);\n        System.out.println(a.won + \" \" + c.won);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "20000 21000"
+   ],
+   "explain": "Money.of(2)는 static 메서드라 객체 없이 불러 2 × 10000 = 20000짜리 객체를 만든다. add()는 자기 필드를 바꾸지 않고 새 Money를 돌려주므로 a는 20000 그대로. a.add(b)가 20500짜리 새 객체를 만들고, 거기에 .add(b)로 21000. 메서드가 새 객체를 반환하는지, 자기 필드를 바꾸는지 구분한다."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int max = Integer.MAX_VALUE;\n        long big = max + 1;\n        long big2 = max + 1L;\n        System.out.println(big + \" \" + (big2 > max));\n        double d = 7 / 2 * 2.0;\n        int k = (int) -3.9 + (int) 3.9;\n        System.out.println(d + \" \" + k + \" \" + (char) ('a' + 25));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "-2147483648 true\n6.0 0 z"
+   ],
+   "explain": "max + 1은 int끼리 계산해 먼저 넘쳐(overflow) -2147483648이 되고, 그 뒤 long에 넣어도 되돌아오지 않는다. max + 1L은 long으로 계산해 2147483648이라 max보다 커서 true. 7 / 2 * 2.0은 왼쪽부터 7 / 2 = 3(정수 나눗셈) → 3 × 2.0 = 6.0. (int) 형변환은 소수점 아래를 버려 -3 + 3 = 0. 'a' + 25 = 122를 char로 바꾸면 z."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        String g = score >= 90 ? \"A\" : score >= 80 ? \"B\" : \"C\";\n        int i = 0, cnt = 0;\n        while (i++ < 5) {\n            cnt += i % 2 == 0 ? i : 0;\n        }\n        System.out.println(g + \" \" + cnt + \" \" + i);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "B 6 6"
+   ],
+   "explain": "중첩 삼항은 앞 조건부터 본다: 85 >= 90 거짓 → 85 >= 80 참 → \"B\". while (i++ < 5)는 비교한 뒤 증가한다: 0 < 5 → i=1(짝수 아님), 1 < 5 → i=2(cnt=2), 2 < 5 → i=3, 3 < 5 → i=4(cnt=6), 4 < 5 → i=5, 5 < 5는 거짓이지만 비교 뒤 증가해 i=6. 반복이 끝난 뒤 i가 6인 점이 함정이다."
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int n = 45;\n        int cnt = 0;\n        String bin = \"\";\n        while (n > 0) {\n            cnt += n & 1;\n            bin = (n & 1) + bin;\n            n >>= 1;\n        }\n        System.out.println(bin + \" \" + cnt);\n        System.out.println((45 & 15) + \" \" + (45 | 2) + \" \" + (45 ^ 45));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "101101 4\n13 47 0"
+   ],
+   "explain": "n & 1은 맨 오른쪽 비트, n >>= 1은 한 칸 오른쪽으로 민다. 45 → 1, 22 → 0, 11 → 1, 5 → 1, 2 → 0, 1 → 1. 새 비트를 문자열 앞에 붙이므로 101101, 1의 개수 4. 45 & 15는 아래 4비트만 남겨 1101 = 13, 45 | 2는 둘째 비트를 켜 101111 = 47, 같은 수끼리 ^는 0."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3, 4};\n        for (int x : a) {\n            x *= 10;\n        }\n        int[] b = a;\n        b[0] = 9;\n        int[] c = a.clone();\n        c[1] = 7;\n        System.out.println(a[0] + \" \" + a[1] + \" \" + c[0] + \" \" + c[1]);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "9 2 9 7"
+   ],
+   "explain": "향상된 for의 x는 원소 값의 복사본이라 x *= 10은 배열을 바꾸지 않는다. b = a는 같은 배열을 가리키므로 b[0] = 9가 a[0]도 바꾼다. a.clone()은 새 배열에 값을 복사하므로(이때 a[0]은 이미 9) c[1] = 7은 a에 영향이 없다."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[][] a = new int[3][4];\n        for (int i = 0; i < 3; i++) {\n            for (int j = 0; j < 4; j++) {\n                a[i][j] = i * 4 + j;\n            }\n        }\n        int sum = 0;\n        for (int j = 0; j < 4; j++) {\n            for (int i = 0; i < 3; i++) {\n                if ((i + j) % 2 == 1) {\n                    sum += a[i][j];\n                }\n            }\n        }\n        int[] last = a[a.length - 1];\n        last[0] = 100;\n        System.out.println(sum + \" \" + a[2][0] + \" \" + a[1].length);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "34 100 4"
+   ],
+   "explain": "a[i][j] = i × 4 + j로 0~11이 채워진다.\n0 1 2 3\n4 5 6 7\n8 9 10 11\n(i + j)가 홀수인 칸: 1, 3, 4, 6, 9, 11 → 합 34(열부터 돌아도 더하는 칸은 같다). last는 a[2] 행 배열 자체를 가리키므로 last[0] = 100이 a[2][0]을 바꾼다. a[1].length는 열 수 4."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int f(int[] a, int i) {\n        if (i == a.length) {\n            return 0;\n        }\n        int r = f(a, i + 1);\n        if (a[i] % 2 == 0) {\n            a[i] = r;\n        }\n        return a[i] + r;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {3, 4, 1, 6};\n        System.out.println(f(a, 0));\n        System.out.println(a[1] + \" \" + a[3]);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "5\n1 0"
+   ],
+   "explain": "재귀가 끝(i = 4)까지 내려간 뒤 돌아오며 계산한다. i=3: r = 0, 6은 짝수라 a[3] = 0, 반환 0. i=2: r = 0, 1은 홀수, 반환 1. i=1: r = 1, 4는 짝수라 a[1] = 1, 반환 2. i=0: r = 2, 3은 홀수, 반환 5. 배열은 참조로 넘어가므로 재귀 안에서 바꾼 a[1], a[3]이 main에 남는다."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void m(String s, StringBuilder sb) {\n        s += \"!\";\n        sb.append(\"!\");\n        sb = new StringBuilder(\"new\");\n        sb.append(\"?\");\n    }\n\n    public static void main(String[] args) {\n        String s = \"hi\";\n        StringBuilder sb = new StringBuilder(\"hi\");\n        m(s, sb);\n        System.out.println(s + \" \" + sb);\n        String t = s;\n        s = s.replace('h', 'H');\n        System.out.println(t + \" \" + s + \" \" + (t == s));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "hi hi!\nhi Hi false"
+   ],
+   "explain": "m()의 s += \"!\"는 새 문자열을 매개변수 s에만 대입하므로 main의 s는 hi 그대로. sb.append(\"!\")는 main과 같은 StringBuilder 객체를 바꿔 hi!. 그 뒤 sb에 새 객체를 대입하면 매개변수만 바뀌어 new?는 main과 무관하다. replace()도 새 문자열을 돌려주므로 t는 hi, s는 Hi이고, 서로 다른 객체라 ==는 false."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String s = \"a,bb,,ccc\";\n        String[] parts = s.split(\",\");\n        System.out.println(parts.length + \" \" + parts[2].length());\n        String t = \"Hello World\";\n        System.out.println(t.toUpperCase().indexOf('O') + \" \" + t.replace(\"l\", \"\").length() + \" \" + t.contains(\"lo W\"));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "4 0\n4 8 true"
+   ],
+   "explain": "split(\",\")은 쉼표 사이의 빈 문자열도 원소로 만든다: [a, bb, (빈 문자열), ccc] → 길이 4, parts[2]의 길이 0. \"HELLO WORLD\"에서 'O'가 처음 나오는 인덱스는 4. replace(\"l\", \"\")는 l 세 개를 모두 지워 \"Heo Word\", 길이 8. \"lo W\"가 들어 있으므로 contains는 true. 원본 t는 바뀌지 않는다."
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 1; i <= 5; i++) {\n            sb.append(i);\n            if (i % 2 == 0) {\n                sb.insert(0, \"-\");\n            }\n        }\n        System.out.println(sb);\n        System.out.println(sb.reverse().indexOf(\"-\") + \" \" + sb.length());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "--12345\n5 7"
+   ],
+   "explain": "i가 짝수일 때마다 맨 앞에 -를 넣는다. 1 → 12 → -12 → -123 → -1234 → --1234 → --12345. reverse()는 sb 자신을 뒤집고 자신을 돌려주어 54321--, 처음 나오는 -의 인덱스는 5. length()는 뒤집힌 sb의 길이 7."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String[] cmds = {\"up\", \"down\", \"left\", \"right\", \"up\"};\n        int x = 0, y = 0;\n        for (String c : cmds) {\n            switch (c) {\n                case \"up\":\n                    y++;\n                case \"down\":\n                    y--;\n                    break;\n                case \"left\":\n                    x--;\n                    continue;\n                default:\n                    x += 10;\n            }\n            x += 2;\n        }\n        System.out.println(x + \" \" + y);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "17 -1"
+   ],
+   "explain": "up: case \"up\"에서 y = 1, break가 없어 down으로 흘러 y = 0, break 후 x += 2 → 2. down: y = -1, x = 4. left: x = 3, continue는 switch가 아니라 **반복문**의 다음 회차로 가므로 x += 2를 건너뛴다. right: 맞는 case가 없어 default로 x = 13, 이어서 x = 15. up: y = 0 → -1, x = 17."
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static String r(String s) {\n        if (s.length() <= 1) {\n            return s;\n        }\n        return r(s.substring(2)) + s.charAt(0);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(r(\"ABCDEFG\") + \" \" + r(\"ABCDEF\"));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "GECA ECA"
+   ],
+   "explain": "r(s)는 앞 두 글자를 떼고 재귀한 결과 뒤에 첫 글자를 붙인다. r(\"ABCDEFG\") = r(\"CDEFG\") + A = r(\"EFG\") + C + A = r(\"G\") + E + C + A = GECA. r(\"ABCDEF\")는 r(\"\")(빈 문자열)까지 내려가 ECA. 길이 2인 문자열에 substring(2)를 쓰면 빈 문자열이 된다."
+  },
+  {
+   "id": "q35",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int calls = 0;\n\n    static int pow(int b, int e) {\n        calls++;\n        if (e == 0) {\n            return 1;\n        }\n        int h = pow(b, e / 2);\n        return (e % 2 == 0) ? h * h : h * h * b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(pow(2, 10) + \" \" + calls);\n        calls = 0;\n        System.out.println(pow(3, 5) + \" \" + calls);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "1024 5\n243 4"
+   ],
+   "explain": "pow(b, e)는 e를 반으로 줄여 가며 호출한다. pow(2, 10): e = 10 → 5 → 2 → 1 → 0으로 5번 호출. 돌아오며 1 → 1×1×2 = 2 → 2×2 = 4 → 4×4×2 = 32 → 32×32 = 1024. pow(3, 5): e = 5 → 2 → 1 → 0으로 4번, 1 → 3 → 9 → 9×9×3 = 243. static 변수 calls는 호출마다 1씩 쌓이고, 두 번째 계산 전에 0으로 되돌렸다."
   }
  ]
 }

@@ -514,6 +514,216 @@
     "3 2 7\n3 null true"
    ],
    "explain": "getOrDefault(w, 0) + 1로 단어 수를 센다: cat 3, dog 2, bird 1. put(\"dog\", 7)은 같은 키라 값을 덮어쓰고 이전 값 2를 돌려준다. 없는 키 fish를 get하면 예외가 아니라 null. 키는 cat, dog, bird 3개이고 bird가 있으므로 containsKey는 true."
+  },
+  {
+   "id": "q20",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Person {\n    String name;\n\n    Person(String name) {\n        this.name = name;\n        System.out.print(\"P \");\n    }\n}\n\nclass Student extends Person {\n    int grade;\n\n    Student(String name, int grade) {\n        super(name);\n        this.grade = grade;\n        System.out.print(\"S \");\n    }\n\n    Student(String name) {\n        this(name, 1);\n        System.out.print(\"D \");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student(\"Kim\");\n        System.out.println();\n        System.out.println(s.name + \" \" + s.grade);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "P S D\nKim 1"
+   ],
+   "explain": "Student(\"Kim\")은 첫 줄 this(name, 1)로 매개변수 2개짜리 생성자로 가고, 그 첫 줄 super(name)으로 Person이 먼저 실행된다. 출력은 P → S → D로, 가장 나중에 불린 Person 생성자가 가장 먼저 끝난다. grade는 this(name, 1)로 1."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class P {\n    int v = 10;\n\n    P() {\n        System.out.print(\"P\" + get() + \" \");\n    }\n\n    int get() {\n        return v;\n    }\n}\n\nclass Q extends P {\n    int v = 20;\n\n    Q() {\n        System.out.print(\"Q\" + get() + \" \");\n    }\n\n    int get() {\n        return v + super.v;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        P p = new Q();\n        System.out.println();\n        System.out.println(p.v + \" \" + p.get());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "P10 Q30\n10 30"
+   ],
+   "explain": "new Q() → P() 본문이 실행될 때 P의 필드 v = 10은 이미 초기화되어 있다. P() 안의 get()은 실제 객체 Q의 get()이라 Q의 v(아직 0) + super.v(10) = 10 → P10. P()가 끝난 뒤 Q의 v = 20이 초기화되고 Q()에서 get() = 20 + 10 = 30 → Q30. p.v는 참조 타입 P의 필드라 10, p.get()은 Q의 메서드라 30."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class A {\n    static {\n        System.out.print(\"a1 \");\n    }\n\n    {\n        System.out.print(\"a2 \");\n    }\n\n    A() {\n        System.out.print(\"a3 \");\n    }\n}\n\nclass B extends A {\n    static {\n        System.out.print(\"b1 \");\n    }\n\n    {\n        System.out.print(\"b2 \");\n    }\n\n    B() {\n        System.out.print(\"b3 \");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new B();\n        System.out.println();\n        new B();\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "a1 b1 a2 a3 b2 b3\na2 a3 b2 b3"
+   ],
+   "explain": "처음 new B()에서 클래스가 로드되며 static 블록이 부모부터 한 번씩 실행된다(a1, b1). 이어서 객체 생성은 부모 쪽(인스턴스 블록 a2 → 생성자 a3)이 끝난 뒤 자식 쪽(b2 → b3)이다. 두 번째 new B()에서는 static 블록이 다시 실행되지 않는다.\n순서: static 블록(부모 → 자식, 한 번) → 부모 인스턴스 블록 → 부모 생성자 → 자식 인스턴스 블록 → 자식 생성자."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Car {\n    int speed = 0;\n\n    void up() {\n        speed += 10;\n    }\n\n    String info() {\n        return \"Car \" + speed;\n    }\n}\n\nclass Sports extends Car {\n    void up() {\n        speed += 30;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Car a = new Car();\n        Car b = new Sports();\n        a.up();\n        b.up();\n        b.up();\n        System.out.println(a.info());\n        System.out.println(b.info());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "Car 10\nCar 60"
+   ],
+   "explain": "b는 Car 타입이지만 실제 객체가 Sports라 up()은 Sports의 것(+30)이 두 번 실행되어 60. info()는 Sports에 없으므로 Car에게 물려받은 것이 실행되어 \"Car \"로 시작한다. a는 Car 객체라 10."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Base {\n    int n = 1;\n}\n\nclass Sub extends Base {\n    int n = 2;\n\n    void show(int n) {\n        System.out.println(n + \" \" + this.n + \" \" + super.n);\n        this.n += n;\n        super.n *= 4;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Sub s = new Sub();\n        s.show(3);\n        Base b = s;\n        System.out.println(b.n + \" \" + s.n);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2 1\n4 5"
+   ],
+   "explain": "show(3) 안에서 그냥 n은 매개변수 3, this.n은 Sub의 필드 2, super.n은 Base의 필드 1. 이어서 this.n = 2 + 3 = 5, super.n = 1 × 4 = 4. b.n은 참조 타입 Base 기준이라 Base의 n = 4, s.n은 Sub의 n = 5. 한 객체 안에 n이 두 개 있다."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Animal {\n    String who() {\n        return \"animal\";\n    }\n}\n\nclass Cat extends Animal {\n    String who() {\n        return \"cat\";\n    }\n}\n\npublic class Main {\n    static String test(Animal a) {\n        return \"A:\" + a.who();\n    }\n\n    static String test(Cat c) {\n        return \"C:\" + c.who();\n    }\n\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        Cat c = new Cat();\n        System.out.println(test(a) + \" \" + test(c));\n        System.out.println(test(new Animal()) + \" \" + test((Animal) c));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "A:cat C:cat\nA:animal A:cat"
+   ],
+   "explain": "어느 test()를 부를지(오버로딩)는 컴파일 때 **변수의 선언 타입**으로 정하고, 그 안의 who()(오버라이딩)는 실행 때 **실제 객체**로 정한다. test(a): a는 Animal 타입 → test(Animal), 실제 객체가 Cat이라 A:cat. test(c): Cat 타입 → test(Cat), C:cat. new Animal()은 A:animal. (Animal) c로 바꾸면 test(Animal)이 골라지지만 객체는 여전히 Cat이라 A:cat."
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "interface Greeter {\n    String name();\n\n    default String greet() {\n        return \"Hi \" + name();\n    }\n}\n\nclass Kor implements Greeter {\n    public String name() {\n        return \"Kim\";\n    }\n\n    public String greet() {\n        return \"Hello \" + name();\n    }\n}\n\nclass Eng implements Greeter {\n    public String name() {\n        return \"Tom\";\n    }\n}\n\nclass Fan extends Kor {\n    public String name() {\n        return \"Lee\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Greeter[] gs = { new Kor(), new Eng(), new Fan() };\n        for (Greeter g : gs) {\n            System.out.println(g.greet());\n        }\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "Hello Kim\nHi Tom\nHello Lee"
+   ],
+   "explain": "default 메서드는 인터페이스 안에서 몸체를 가진 메서드로, 구현 클래스가 재정의하지 않으면 그대로 쓴다. Kor는 greet()를 재정의해 Hello Kim. Eng는 재정의하지 않아 default의 Hi Tom. Fan은 Kor의 greet()를 물려받지만 그 안의 name()은 실제 객체 Fan의 것이라 Hello Lee."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "interface Flyer {\n    int MAX = 100;\n\n    int fly();\n}\n\ninterface Swimmer {\n    int swim();\n}\n\nclass Duck implements Flyer, Swimmer {\n    public int fly() {\n        return MAX / 4;\n    }\n\n    public int swim() {\n        return 7;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Duck d = new Duck();\n        Flyer f = d;\n        Swimmer s = d;\n        System.out.println(f.fly() + s.swim());\n        System.out.println(Flyer.MAX + \" \" + (f instanceof Swimmer));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "32\n100 true"
+   ],
+   "explain": "인터페이스의 변수는 자동으로 public static final 상수라 MAX = 100. fly() = 100 / 4 = 25, swim() = 7. println(f.fly() + s.swim())은 문자열이 없으니 숫자 덧셈 32. Flyer.MAX로 상수에 접근하고, f가 가리키는 Duck은 Swimmer도 구현했으므로 instanceof는 true. 한 클래스는 implements 뒤에 인터페이스를 여러 개 쓸 수 있다."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "abstract class Shape {\n    static int made = 0;\n    String tag;\n\n    Shape(String tag) {\n        this.tag = tag;\n        made++;\n    }\n\n    abstract int area();\n\n    String desc() {\n        return tag + area();\n    }\n}\n\nclass Rect extends Shape {\n    int w, h;\n\n    Rect(int w, int h) {\n        super(\"R\");\n        this.w = w;\n        this.h = h;\n    }\n\n    int area() {\n        return w * h;\n    }\n}\n\nclass Square extends Rect {\n    Square(int s) {\n        super(s, s);\n        tag = \"S\";\n    }\n\n    String desc() {\n        return \"[\" + super.desc() + \"]\";\n    }\n}\n\nclass Tri extends Shape {\n    int b, h;\n\n    Tri(int b, int h) {\n        super(\"T\");\n        this.b = b;\n        this.h = h;\n    }\n\n    int area() {\n        return b * h / 2;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape[] arr = { new Rect(2, 3), new Square(3), new Tri(5, 3) };\n        int sum = 0;\n        String s = \"\";\n        for (Shape x : arr) {\n            s += x.desc() + \" \";\n            sum += x.area();\n        }\n        System.out.println(s);\n        System.out.println(sum + \" \" + Shape.made);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "R6 [S9] T7\n22 3"
+   ],
+   "explain": "Rect(2, 3): R + 6 = R6. Square(3)은 super(3, 3)으로 Rect → Shape(\"R\")를 거친 뒤 tag를 S로 바꾼다. desc()는 Square의 것이라 [ + super.desc()(Rect에 없어 Shape의 tag + area() = S9) + ]. Tri(5, 3)은 5 × 3 / 2 = 7(정수 나눗셈) → T7. 넓이 합 6 + 9 + 7 = 22, 객체마다 Shape 생성자가 한 번씩 불려 made = 3. 첫 줄 끝의 공백은 답에 쓰지 않아도 된다."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Item {\n    int price() {\n        return 100;\n    }\n}\n\nclass Book extends Item {\n    int price() {\n        return 200;\n    }\n\n    int pages() {\n        return 50;\n    }\n}\n\nclass Pen extends Item {\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Item[] items = { new Book(), new Pen(), new Item(), new Book() };\n        int total = 0, pages = 0;\n        for (Item it : items) {\n            total += it.price();\n            if (it instanceof Book) {\n                pages += ((Book) it).pages();\n            }\n        }\n        System.out.println(total + \" \" + pages);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "600 100"
+   ],
+   "explain": "price()는 실제 객체 기준: Book 200, Pen은 재정의하지 않아 Item의 100, Item 100, Book 200 → 600. instanceof Book이 참인 것은 두 Book뿐이라 (Book)으로 다운캐스팅해 pages()를 불러 50 × 2 = 100. pages()는 Item에 없어서 Item 타입 변수로는 부를 수 없고 형변환이 필요하다."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String[] arr = {\"10\", null, \"abc\"};\n        int sum = 0;\n        for (int i = 0; i <= arr.length; i++) {\n            try {\n                sum += arr[i].length();\n            } catch (NullPointerException e) {\n                sum += 100;\n            } catch (RuntimeException e) {\n                sum += 1000;\n            }\n        }\n        System.out.println(sum);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "1105"
+   ],
+   "explain": "i=0: \"10\".length() = 2. i=1: null.length() → NullPointerException → +100. i=2: 3. i=3: 조건이 i <= arr.length라 arr[3]은 범위 밖 → ArrayIndexOutOfBoundsException은 NullPointerException이 아니므로 다음 catch(RuntimeException)가 잡아 +1000. 합 2 + 100 + 3 + 1000 = 1105."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void c(int n) {\n        try {\n            System.out.print(\"c\");\n            int[] a = new int[n];\n            a[2] = 10 / (n - 3);\n        } finally {\n            System.out.print(\"C\");\n        }\n    }\n\n    static void b(int n) {\n        try {\n            c(n);\n            System.out.print(\"b\");\n        } catch (ArithmeticException e) {\n            System.out.print(\"B\");\n        }\n    }\n\n    public static void main(String[] args) {\n        int[] ns = {5, 3, 2};\n        for (int n : ns) {\n            try {\n                b(n);\n                System.out.print(\"m\");\n            } catch (Exception e) {\n                System.out.print(\"M\");\n            }\n            System.out.print(\"/\");\n        }\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "cCbm/cCBm/cCM/"
+   ],
+   "explain": "n=5: 예외 없음 → c, finally C, b()로 돌아와 b, main에서 m. n=3: 10 / 0 → ArithmeticException. c()에는 catch가 없어 finally의 C만 찍고 예외가 b()로 올라가며, b()의 catch가 잡아 B. b()가 정상 종료했으므로 main은 m. n=2: 길이 2 배열의 a[2] → ArrayIndexOutOfBoundsException. c()의 finally C, b()의 catch는 ArithmeticException만 잡으므로 그대로 통과해 main의 catch(Exception)가 M. 예외는 잡힐 때까지 호출한 쪽으로 올라가고, 지나가는 finally는 모두 실행된다."
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static StringBuilder log = new StringBuilder();\n\n    static int f() {\n        int x = 1;\n        try {\n            x = 2;\n            throw new RuntimeException(\"e\");\n        } catch (RuntimeException e) {\n            x = 3;\n            return x;\n        } finally {\n            x = 4;\n            log.append(x);\n        }\n    }\n\n    static StringBuilder g() {\n        StringBuilder sb = new StringBuilder(\"A\");\n        try {\n            return sb;\n        } finally {\n            sb.append(\"B\");\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(f() + \" \" + log);\n        System.out.println(g());\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 4\nAB"
+   ],
+   "explain": "f(): try에서 예외 → catch에서 x = 3, return x로 반환값 3이 정해진다. 그 뒤 finally가 x = 4로 바꾸고 log에 4를 붙이지만 반환값은 3 그대로. 출력식은 f()를 먼저 계산한 뒤 log를 읽으므로 3 4. g(): 반환하는 것은 StringBuilder 객체의 참조이고, finally가 **같은 객체**에 B를 붙이므로 결과에 반영되어 AB. 기본형 반환값은 고정되지만 객체는 내용이 바뀔 수 있다."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class AppException extends Exception {\n    int code;\n\n    AppException(String msg, int code) {\n        super(msg);\n        this.code = code;\n    }\n}\n\nclass LoginException extends AppException {\n    LoginException() {\n        super(\"login\", 401);\n    }\n}\n\npublic class Main {\n    static void run(int k) throws AppException {\n        if (k == 1) {\n            throw new LoginException();\n        }\n        if (k == 2) {\n            throw new AppException(\"app\", 500);\n        }\n        System.out.print(\"ok \");\n    }\n\n    public static void main(String[] args) {\n        for (int k = 0; k < 3; k++) {\n            try {\n                run(k);\n            } catch (LoginException e) {\n                System.out.print(\"L\" + e.code + \" \");\n            } catch (AppException e) {\n                System.out.print(e.getMessage() + e.code + \" \");\n            }\n        }\n        System.out.println();\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "ok L401 app500"
+   ],
+   "explain": "k=0: 예외 없이 ok. k=1: LoginException은 AppException의 자식이라 두 catch 모두 맞지만 위에 있는 catch(LoginException)가 먼저 잡아 L401. 생성자의 super(\"login\", 401)이 부모 생성자로 메시지와 code를 채운다. k=2: AppException은 LoginException이 아니므로 둘째 catch가 잡아 getMessage() + code = app500. 자식 예외의 catch를 위에 둬야 한다(반대로 두면 컴파일 오류)."
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.ArrayList;\n\nclass Box<T> {\n    private T item;\n\n    void put(T item) {\n        this.item = item;\n    }\n\n    T get() {\n        return item;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Box<String> s = new Box<>();\n        s.put(\"abc\");\n        Box<Integer> n = new Box<>();\n        n.put(5);\n        System.out.println(s.get().length() + n.get());\n        ArrayList<String> list = new ArrayList<>();\n        list.add(\"x\");\n        list.add(\"y\");\n        list.add(0, \"z\");\n        list.set(2, \"w\");\n        System.out.println(String.join(\"\", list) + list.contains(\"y\"));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "8\nzxwfalse"
+   ],
+   "explain": "제네릭 클래스 Box<T>는 객체를 만들 때 정한 타입이 T 자리에 들어간다. s.get()은 String이라 length() = 3, n.get()은 Integer 5라 3 + 5 = 8(숫자 덧셈). 리스트: [x, y] → add(0, \"z\")로 맨 앞에 끼워 [z, x, y] → set(2, \"w\")는 2번 원소를 **바꿔** [z, x, w]. String.join(\"\", list)는 구분자 없이 이어 zxw, y는 없어졌으므로 contains는 false."
   }
  ]
 }

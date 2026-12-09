@@ -495,6 +495,216 @@
     "14"
    ],
    "explain": "op는 int 두 개를 받아 int를 돌려주는 함수를 가리키는 함수 포인터다.\nop = add → op(3, 4) = 7.\nop = mul → op(7, 2) = 14.\n선언 int (*op)(int, int)에서 괄호를 빼면 int *를 돌려주는 함수 선언이 된다."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint *maxp(int *a, int n) {\n    int *m = a, i;\n    for (i = 1; i < n; i++)\n        if (a[i] > *m) m = a + i;\n    return m;\n}\n\nint main(void) {\n    int a[5] = {4, 9, 2, 9, 7};\n    int *p = maxp(a, 5);\n    *p = 0;\n    printf(\"%d %d\\n\", (int)(p - a), *maxp(a, 5));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1 9"
+   ],
+   "explain": "maxp는 최댓값 원소의 주소를 돌려준다. > 로 비교하므로 같은 9가 있어도 앞쪽 a[1]이 남는다 → p = a + 1, p - a = 1.\n*p = 0으로 a[1]이 0이 되어 a = {4, 0, 2, 9, 7}. 다시 찾으면 a[3]의 9.\n함수가 돌려준 포인터로 원본 배열을 바꿀 수 있다."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint my_copy(char *d, const char *s) {\n    int n = 0;\n    while ((*d++ = *s++) != '\\0') n++;\n    return n;\n}\n\nint main(void) {\n    char buf[16];\n    int n = my_copy(buf, \"data\");\n    buf[1] = 'o';\n    printf(\"%s %d\\n\", buf, n);\n    printf(\"%s\\n\", buf + n - 2);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "dota 4\nta"
+   ],
+   "explain": "(*d++ = *s++)는 한 글자를 복사하고 두 포인터를 모두 다음 칸으로 옮긴다. 복사한 글자가 '\\0'이면 멈추므로 '\\0'까지 복사되고, n은 '\\0'을 뺀 4다.\nbuf[1] = 'o' → dota. buf + n - 2 = buf + 2 → ta."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct st {\n    char name[8];\n    int score;\n};\n\nint main(void) {\n    struct st s[3] = {{\"Kim\", 72}, {\"Lee\", 91}, {\"Park\", 85}};\n    struct st *p[3] = {&s[0], &s[1], &s[2]};\n    struct st *t;\n    int i, j;\n    for (i = 0; i < 2; i++)\n        for (j = i + 1; j < 3; j++)\n            if (p[i]->score < p[j]->score) {\n                t = p[i];\n                p[i] = p[j];\n                p[j] = t;\n            }\n    for (i = 0; i < 3; i++) printf(\"%s \", p[i]->name);\n    printf(\"\\n%s %d\\n\", s[0].name, p[2]->score);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "Lee Park Kim \nKim 72"
+   ],
+   "explain": "구조체는 그대로 두고 포인터 배열 p의 순서만 바꿔 점수 내림차순으로 정렬한다.\ni=0: Kim(72) < Lee(91) 교환 → Lee, Kim, Park. Lee(91) < Park(85)는 거짓.\ni=1: Kim(72) < Park(85) 교환 → Lee, Park, Kim.\n원본 s는 바뀌지 않아 s[0]은 Kim이고, p[2]는 Kim을 가리켜 72."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct pt {\n    int x;\n    int y;\n};\n\nvoid move1(struct pt p) {\n    p.x += 10;\n}\n\nvoid move2(struct pt *p) {\n    p->y += 10;\n}\n\nstruct pt move3(struct pt p) {\n    p.x *= 2;\n    return p;\n}\n\nint main(void) {\n    struct pt a = {1, 2}, b;\n    move1(a);\n    move2(&a);\n    b = move3(a);\n    printf(\"%d %d\\n\", a.x, a.y);\n    printf(\"%d %d\\n\", b.x, b.y);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1 12\n2 12"
+   ],
+   "explain": "move1은 구조체 복사본을 받으므로 a는 그대로다. move2는 주소를 받아 a.y = 12. move3은 복사본의 x를 2배로 해서 돌려주므로 b = {2, 12}이고 a.x는 여전히 1.\n구조체도 int처럼 값으로 전달된다(배열 이름을 넘길 때와 다르다)."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\n    int (*row)[4] = a + 1;\n    int *q = a[2];\n    int i, s = 0;\n    for (i = 0; i < 3; i++) s += *(*(a + i) + i);\n    printf(\"%d\\n\", s);\n    printf(\"%d %d\\n\", row[0][3], (*(row + 1))[1]);\n    printf(\"%d %d\\n\", *(q + 3) - **a, *(*row + 2));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "18\n8 10\n11 7"
+   ],
+   "explain": "*(*(a + i) + i) = a[i][i] → 1 + 6 + 11 = 18.\nrow = a + 1은 1행을 가리킨다. row[0][3] = a[1][3] = 8, *(row + 1)은 2행이라 [1] → a[2][1] = 10.\nq = a[2]는 2행의 첫 원소. *(q + 3) = 12, **a = a[0][0] = 1 → 11. *row는 1행, + 2 → a[1][2] = 7."
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    const char *s = \"banana\";\n    const char *p, *last = NULL;\n    int cnt = 0;\n    for (p = s; *p; p++) {\n        if (*p == 'n') {\n            cnt++;\n            last = p;\n        }\n    }\n    printf(\"%d %d %s\\n\", cnt, (int)(last - s), last - 1);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 4 ana"
+   ],
+   "explain": "'n'은 인덱스 2와 4에 있다 → cnt 2, last는 마지막으로 찾은 s + 4.\nlast - s = 4. last - 1 = s + 3부터 출력 → ana."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid rle(const char *s, char *out) {\n    while (*s) {\n        const char *p = s;\n        int n = 0;\n        while (*p == *s) {\n            p++;\n            n++;\n        }\n        *out++ = *s;\n        *out++ = '0' + n;\n        s = p;\n    }\n    *out = '\\0';\n}\n\nint main(void) {\n    char buf[32];\n    rle(\"aaabccdddd\", buf);\n    printf(\"%s\\n\", buf);\n    rle(\"xyyz\", buf);\n    printf(\"%s\\n\", buf);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "a3b1c2d4\nx1y2z1"
+   ],
+   "explain": "같은 글자가 이어지는 동안 p를 옮기며 개수 n을 센다. 글자와 '0' + n(숫자 문자)을 out에 쓰고 s를 p로 옮겨 다음 묶음으로 간다.\naaabccdddd → a3 b1 c2 d4\nxyyz → x1 y2 z1\n*out++ = c는 c를 쓰고 out을 다음 칸으로 옮긴다."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct node {\n    int v;\n    struct node *next;\n};\n\nvoid print(struct node *p) {\n    for (; p != NULL; p = p->next) printf(\"%d \", p->v);\n    printf(\"\\n\");\n}\n\nint main(void) {\n    struct node n[4] = {{10, NULL}, {20, NULL}, {30, NULL}, {40, NULL}};\n    struct node x = {5, NULL};\n    struct node *head = &n[0];\n    int i;\n    for (i = 0; i < 3; i++) n[i].next = &n[i + 1];\n    head->next = head->next->next;\n    x.next = head;\n    head = &x;\n    n[2].v += head->next->v;\n    print(head);\n    printf(\"%d\\n\", n[1].next->v);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 10 40 40 \n40"
+   ],
+   "explain": "처음에는 10 → 20 → 30 → 40.\nhead->next = head->next->next: 10의 next가 30을 가리켜 20이 빠진다 → 10 → 30 → 40.\nx를 맨 앞에 넣는다 → 5 → 10 → 30 → 40.\nhead->next->v는 10이므로 n[2].v = 30 + 10 = 40 → 5 10 40 40.\n빠진 n[1]의 next는 그대로 n[2]를 가리키므로 40."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid pick(int **pp, int *a, int n) {\n    int i;\n    *pp = a;\n    for (i = 1; i < n; i++)\n        if (a[i] < **pp) *pp = a + i;\n}\n\nint main(void) {\n    int a[] = {7, 3, 8, 2, 6};\n    int *p = NULL;\n    pick(&p, a, 5);\n    printf(\"%d %d\\n\", *p, (int)(p - a));\n    pick(&p, a, 3);\n    printf(\"%d\\n\", *p);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 3\n3"
+   ],
+   "explain": "pick은 이중 포인터로 main의 p 자체를 바꾼다(*pp = …). **pp는 지금 가리키는 값이다.\n첫 호출: 7 → 3 → 2(인덱스 3) → p = a + 3 → 2 3.\n둘째 호출은 앞 3개 {7, 3, 8}만 본다 → 3.\nint *로 넘겼다면(pick(p, …)) 함수 안 복사본만 바뀐다."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint sum(int *a, int n) {\n    if (n == 0) return 0;\n    return a[n - 1] + sum(a, n - 1);\n}\n\nint main(void) {\n    int a[] = {3, 1, 4, 1, 5, 9};\n    printf(\"%d %d\\n\", sum(a, 6), sum(a + 2, 3));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "23 10"
+   ],
+   "explain": "sum(a, n) = a[n-1] + sum(a, n-1)은 뒤에서부터 더한다.\nsum(a, 6) = 9 + 5 + 1 + 4 + 1 + 3 = 23.\nsum(a + 2, 3)은 a[2]부터 3개 {4, 1, 5}를 배열처럼 보고 더한다 → 10."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint calls = 0;\n\nint bs(int *a, int lo, int hi, int key) {\n    int mid;\n    calls++;\n    if (lo > hi) return -1;\n    mid = (lo + hi) / 2;\n    if (a[mid] == key) return mid;\n    if (a[mid] < key) return bs(a, mid + 1, hi, key);\n    return bs(a, lo, mid - 1, key);\n}\n\nint main(void) {\n    int a[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n    int r = bs(a, 0, 9, 23);\n    printf(\"%d %d\\n\", r, calls);\n    calls = 0;\n    r = bs(a, 0, 9, 40);\n    printf(\"%d %d\\n\", r, calls);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 3\n-1 5"
+   ],
+   "explain": "재귀 이진 탐색이다. calls는 전역 변수라 모든 호출을 센다.\n23 찾기: (0,9) mid 4 → 16 < 23 → (5,9) mid 7 → 56 > 23 → (5,6) mid 5 → 23 찾음. 호출 3번, 결과 5.\n40 찾기: (0,9) mid 4 → (5,9) mid 7 → (5,6) mid 5 → 23 < 40 → (6,6) mid 6 → 38 < 40 → (7,6) lo > hi → -1. 호출 5번.\n실패할 때는 lo > hi를 확인하는 마지막 호출까지 센다."
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid bin(int n) {\n    if (n > 1) bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main(void) {\n    bin(13);\n    printf(\" \");\n    bin(6);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1101 110"
+   ],
+   "explain": "재귀 호출을 printf보다 먼저 하므로 가장 깊은 호출(가장 높은 자리)이 먼저 출력된다.\nbin(13) → bin(6) → bin(3) → bin(1): 1 출력, 돌아오며 3 % 2 = 1, 6 % 2 = 0, 13 % 2 = 1 → 1101.\nbin(6) → 110. 배열 없이 재귀로 2진수를 바른 순서로 출력하는 방법이다."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid rev(int *l, int *r) {\n    int t;\n    if (l >= r) return;\n    t = *l;\n    *l = *r;\n    *r = t;\n    rev(l + 1, r - 1);\n}\n\nvoid show(int *a, int n) {\n    int i;\n    for (i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n}\n\nint main(void) {\n    int a[6] = {1, 2, 3, 4, 5, 6};\n    rev(a + 1, a + 4);\n    show(a, 6);\n    rev(a + 3, a + 5);\n    show(a, 6);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1 5 4 3 2 6 \n1 5 4 6 2 3 "
+   ],
+   "explain": "rev(l, r)는 양끝을 바꾸고 한 칸씩 안쪽 구간으로 재귀한다.\nrev(a + 1, a + 4): a[1]↔a[4], a[2]↔a[3] → 1 5 4 3 2 6.\nrev(a + 3, a + 5): a[3]↔a[5], 다음 호출은 l == r이라 종료 → 1 5 4 6 2 3.\n포인터로 배열의 일부 구간만 넘길 수 있다."
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint f(int n) {\n    static int calls = 0;\n    calls++;\n    if (n == 0) return calls;\n    return f(n / 2) + n;\n}\n\nint main(void) {\n    int a = f(10);\n    int b = f(3);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "23 12"
+   ],
+   "explain": "calls는 static이라 모든 호출에 걸쳐 하나뿐이다.\nf(10): calls 1 → f(5): 2 → f(2): 3 → f(1): 4 → f(0): 5, 5를 반환.\n돌아오며 n을 더한다: f(1) = 6, f(2) = 8, f(5) = 13, f(10) = 23.\nf(3): calls는 이어서 6 → f(1): 7 → f(0): 8 반환 → f(1) = 9, f(3) = 12.\n두 번째 호출에서 calls가 0부터 다시 시작한다고 보면 틀린다."
+  },
+  {
+   "id": "q35",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct rec {\n    const char *name;\n    int sc[3];\n};\n\nint main(void) {\n    struct rec r[2] = {{\"alpha\", {70, 85, 90}}, {\"beta\", {60, 95, 80}}};\n    struct rec *p = r;\n    int i, best = 0;\n    for (i = 0; i < 3; i++)\n        if ((p + 1)->sc[i] > p->sc[i]) best++;\n    printf(\"%d\\n\", best);\n    printf(\"%c%c\\n\", *(p->name + 1), (p + 1)->name[3]);\n    printf(\"%d\\n\", (*(p + 1)).sc[2] - p[0].sc[0]);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1\nla\n10"
+   ],
+   "explain": "p는 r[0], p + 1은 r[1]을 가리킨다. 과목별 비교: 60 > 70 거짓, 95 > 85 참, 80 > 90 거짓 → 1.\n*(p->name + 1)은 \"alpha\"의 1번 글자 l, (p + 1)->name[3]은 \"beta\"의 3번 글자 a → la.\n(*(p + 1)).sc[2] = 80, p[0].sc[0] = 70 → 10. p->, (*p)., p[0].은 모두 같은 구조체의 멤버 접근이다."
   }
  ]
 }

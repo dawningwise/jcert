@@ -537,6 +537,216 @@
     "10 29"
    ],
    "explain": "안쪽 for가 약수를 찾으면 break로 빠져나와 j < i인 채로 끝나고, 약수가 없으면 j < i가 거짓이 될 때까지 돌아 j == i로 끝난다. 그래서 j == i면 소수다.\n2~30의 소수: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 → 10개, 마지막 29.\ni=2는 안쪽 반복을 한 번도 돌지 않고 j=2 == i라 소수로 센다."
+  },
+  {
+   "id": "q21",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 3, b = 4;\n    a += b * 2;\n    b -= a % 4;\n    a /= b + 1;\n    b <<= a - 2;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 8"
+   ],
+   "explain": "복합 대입은 오른쪽 식 전체를 먼저 계산한다.\na += b * 2 → a = 3 + 8 = 11.\nb -= a % 4 → 11 % 4 = 3, b = 4 - 3 = 1.\na /= b + 1 → a = 11 / (1 + 1) = 5 (a / b + 1이 아니다).\nb <<= a - 2 → b = 1 << 3 = 8."
+  },
+  {
+   "id": "q22",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 4, s = 0;\n    while (n-- > 0) s += n;\n    printf(\"%d %d\\n\", n, s);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "-1 6"
+   ],
+   "explain": "n-- > 0은 원래 값으로 비교한 뒤 n을 줄인다. 본문의 n은 이미 줄어든 값이다.\n4 > 0 → n=3, s=3\n3 > 0 → n=2, s=5\n2 > 0 → n=1, s=6\n1 > 0 → n=0, s=6\n0 > 0 거짓 → 그래도 n은 -1로 줄어든다.\n조건이 거짓인 마지막 비교에서도 감소가 일어나는 점이 함정이다."
+  },
+  {
+   "id": "q23",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int n = 181, cnt = 0, r = 0, i;\n    for (i = 0; i < 8; i++) {\n        cnt += n & 1;\n        r = (r << 1) | (n & 1);\n        n >>= 1;\n    }\n    printf(\"%d %d\\n\", cnt, r);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5 173"
+   ],
+   "explain": "181 = 1011 0101. 반복마다 맨 아래 비트(n & 1)를 꺼내 cnt에 더하고, r은 한 칸 왼쪽으로 밀며 그 비트를 붙인 뒤 n을 오른쪽으로 민다.\n꺼내는 순서: 1, 0, 1, 0, 1, 1, 0, 1 → 1의 개수 5.\nr에는 꺼낸 순서대로 쌓이므로 1010 1101 = 128 + 32 + 8 + 4 + 1 = 173(비트 순서를 뒤집은 값)."
+  },
+  {
+   "id": "q24",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, j;\n    for (i = 1; i <= 4; i++) {\n        for (j = i; j <= 4; j++) printf(\"%d\", i * j);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1234\n468\n912\n16"
+   ],
+   "explain": "안쪽 j는 i부터 4까지 돈다. 한 줄에 i × j를 붙여 쓰고 줄을 바꾼다.\ni=1: 1 2 3 4 → 1234\ni=2: 4 6 8 → 468\ni=3: 9 12 → 912\ni=4: 16\nprintf(\"%d\")에 공백이 없어 숫자가 붙어 나온다."
+  },
+  {
+   "id": "q25",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, s = 0;\n    for (i = 0; i < 6; i++) {\n        switch (i % 4) {\n            case 0: continue;\n            case 1: s += i;\n            case 2: s *= 2;\n                break;\n            default: s -= 1;\n        }\n        s += 10;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "106"
+   ],
+   "explain": "switch 안의 continue는 switch가 아니라 for의 다음 반복으로 간다(s += 10을 건너뜀). break는 switch만 빠져나오므로 s += 10은 실행된다.\ni=0: continue → 0\ni=1: s=1, 아래로 내려가 s=2, break → +10 = 12\ni=2: s=24 → 34\ni=3: default s=33 → 43\ni=4: continue → 43\ni=5: s=48, s=96 → 106"
+  },
+  {
+   "id": "q26",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int sc[4] = {95, 80, 100, 67};\n    int i;\n    for (i = 0; i < 4; i++) {\n        switch (sc[i] / 10) {\n            case 10:\n            case 9: printf(\"A\");\n                break;\n            case 8: printf(\"B\");\n            case 7: printf(\"C\");\n                break;\n            default: printf(\"F\");\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "ABCAF"
+   ],
+   "explain": "sc[i] / 10은 정수 나눗셈이라 95 → 9, 80 → 8, 100 → 10, 67 → 6.\n9·10: case 10과 case 9가 묶여 A.\n8: B를 출력한 뒤 break가 없어 case 7의 C까지 → BC.\n6: 맞는 case가 없어 default → F.\nA + BC + A + F = ABCAF."
+  },
+  {
+   "id": "q27",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"Information Processing\";\n    int i, v = 0, up = 0;\n    for (i = 0; s[i]; i++) {\n        switch (s[i]) {\n            case 'a': case 'e': case 'i': case 'o': case 'u':\n                v++;\n                break;\n        }\n        if (s[i] >= 'A' && s[i] <= 'Z') up++;\n    }\n    printf(\"%d %d %d\\n\", v, up, i);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "7 2 22"
+   ],
+   "explain": "case 'a': case 'e': …처럼 문장 없이 case를 이어 쓰면 여러 값을 한 처리로 묶는다.\n소문자 모음: Information에서 o, a, i, o 4개(대문자 I는 'i'와 다른 문자라 세지 않음), Processing에서 o, e, i 3개 → 7.\n대문자 I, P → 2. 반복이 끝난 i는 문자열 길이 22(공백 포함)."
+  },
+  {
+   "id": "q28",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"  write once  run anywhere\";\n    char init[10];\n    int i, n = 0, in = 0;\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] == ' ') in = 0;\n        else if (!in) {\n            in = 1;\n            init[n++] = s[i] - 32;\n        }\n    }\n    init[n] = '\\0';\n    printf(\"%s %d\\n\", init, n);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "WORA 4"
+   ],
+   "explain": "in은 '지금 단어 안에 있는가'를 나타낸다. 공백이면 0이 되고, in이 0일 때 공백이 아닌 글자가 나오면 단어의 첫 글자다.\n첫 글자 w, o, r, a에서 32를 빼 대문자로 저장 → WORA, 단어 수 4.\n앞쪽 공백과 연속 공백은 단어로 세지 않는다."
+  },
+  {
+   "id": "q29",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char a[20] = \"jcert\", b[] = \"2027\";\n    int i = 0, j = 0;\n    while (a[i] != '\\0') i++;\n    while (b[j] != '\\0') {\n        a[i + j] = b[j];\n        j++;\n    }\n    a[i + j] = '\\0';\n    printf(\"%s %d\\n\", a, i + j);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "jcert2027 9"
+   ],
+   "explain": "첫 while로 i는 a의 '\\0' 위치인 5가 된다. 둘째 while로 a[5]부터 '2', '0', '2', '7'을 붙이고 j=4. a[9]에 '\\0'을 넣어 문자열을 끝낸다(strcat을 직접 구현한 것).\n길이 i + j = 9."
+  },
+  {
+   "id": "q30",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"CAT\";\n    int i, key = 5;\n    for (i = 0; s[i]; i++) s[i] = s[i] ^ key;\n    printf(\"%s\\n\", s);\n    for (i = 0; s[i]; i++) s[i] ^= key;\n    printf(\"%s %d\\n\", s, 'A' ^ 'a');\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "FDQ\nCAT 32"
+   ],
+   "explain": "'C'(67) = 1000011, 5 = 0000101 → 1000110 = 70 'F'. 'A'(65) → 68 'D', 'T'(84) → 81 'Q'. → FDQ\n같은 키로 XOR을 한 번 더 하면 원래대로 돌아온다(x ^ k ^ k = x) → CAT.\n'A' ^ 'a' = 65 ^ 97 = 32. 대문자와 소문자는 32 자리 비트 하나만 다르다."
+  },
+  {
+   "id": "q31",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int m[2][3] = {{3, 1, 4}, {1, 5, 9}};\n    int r[2] = {0}, c[3] = {0};\n    int i, j;\n    for (i = 0; i < 2; i++) {\n        for (j = 0; j < 3; j++) {\n            r[i] += m[i][j];\n            c[j] += m[i][j];\n        }\n    }\n    printf(\"%d %d\\n\", r[0], r[1]);\n    printf(\"%d %d %d\\n\", c[0], c[1], c[2]);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "8 15\n4 6 13"
+   ],
+   "explain": "r[i]는 행 합, c[j]는 열 합이다.\n행: 3 + 1 + 4 = 8, 1 + 5 + 9 = 15\n열: 3 + 1 = 4, 1 + 5 = 6, 4 + 9 = 13"
+  },
+  {
+   "id": "q32",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int b[3][3];\n    int i, j;\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 3; j++)\n            b[j][2 - i] = a[i][j];\n    printf(\"%d %d %d\\n\", b[0][0], b[0][1], b[0][2]);\n    printf(\"%d %d %d\\n\", b[2][0], b[2][1], b[2][2]);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "7 4 1\n9 6 3"
+   ],
+   "explain": "b[j][2 - i] = a[i][j]는 시계 방향 90도 회전이다. a의 0행(1 2 3)이 b의 마지막 열이 되고, a의 2행(7 8 9)이 b의 0열이 된다.\nb = {{7, 4, 1}, {8, 5, 2}, {9, 6, 3}}\n0행 7 4 1, 2행 9 6 3."
+  },
+  {
+   "id": "q33",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char w[3][8] = {\"level\", \"radars\", \"noon\"};\n    int k, i, j, ok;\n    for (k = 0; k < 3; k++) {\n        ok = 1;\n        for (i = 0, j = (int)strlen(w[k]) - 1; i < j; i++, j--) {\n            if (w[k][i] != w[k][j]) {\n                ok = 0;\n                break;\n            }\n        }\n        printf(\"%d%d \", ok, i);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "12 00 12 "
+   ],
+   "explain": "i는 앞에서, j는 뒤에서 다가오며 비교한다. 출력은 ok와 반복이 끝난 i를 붙여 쓴다.\nlevel(길이 5): (0,4) (1,3) 같음, i=2, j=2에서 i < j 거짓 → 1, 2\nradars(길이 6): (0,5) r ≠ s → break → 0, 0\nnoon(길이 4): (0,3) (1,2) 같음, i=2, j=1 → 1, 2"
+  },
+  {
+   "id": "q34",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a[5] = {5, 3, 8, 1, 2};\n    int i, j, k, min, t;\n    for (i = 0; i < 2; i++) {\n        min = i;\n        for (j = i + 1; j < 5; j++)\n            if (a[j] < a[min]) min = j;\n        t = a[i];\n        a[i] = a[min];\n        a[min] = t;\n        for (k = 0; k < 5; k++) printf(\"%d\", a[k]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "13852\n12853"
+   ],
+   "explain": "선택 정렬은 i번째 자리에 남은 값 중 최솟값을 찾아 맞바꾼다. 바깥 반복은 2회만 돈다.\ni=0: 최솟값 1(인덱스 3)과 5를 교환 → 1 3 8 5 2\ni=1: 3, 8, 5, 2 중 최솟값 2(인덱스 4)와 3을 교환 → 1 2 8 5 3\n이웃끼리 바꾸는 버블 정렬과는 회전마다의 상태가 다르다."
+  },
+  {
+   "id": "q35",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 84, b = 36, x, y, r, steps = 0;\n    x = a;\n    y = b;\n    while (y != 0) {\n        r = x % y;\n        x = y;\n        y = r;\n        steps++;\n    }\n    printf(\"%d %d %d\\n\", x, a / x * b, steps);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "12 252 2"
+   ],
+   "explain": "유클리드 호제법: 나머지가 0이 될 때까지 (x, y) ← (y, x % y).\n(84, 36) → 84 % 36 = 12 → (36, 12), steps 1\n(36, 12) → 0 → (12, 0), steps 2\n최대공약수 12, 최소공배수 = a / gcd × b = 84 / 12 × 36 = 252."
   }
  ]
 }
