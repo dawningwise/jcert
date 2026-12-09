@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 410" role="img" aria-label="UML 관계 6가지 기호. 연관은 실선, 집합은 실선 끝 전체 쪽에 빈 마름모, 포함은 전체 쪽에 채운 마름모, 일반화는 실선 끝 부모 쪽에 빈 삼각형, 의존은 점선 끝 사용되는 쪽에 열린 화살표, 실체화는 점선 끝 인터페이스 쪽에 빈 삼각형이다. 기호가 붙는 쪽(오른쪽)이 전체·부모·인터페이스·사용되는 쪽이다.">
+  <text class="tb" x="12" y="24">관계</text>
+  <text class="tb" x="140" y="24">기호</text>
+  <text class="tb" x="262" y="24">뜻</text>
+  <text class="mut" x="140" y="44">A</text>
+  <text class="mut" x="238" y="44" text-anchor="end">B</text>
+  <line class="grid" x1="8" y1="52" x2="412" y2="52"/>
+
+  <text class="tb" x="12" y="78">연관</text>
+  <text class="mut" x="12" y="96">Association</text>
+  <line x1="140" y1="82" x2="240" y2="82"/>
+  <text x="262" y="78">서로 연결되어</text>
+  <text x="262" y="96">관계를 맺음</text>
+  <line class="grid" x1="8" y1="108" x2="412" y2="108"/>
+
+  <text class="tb" x="12" y="134">집합</text>
+  <text class="mut" x="12" y="152">Aggregation</text>
+  <line x1="140" y1="138" x2="218" y2="138"/>
+  <polygon class="f0" points="218,138 229,131 240,138 229,145"/>
+  <text x="262" y="134">B(전체)가 사라져도</text>
+  <text x="262" y="152">A(부분)는 남음</text>
+  <line class="grid" x1="8" y1="164" x2="412" y2="164"/>
+
+  <text class="tb" x="12" y="190">포함</text>
+  <text class="mut" x="12" y="208">Composition</text>
+  <line x1="140" y1="194" x2="218" y2="194"/>
+  <polygon class="k-ink" points="218,194 229,187 240,194 229,201"/>
+  <text x="262" y="190">B(전체)와 A(부분)가</text>
+  <text x="262" y="208">함께 생기고 사라짐</text>
+  <line class="grid" x1="8" y1="220" x2="412" y2="220"/>
+
+  <text class="tb" x="12" y="246">일반화</text>
+  <text class="mut" x="12" y="264">Generalization</text>
+  <line x1="140" y1="250" x2="226" y2="250"/>
+  <polygon class="f0" points="226,242 240,250 226,258"/>
+  <text x="262" y="246">A is a B</text>
+  <text x="262" y="264">(B가 부모)</text>
+  <line class="grid" x1="8" y1="276" x2="412" y2="276"/>
+
+  <text class="tb" x="12" y="302">의존</text>
+  <text class="mut" x="12" y="320">Dependency</text>
+  <line class="dash" x1="140" y1="306" x2="239" y2="306"/>
+  <polyline class="ln" points="229,299 240,306 229,313"/>
+  <text x="262" y="302">A가 B를 잠깐 사용</text>
+  <text x="262" y="320">(매개변수 등)</text>
+  <line class="grid" x1="8" y1="332" x2="412" y2="332"/>
+
+  <text class="tb" x="12" y="358">실체화</text>
+  <text class="mut" x="12" y="376">Realization</text>
+  <line class="dash" x1="140" y1="362" x2="226" y2="362"/>
+  <polygon class="f0" points="226,354 240,362 226,370"/>
+  <text x="262" y="358">A가 B(인터페이스)</text>
+  <text x="262" y="376">기능을 구현</text>
+  <line class="grid" x1="8" y1="388" x2="412" y2="388"/>
+  <text class="mut" x="210" y="406" text-anchor="middle">기호는 전체·부모·인터페이스·사용되는 쪽(B)에 붙는다</text>
+</svg>

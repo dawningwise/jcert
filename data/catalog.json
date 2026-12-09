@@ -617,6 +617,223 @@
  },
  "units": [
   {
+   "id": "dev-requirements",
+   "subject": "dev",
+   "major": 1,
+   "title": "요구사항 분석: 분석 기법·자동화 도구·관리 도구",
+   "file": "data/units/dev/requirements.json",
+   "covers": [
+    "요구분석기법",
+    "분석자동화 도구",
+    "요구사항 관리 도구"
+   ]
+  },
+  {
+   "id": "dev-uml",
+   "subject": "dev",
+   "major": 1,
+   "title": "UML과 모델링 기법",
+   "file": "data/units/dev/uml.json",
+   "covers": [
+    "UML",
+    "모델링 기법"
+   ]
+  },
+  {
+   "id": "dev-agile",
+   "subject": "dev",
+   "major": 1,
+   "title": "애자일: 스크럼·XP·칸반",
+   "file": "data/units/dev/agile.json",
+   "covers": [
+    "애자일(Agile)"
+   ]
+  },
+  {
+   "id": "dev-ui",
+   "subject": "dev",
+   "major": 2,
+   "title": "화면 설계: UI 표준·지침·스토리보드·설계 도구",
+   "file": "data/units/dev/ui.json",
+   "covers": [
+    "UI 표준",
+    "UI 지침",
+    "스토리보드",
+    "감성공학",
+    "UI 설계 도구"
+   ]
+  },
+  {
+   "id": "dev-architecture",
+   "subject": "dev",
+   "major": 3,
+   "title": "설계 모델링과 소프트웨어 아키텍처",
+   "file": "data/units/dev/architecture.json",
+   "covers": [
+    "설계 모델링",
+    "소프트웨어 아키텍처",
+    "재사용"
+   ]
+  },
+  {
+   "id": "dev-modularity",
+   "subject": "dev",
+   "major": 3,
+   "title": "모듈화: 결합도와 응집도",
+   "file": "data/units/dev/modularity.json",
+   "covers": [
+    "모듈화",
+    "결합도",
+    "응집도"
+   ]
+  },
+  {
+   "id": "dev-oop",
+   "subject": "dev",
+   "major": 3,
+   "title": "객체지향: 개념·원칙(SOLID)",
+   "file": "data/units/dev/oop.json",
+   "covers": [
+    "객체지향(OOP)"
+   ]
+  },
+  {
+   "id": "dev-design-patterns",
+   "subject": "dev",
+   "major": 3,
+   "title": "디자인 패턴(GoF)",
+   "file": "data/units/dev/design-patterns.json",
+   "covers": [
+    "디자인패턴"
+   ]
+  },
+  {
+   "id": "dev-interface-design",
+   "subject": "dev",
+   "major": 4,
+   "title": "인터페이스 설계: 요구사항·대상 식별·상세 설계·미들웨어",
+   "file": "data/units/dev/interface-design.json",
+   "covers": [
+    "내외부 인터페이스 요구사항",
+    "요구공학",
+    "시스템 아키텍처",
+    "인터페이스 시스템",
+    "내외부 송수신",
+    "데이터 명세화",
+    "오류 처리방안 명세화",
+    "인터페이스 설계",
+    "미들웨어 솔루션"
+   ]
+  },
+  {
+   "id": "dev-methodology",
+   "subject": "dev",
+   "major": 5,
+   "title": "생명주기 모델과 개발 방법론·테일러링",
+   "file": "data/units/dev/methodology.json",
+   "covers": [
+    "소프트웨어 생명주기 모델",
+    "소프트웨어 개발 방법론",
+    "요구공학 방법론",
+    "소프트웨어 개발 표준",
+    "테일러링 기준",
+    "소프트웨어 개발 프레임워크"
+   ]
+  },
+  {
+   "id": "dev-cost",
+   "subject": "dev",
+   "major": 5,
+   "title": "비용 산정 모델과 일정 관리",
+   "file": "data/units/dev/cost.json",
+   "covers": [
+    "비용산정 모델"
+   ]
+  },
+  {
+   "id": "dev-implementation",
+   "subject": "dev",
+   "major": 6,
+   "title": "통합 구현: 단위 모듈·IDE·협업·형상관리",
+   "file": "data/units/dev/implementation.json",
+   "covers": [
+    "단위모듈 구현",
+    "단위모듈 테스트",
+    "IDE 도구",
+    "협업도구",
+    "형상관리 도구"
+   ]
+  },
+  {
+   "id": "dev-packaging",
+   "subject": "dev",
+   "major": 7,
+   "title": "제품 소프트웨어 패키징·매뉴얼·버전관리",
+   "file": "data/units/dev/packaging.json",
+   "covers": [
+    "애플리케이션 패키징",
+    "애플리케이션 배포 도구",
+    "애플리케이션 모니터링 도구",
+    "DRM",
+    "제품소프트웨어 매뉴얼 작성",
+    "국제 표준 제품 품질 특성",
+    "소프트웨어 버전관리 도구",
+    "빌드 자동화 도구"
+   ]
+  },
+  {
+   "id": "dev-testing",
+   "subject": "dev",
+   "major": 8,
+   "title": "테스트 케이스 설계: 원리·레벨·기법·오라클",
+   "file": "data/units/dev/testing.json",
+   "covers": [
+    "테스트 케이스",
+    "테스트 레벨",
+    "테스트 시나리오",
+    "테스트 지식 체계"
+   ]
+  },
+  {
+   "id": "dev-integration-test",
+   "subject": "dev",
+   "major": 8,
+   "title": "통합 테스트·테스트 자동화·결함 관리",
+   "file": "data/units/dev/integration-test.json",
+   "covers": [
+    "결함관리 도구",
+    "테스트 자동화 도구",
+    "통합 테스트"
+   ]
+  },
+  {
+   "id": "dev-algorithm",
+   "subject": "dev",
+   "major": 8,
+   "title": "성능 개선: 알고리즘·복잡도·코드 품질",
+   "file": "data/units/dev/algorithm.json",
+   "covers": [
+    "알고리즘",
+    "소스코드 품질분석 도구",
+    "코드 최적화"
+   ]
+  },
+  {
+   "id": "dev-interface-impl",
+   "subject": "dev",
+   "major": 9,
+   "title": "인터페이스 구현과 검증",
+   "file": "data/units/dev/interface-impl.json",
+   "covers": [
+    "인터페이스 기능 확인",
+    "데이터 표준 확인",
+    "인터페이스 보안",
+    "소프트웨어 연계 테스트",
+    "설계 산출물",
+    "인터페이스 명세서"
+   ]
+  },
+  {
    "id": "db-procedural-sql",
    "subject": "db",
    "major": 1,
@@ -763,6 +980,10 @@
   }
  ],
  "glossaries": [
+  {
+   "subject": "dev",
+   "file": "data/terms/dev.json"
+  },
   {
    "subject": "db",
    "file": "data/terms/db.json"

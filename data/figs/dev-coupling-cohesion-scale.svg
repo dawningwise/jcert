@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 262" role="img" aria-label="결합도와 응집도의 강약 스케일. 결합도는 왼쪽부터 내용, 공통, 외부, 제어, 스탬프, 자료 순으로 약해지고 자료 결합도가 가장 좋다. 응집도는 왼쪽부터 우연, 논리, 시간, 절차, 교환, 순차, 기능 순으로 강해지고 기능적 응집도가 가장 좋다. 오른쪽으로 갈수록 좋은 설계.">
+  <text class="tl" x="10" y="22">결합도</text>
+  <text class="mut" x="72" y="22">낮을수록 좋다</text>
+  <rect class="f3" x="10" y="34" width="58" height="36" rx="4"/>
+  <text x="39" y="57" text-anchor="middle">내용</text>
+  <rect class="f0" x="74" y="34" width="58" height="36" rx="4"/>
+  <text x="103" y="57" text-anchor="middle">공통</text>
+  <rect class="f0" x="138" y="34" width="58" height="36" rx="4"/>
+  <text x="167" y="57" text-anchor="middle">외부</text>
+  <rect class="f0" x="202" y="34" width="58" height="36" rx="4"/>
+  <text x="231" y="57" text-anchor="middle">제어</text>
+  <rect class="f0" x="266" y="34" width="66" height="36" rx="4"/>
+  <text x="299" y="57" text-anchor="middle">스탬프</text>
+  <rect class="f1" x="338" y="34" width="62" height="36" rx="4"/>
+  <text class="tb" x="369" y="57" text-anchor="middle">자료</text>
+  <line x1="14" y1="86" x2="390" y2="86"/>
+  <path class="k-ink" d="M398 86 l-10 -5 v10 z"/>
+  <text class="mut" x="10" y="106">강함</text>
+  <text class="mut" x="400" y="106" text-anchor="end">약함</text>
+
+  <text class="tl" x="10" y="142">응집도</text>
+  <text class="mut" x="72" y="142">높을수록 좋다</text>
+  <rect class="f3" x="10" y="154" width="50" height="36" rx="4"/>
+  <text x="35" y="177" text-anchor="middle">우연</text>
+  <rect class="f0" x="66" y="154" width="50" height="36" rx="4"/>
+  <text x="91" y="177" text-anchor="middle">논리</text>
+  <rect class="f0" x="122" y="154" width="50" height="36" rx="4"/>
+  <text x="147" y="177" text-anchor="middle">시간</text>
+  <rect class="f0" x="178" y="154" width="50" height="36" rx="4"/>
+  <text x="203" y="177" text-anchor="middle">절차</text>
+  <rect class="f0" x="234" y="154" width="50" height="36" rx="4"/>
+  <text x="259" y="177" text-anchor="middle">교환</text>
+  <rect class="f0" x="290" y="154" width="50" height="36" rx="4"/>
+  <text x="315" y="177" text-anchor="middle">순차</text>
+  <rect class="f1" x="346" y="154" width="54" height="36" rx="4"/>
+  <text class="tb" x="373" y="177" text-anchor="middle">기능</text>
+  <line x1="14" y1="206" x2="390" y2="206"/>
+  <path class="k-ink" d="M398 206 l-10 -5 v10 z"/>
+  <text class="mut" x="10" y="226">약함</text>
+  <text class="mut" x="400" y="226" text-anchor="end">강함</text>
+
+  <text class="tr" x="10" y="254">← 나쁜 설계</text>
+  <text class="tp" x="400" y="254" text-anchor="end">좋은 설계 →</text>
+</svg>

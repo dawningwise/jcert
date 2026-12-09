@@ -1,0 +1,3376 @@
+{
+ "subject": "dev",
+ "terms": [
+  {
+   "id": "functional-requirement",
+   "term": "기능 요구사항",
+   "en": "Functional Requirement",
+   "def": "시스템이 수행해야 할 기능, 즉 입력·처리·출력과 다루는 데이터에 관한 요구사항이다. ‘무엇을 하는가’에 답한다.",
+   "ex": "회원은 장바구니에 상품을 담을 수 있다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "non-functional-requirement"
+   ]
+  },
+  {
+   "id": "non-functional-requirement",
+   "term": "비기능 요구사항",
+   "en": "Non-Functional Requirement",
+   "def": "기능이 아닌 품질과 제약에 관한 요구사항이다. 성능, 보안, 가용성, 신뢰성, 사용성, 유지보수성, 이식성, 법규·표준 같은 제약 사항이 해당한다.",
+   "ex": "검색 결과를 2초 안에 보여 준다. 비밀번호는 암호화해 저장한다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "functional-requirement"
+   ]
+  },
+  {
+   "id": "requirements-elicitation",
+   "term": "요구사항 도출",
+   "en": "Requirements Elicitation",
+   "def": "사용자와 이해관계자에게서 요구를 찾아 모으는 요구사항 개발의 첫 단계다. 인터뷰, 설문, 브레인스토밍, 워크숍, 프로토타이핑, 유스케이스, 롤플레잉 등을 쓴다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "srs",
+    "requirements-validation"
+   ]
+  },
+  {
+   "id": "srs",
+   "term": "요구사항 명세서",
+   "aka": [
+    "SRS"
+   ],
+   "en": "Software Requirements Specification",
+   "def": "분석한 요구사항을 정해진 형식으로 적은 문서로, 개발·테스트·계약의 기준이 된다. 정확·완전·일관·검증 가능·추적 가능해야 한다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "formal-specification",
+    "requirements-validation"
+   ]
+  },
+  {
+   "id": "formal-specification",
+   "term": "정형 명세",
+   "en": "Formal Specification",
+   "def": "수학 기호와 논리식으로 요구사항을 표현하는 명세 기법이다. 모호함이 없고 기계적으로 검증할 수 있지만 작성·이해가 어렵다. 자연어·그림으로 쓰는 것은 비정형 명세다.",
+   "ex": "Z, VDM, Petri-net, CSP, LOTOS",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "srs"
+   ]
+  },
+  {
+   "id": "requirements-validation",
+   "term": "요구사항 확인",
+   "aka": [
+    "요구사항 검증"
+   ],
+   "en": "Requirements Validation",
+   "def": "명세된 요구사항이 고객의 실제 요구와 맞는지, 명세서가 정확·완전·일관되게 쓰였는지 점검하는 요구사항 개발의 마지막 단계다. 동료 검토, 워크스루, 인스펙션, 프로토타이핑, 테스트 설계, CASE 도구 등을 쓴다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "srs"
+   ]
+  },
+  {
+   "id": "case",
+   "term": "CASE",
+   "en": "Computer Aided Software Engineering",
+   "def": "요구분석부터 설계·구현·테스트까지 소프트웨어 개발 과정을 컴퓨터로 자동화해 돕는 도구다. 지원 단계에 따라 상위·하위·통합 CASE로 나눈다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "upper-case",
+    "lower-case"
+   ]
+  },
+  {
+   "id": "upper-case",
+   "term": "상위 CASE",
+   "en": "Upper CASE",
+   "def": "계획·요구분석·기본 설계 같은 개발 앞 단계를 지원하는 CASE다. 다이어그램 작성, 모델의 오류·일관성 검증, 명세 문서화를 돕는다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "case",
+    "lower-case"
+   ]
+  },
+  {
+   "id": "lower-case",
+   "term": "하위 CASE",
+   "en": "Lower CASE",
+   "def": "구현·테스트 같은 개발 뒤 단계를 지원하는 CASE다. 소스 코드 자동 생성, 테스트 지원, 문서화를 돕는다. 전 단계를 잇는 것은 통합 CASE(I-CASE)다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "case",
+    "upper-case"
+   ]
+  },
+  {
+   "id": "sadt",
+   "term": "SADT",
+   "en": "Structured Analysis and Design Technique",
+   "def": "SoftTech사가 개발한 구조적 분석·설계 기법으로, 블록 다이어그램으로 시스템의 기능과 자료 흐름을 표현한다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "case",
+    "srem"
+   ]
+  },
+  {
+   "id": "srem",
+   "term": "SREM",
+   "en": "Software Requirements Engineering Methodology",
+   "def": "TRW사가 개발한 요구사항 분석 도구로, 실시간 처리 시스템의 요구사항을 RSL(요구사항 기술 언어)로 적고 REVS로 분석·검증한다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "sadt",
+    "psl-psa"
+   ]
+  },
+  {
+   "id": "psl-psa",
+   "term": "PSL/PSA",
+   "en": "Problem Statement Language / Problem Statement Analyzer",
+   "def": "미시간 대학에서 개발한 요구사항 분석 도구다. PSL로 요구사항을 기술하고 PSA가 이를 분석해 보고서를 만든다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "srem"
+   ]
+  },
+  {
+   "id": "hipo",
+   "term": "HIPO",
+   "en": "Hierarchy Input Process Output",
+   "def": "시스템을 입력·처리·출력 중심의 하향식 계층 도표로 나타내는 문서화·설계 도구다. 가시적 도표, 총체적 도표, 세부적 도표로 구성한다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "case"
+   ]
+  },
+  {
+   "id": "traceability",
+   "term": "요구사항 추적성",
+   "aka": [
+    "요구사항 추적 매트릭스",
+    "RTM"
+   ],
+   "en": "Requirements Traceability",
+   "def": "각 요구사항이 출처와 설계·코드·테스트 케이스에 어떻게 연결되는지 앞뒤로 따라갈 수 있는 성질이다. 요구사항 추적 매트릭스(RTM)로 정리해 변경 영향 범위를 찾는다.",
+   "units": [
+    "dev-requirements"
+   ],
+   "see": [
+    "srs"
+   ]
+  },
+  {
+   "id": "uml",
+   "term": "UML",
+   "aka": [
+    "통합 모델링 언어"
+   ],
+   "en": "Unified Modeling Language",
+   "def": "시스템을 그림으로 표현하는 표준 객체지향 모델링 언어다. 부치·럼바우·야콥슨의 방법을 통합했고 OMG가 표준으로 관리한다. 사물·관계·다이어그램으로 구성된다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "class-diagram",
+    "use-case-diagram"
+   ]
+  },
+  {
+   "id": "use-case",
+   "term": "유스케이스",
+   "aka": [
+    "Use Case"
+   ],
+   "en": "Use Case",
+   "def": "액터가 시스템을 써서 이루려는 목적, 즉 사용자 관점의 기능 단위다. 다이어그램에서는 타원으로 그리고, 시나리오로 상세 흐름을 적는다.",
+   "units": [
+    "dev-uml",
+    "dev-requirements",
+    "dev-ui"
+   ],
+   "see": [
+    "use-case-diagram"
+   ]
+  },
+  {
+   "id": "use-case-diagram",
+   "term": "유스케이스 다이어그램",
+   "en": "Use Case Diagram",
+   "def": "액터와 유스케이스, 그 사이 관계(연관·포함·확장·일반화)로 시스템이 제공하는 기능을 사용자 관점에서 나타낸 행위 다이어그램이다.",
+   "ex": "포함 «include»: 계좌이체 ⇢ 본인 인증 / 확장 «extend»: 쿠폰 적용 ⇢ 결제",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "use-case",
+    "stereotype"
+   ]
+  },
+  {
+   "id": "aggregation",
+   "term": "집합 관계",
+   "aka": [
+    "집약 관계",
+    "Aggregation"
+   ],
+   "en": "Aggregation",
+   "def": "전체와 부분의 관계 중 부분이 전체와 독립적으로 존재할 수 있는 관계다. 실선에 빈 마름모를 전체 쪽에 붙인다. 집약 관계라고도 한다.",
+   "ex": "팀 ◇— 선수",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "composition"
+   ]
+  },
+  {
+   "id": "composition",
+   "term": "포함 관계",
+   "aka": [
+    "합성 관계",
+    "Composition"
+   ],
+   "en": "Composition",
+   "def": "전체와 부분의 관계 중 부분이 전체와 생명주기를 같이 해, 전체가 사라지면 부분도 사라지는 관계다. 실선에 채운 마름모를 전체 쪽에 붙인다. 합성 관계라고도 한다.",
+   "ex": "주문 ◆— 주문 항목",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "aggregation"
+   ]
+  },
+  {
+   "id": "dependency",
+   "term": "의존 관계",
+   "aka": [
+    "Dependency"
+   ],
+   "en": "Dependency",
+   "def": "한 사물이 다른 사물을 매개변수·지역 변수처럼 잠깐 사용해, 대상이 바뀌면 영향을 받는 관계다. 점선에 열린 화살표를 사용되는 쪽으로 그린다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "realization"
+   ]
+  },
+  {
+   "id": "realization",
+   "term": "실체화 관계",
+   "aka": [
+    "Realization"
+   ],
+   "en": "Realization",
+   "def": "인터페이스 같은 사물이 정한 기능을 다른 사물(클래스)이 구현하는 관계다. 점선에 빈 삼각형을 인터페이스 쪽에 붙인다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "dependency",
+    "stereotype"
+   ]
+  },
+  {
+   "id": "class-diagram",
+   "term": "클래스 다이어그램",
+   "en": "Class Diagram",
+   "def": "클래스의 이름·속성·연산과 클래스 사이 관계를 표현하는 구조 다이어그램이다. 접근 제어자는 + public, - private, # protected, ~ package로 적는다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "uml"
+   ]
+  },
+  {
+   "id": "sequence-diagram",
+   "term": "시퀀스 다이어그램",
+   "en": "Sequence Diagram",
+   "def": "객체들이 주고받는 메시지를 시간 순서대로 보여 주는 행위 다이어그램이다. 액터·객체, 생명선, 활성 박스, 메시지로 구성된다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "uml"
+   ]
+  },
+  {
+   "id": "stereotype",
+   "term": "스테레오타입",
+   "aka": [
+    "Stereotype"
+   ],
+   "en": "Stereotype",
+   "def": "UML 기본 요소에 새 의미를 덧붙이는 확장 장치로, 길러멧 « »으로 감싸 표기한다.",
+   "ex": "«interface», «include», «extend», «entity»",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "uml"
+   ]
+  },
+  {
+   "id": "dfd",
+   "term": "자료 흐름도",
+   "aka": [
+    "DFD"
+   ],
+   "en": "Data Flow Diagram",
+   "def": "자료가 처리 과정을 따라 흐르는 모습을 프로세스(원), 자료 흐름(화살표), 자료 저장소(평행선), 단말(사각형)로 그린 구조적 분석 도구다. 제어 흐름은 표현하지 않는다.",
+   "units": [
+    "dev-uml",
+    "dev-requirements"
+   ],
+   "see": [
+    "data-dictionary",
+    "mini-spec"
+   ]
+  },
+  {
+   "id": "data-dictionary",
+   "term": "자료 사전",
+   "aka": [
+    "데이터 사전",
+    "Data Dictionary"
+   ],
+   "en": "Data Dictionary",
+   "def": "DFD에 나오는 자료 흐름과 자료 저장소의 구성 항목을 기호로 정의한 목록이다. = 정의, + 연결, [ | ] 선택, { } 반복, ( ) 생략 가능, * * 주석.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "dfd"
+   ]
+  },
+  {
+   "id": "mini-spec",
+   "term": "소단위 명세서",
+   "aka": [
+    "Mini-Spec",
+    "프로세스 명세서"
+   ],
+   "en": "Mini-Specification",
+   "def": "DFD의 최하위 프로세스가 하는 일을 구조적 언어, 의사결정표, 의사결정 트리 등으로 자세히 적은 문서다. 프로세스 명세서라고도 한다.",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "dfd"
+   ]
+  },
+  {
+   "id": "omt",
+   "term": "OMT",
+   "en": "Object Modeling Technique",
+   "def": "럼바우가 제안한 객체지향 분석 방법으로, 객체 모델링(객체 다이어그램) → 동적 모델링(상태 다이어그램) → 기능 모델링(DFD) 순으로 분석한다.",
+   "ex": "외우기: 객·동·기",
+   "units": [
+    "dev-uml"
+   ],
+   "see": [
+    "dfd"
+   ]
+  },
+  {
+   "id": "agile",
+   "term": "애자일",
+   "aka": [
+    "Agile"
+   ],
+   "en": "Agile",
+   "def": "짧은 주기로 작동하는 소프트웨어를 자주 인도하며 고객과 협력하고 변화에 빠르게 대응하는 개발 방식이다. 2001년 애자일 선언의 4가지 가치에 바탕을 둔다.",
+   "ex": "스크럼, XP, 칸반, 린, FDD, 크리스털",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "scrum",
+    "xp"
+   ]
+  },
+  {
+   "id": "scrum",
+   "term": "스크럼",
+   "aka": [
+    "Scrum"
+   ],
+   "en": "Scrum",
+   "def": "1개월 이내의 고정된 반복 주기(스프린트)마다 작동하는 결과물을 만드는 애자일 프레임워크다. 제품 책임자·스크럼 마스터·개발팀이 역할을 나눈다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "sprint",
+    "product-owner",
+    "scrum-master"
+   ]
+  },
+  {
+   "id": "product-owner",
+   "term": "제품 책임자",
+   "aka": [
+    "Product Owner"
+   ],
+   "en": "Product Owner",
+   "def": "스크럼에서 제품 백로그를 관리하고 항목의 우선순위를 정하며 제품의 가치를 책임지는 역할이다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "product-backlog",
+    "scrum-master"
+   ]
+  },
+  {
+   "id": "scrum-master",
+   "term": "스크럼 마스터",
+   "aka": [
+    "Scrum Master"
+   ],
+   "en": "Scrum Master",
+   "def": "스크럼 팀이 스크럼을 잘 실천하도록 돕고 장애 요소를 없애는 촉진자 역할이다. 작업을 지시하거나 평가하는 관리자가 아니다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "product-owner"
+   ]
+  },
+  {
+   "id": "product-backlog",
+   "term": "제품 백로그",
+   "aka": [
+    "Product Backlog"
+   ],
+   "en": "Product Backlog",
+   "def": "제품에 필요한 기능과 요구사항을 우선순위대로 늘어놓은 목록이다. 제품 책임자가 관리하며, 스프린트 계획 때 여기서 항목을 골라 스프린트 백로그를 만든다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "product-owner",
+    "sprint"
+   ]
+  },
+  {
+   "id": "sprint",
+   "term": "스프린트",
+   "aka": [
+    "Sprint"
+   ],
+   "en": "Sprint",
+   "def": "스크럼의 고정된 반복 주기로 보통 2~4주, 최대 1개월이다. 스프린트 계획 → 일일 스크럼 → 스프린트 리뷰 → 스프린트 회고로 이루어진다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "scrum",
+    "burndown-chart"
+   ]
+  },
+  {
+   "id": "burndown-chart",
+   "term": "번다운 차트",
+   "aka": [
+    "Burn-down Chart"
+   ],
+   "en": "Burn-down Chart",
+   "def": "가로축에 시간, 세로축에 남은 작업량을 놓고 작업이 줄어드는 추세를 보여 주는 그래프다. 완료량이 쌓이는 모습으로 그리면 번업 차트다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "sprint"
+   ]
+  },
+  {
+   "id": "xp",
+   "term": "XP",
+   "aka": [
+    "익스트림 프로그래밍"
+   ],
+   "en": "eXtreme Programming",
+   "def": "켄트 벡이 정리한 애자일 방법론으로, 고객 참여와 짧은 반복 속에서 짝 프로그래밍·테스트 주도 개발·지속적 통합·리팩토링 같은 실천법을 극단적으로 지킨다. 5가지 가치는 의사소통·단순성·용기·존중·피드백이다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "pair-programming",
+    "tdd",
+    "user-story"
+   ]
+  },
+  {
+   "id": "pair-programming",
+   "term": "짝 프로그래밍",
+   "aka": [
+    "페어 프로그래밍",
+    "Pair Programming"
+   ],
+   "en": "Pair Programming",
+   "def": "두 개발자가 한 컴퓨터에서 한 명은 코드를 작성하고 다른 한 명은 검토하며 수시로 역할을 바꾸는 XP 실천법이다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "xp"
+   ]
+  },
+  {
+   "id": "tdd",
+   "term": "테스트 주도 개발",
+   "aka": [
+    "TDD"
+   ],
+   "en": "Test-Driven Development",
+   "def": "실패하는 테스트를 먼저 작성하고, 통과하는 최소한의 코드를 만든 뒤 리팩토링하는 과정을 반복하는 개발 방식이다. XP의 핵심 실천법이다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "xp"
+   ]
+  },
+  {
+   "id": "user-story",
+   "term": "사용자 스토리",
+   "aka": [
+    "User Story"
+   ],
+   "en": "User Story",
+   "def": "사용자가 원하는 기능을 사용자의 말로 카드 한 장에 짧게 적은 요구사항이다. 크기는 스토리 포인트로 추정한다.",
+   "ex": "회원으로서 주문 내역을 다시 보기 위해 주문 목록 조회를 원한다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "xp"
+   ]
+  },
+  {
+   "id": "kanban",
+   "term": "칸반",
+   "aka": [
+    "Kanban",
+    "WIP 제한"
+   ],
+   "en": "Kanban",
+   "def": "작업을 카드로 만들어 칸반 보드(할 일·진행 중·완료)에 붙여 흐름을 시각화하고, 단계마다 동시 진행 작업 수를 제한(WIP 제한)해 흐름을 관리하는 방법이다. 고정된 반복 주기가 없다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "lean"
+   ]
+  },
+  {
+   "id": "lean",
+   "term": "린 개발",
+   "aka": [
+    "Lean"
+   ],
+   "en": "Lean Software Development",
+   "def": "도요타 생산 방식을 소프트웨어에 적용한 방법으로, 고객 가치를 주지 않는 낭비를 없애는 것이 핵심이다. 7가지 낭비: 부분 완료 작업, 추가 프로세스, 추가 기능, 작업 전환, 대기, 이동, 결함.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "kanban"
+   ]
+  },
+  {
+   "id": "fdd",
+   "term": "기능 중심 개발",
+   "aka": [
+    "FDD"
+   ],
+   "en": "Feature-Driven Development",
+   "def": "고객에게 가치 있는 작은 기능(Feature) 단위로 짧게 반복 개발하는 애자일 방법론이다. 전체 모델 개발 → 기능 목록 작성 → 기능별 계획 → 기능별 설계 → 기능별 구현의 5단계로 진행한다.",
+   "units": [
+    "dev-agile"
+   ],
+   "see": [
+    "agile"
+   ]
+  },
+  {
+   "id": "user-interface",
+   "term": "사용자 인터페이스",
+   "aka": [
+    "User Interface"
+   ],
+   "en": "User Interface",
+   "def": "사용자와 시스템이 정보를 주고받는 접점이다. CLI, GUI, NUI, VUI, OUI 등으로 발전해 왔다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "ux",
+    "ui-standard"
+   ]
+  },
+  {
+   "id": "nui",
+   "term": "NUI",
+   "en": "Natural User Interface",
+   "def": "터치, 제스처, 음성처럼 사람의 자연스러운 동작으로 기기를 조작하는 인터페이스다.",
+   "ex": "두 손가락으로 사진 확대, 동작 인식 게임기",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "oui"
+   ]
+  },
+  {
+   "id": "oui",
+   "term": "OUI",
+   "en": "Organic User Interface",
+   "def": "모든 사물이 입출력 장치가 되고, 화면이 휘거나 접히는 등 형태가 바뀌면서 상호작용하는 유기적 인터페이스다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "nui"
+   ]
+  },
+  {
+   "id": "ux",
+   "term": "사용자 경험",
+   "aka": [
+    "UX",
+    "User Experience"
+   ],
+   "en": "User Experience",
+   "def": "사용자가 제품·서비스를 이용하면서 느끼고 생각하는 총체적 경험이다. 주관성, 정황성, 총체성을 특성으로 하며 UI를 포함하는 넓은 개념이다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "user-interface"
+   ]
+  },
+  {
+   "id": "ui-standard",
+   "term": "UI 표준",
+   "en": "UI Standard",
+   "def": "전체 시스템에 공통으로 적용하는 화면 구성, 화면 이동, 레이아웃, 컨트롤 모양 등의 규약이다. 화면 사이 일관성을 확보한다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "ui-guideline"
+   ]
+  },
+  {
+   "id": "ui-guideline",
+   "term": "UI 지침",
+   "en": "UI Guideline",
+   "def": "UI 요구사항, 구현 제약 등 UI 개발 과정에서 반드시 지켜야 할 세부 조건이다. 접근성·사용성 기준, 지원 환경 등이 들어간다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "ui-standard",
+    "web-accessibility"
+   ]
+  },
+  {
+   "id": "web-accessibility",
+   "term": "웹 접근성",
+   "en": "Web Accessibility",
+   "def": "장애인, 고령자 등 누구나 신체적·기술적 여건과 관계없이 웹 콘텐츠를 이용할 수 있게 하는 것이다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "kwcag"
+   ]
+  },
+  {
+   "id": "kwcag",
+   "term": "KWCAG",
+   "aka": [
+    "한국형 웹 콘텐츠 접근성 지침"
+   ],
+   "en": "Korean Web Content Accessibility Guidelines",
+   "def": "W3C의 WCAG를 바탕으로 만든 한국형 웹 콘텐츠 접근성 지침이다. 인식의 용이성, 운용의 용이성, 이해의 용이성, 견고성의 4원칙으로 이루어진다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "web-accessibility"
+   ]
+  },
+  {
+   "id": "heuristic-evaluation",
+   "term": "휴리스틱 평가",
+   "en": "Heuristic Evaluation",
+   "def": "전문가가 닐슨의 휴리스틱 같은 사용성 원칙에 비춰 UI의 문제점을 찾는 평가 방법이다. 적은 비용으로 빨리 할 수 있다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "ux"
+   ]
+  },
+  {
+   "id": "storyboard",
+   "term": "스토리보드",
+   "aka": [
+    "Storyboard"
+   ],
+   "en": "Storyboard",
+   "def": "화면 설계(와이어프레임), 화면 요소별 설명, 화면 이동 흐름을 한 문서에 담은 UI 설계 산출물이다. 디자이너와 개발자가 최종적으로 참고한다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "wireframe",
+    "prototype"
+   ]
+  },
+  {
+   "id": "wireframe",
+   "term": "와이어프레임",
+   "aka": [
+    "Wireframe"
+   ],
+   "en": "Wireframe",
+   "def": "화면의 대략적인 레이아웃과 UI 요소 배치를 색·이미지 없이 선과 상자로 그린 뼈대다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "mockup",
+    "storyboard"
+   ]
+  },
+  {
+   "id": "mockup",
+   "term": "목업",
+   "aka": [
+    "Mockup"
+   ],
+   "en": "Mockup",
+   "def": "실제 화면과 거의 같게 색·글꼴·이미지까지 넣었지만 동작하지 않는 정적 화면 모형이다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "wireframe",
+    "prototype"
+   ]
+  },
+  {
+   "id": "prototype",
+   "term": "프로토타입",
+   "aka": [
+    "Prototype"
+   ],
+   "en": "Prototype",
+   "def": "와이어프레임·스토리보드에 인터랙션을 넣어 실제처럼 클릭·이동해 볼 수 있게 만든 모형이다. 페이퍼 프로토타입과 디지털 프로토타입이 있다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "mockup",
+    "storyboard"
+   ]
+  },
+  {
+   "id": "kansei-engineering",
+   "term": "감성공학",
+   "aka": [
+    "Kansei Engineering"
+   ],
+   "en": "Human Sensibility Ergonomics (Kansei Engineering)",
+   "def": "사람이 제품에서 느끼는 감성을 과학적으로 측정·분석해 제품·서비스 설계에 반영하는 기술이다. 1류(감성 어휘), 2류(개인 특성), 3류(생리적 측정) 접근 방법이 있다.",
+   "units": [
+    "dev-ui"
+   ],
+   "see": [
+    "ux"
+   ]
+  },
+  {
+   "id": "abstraction",
+   "term": "추상화",
+   "en": "Abstraction",
+   "def": "문제의 세부 사항은 감추고 핵심 특징만 뽑아 표현하는 설계 원리다. 과정 추상화·데이터 추상화·제어 추상화로 나눈다.",
+   "ex": "스택을 push·pop 연산으로만 다루고 내부 배열 구조는 감춘다(데이터 추상화).",
+   "units": [
+    "dev-architecture",
+    "dev-oop"
+   ],
+   "see": [
+    "information-hiding",
+    "stepwise-refinement"
+   ]
+  },
+  {
+   "id": "information-hiding",
+   "term": "정보 은닉",
+   "en": "Information Hiding",
+   "def": "모듈(객체) 내부의 자료와 처리 방식을 감추고 정해진 인터페이스로만 접근하게 하는 원리다. 내부를 고쳐도 다른 모듈에 영향이 적다.",
+   "units": [
+    "dev-architecture",
+    "dev-oop"
+   ],
+   "see": [
+    "abstraction"
+   ]
+  },
+  {
+   "id": "stepwise-refinement",
+   "term": "단계적 분해",
+   "en": "Stepwise Refinement",
+   "def": "큰 기능을 작은 하위 기능으로 차례로 나누며 구체화하는 하향식 설계 원리다. 니클라우스 비르트가 제안했다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "abstraction"
+   ]
+  },
+  {
+   "id": "software-architecture",
+   "term": "소프트웨어 아키텍처",
+   "en": "Software Architecture",
+   "def": "소프트웨어를 이루는 구성 요소, 그 외부 특성, 구성 요소 사이의 관계와 설계 원칙을 나타낸 큰 구조다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "quality-attribute",
+    "architecture-pattern",
+    "four-plus-one-view"
+   ]
+  },
+  {
+   "id": "quality-attribute",
+   "term": "품질 속성",
+   "en": "Quality Attribute",
+   "def": "아키텍처가 만족해야 할 비기능적 특성이다. 시스템 측면(성능·보안·가용성), 비즈니스 측면(시장 적시성·비용), 아키텍처 측면(개념적 무결성)으로 나눈다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "atam"
+   ]
+  },
+  {
+   "id": "four-plus-one-view",
+   "term": "4+1 뷰",
+   "en": "4+1 View Model",
+   "def": "크루첸이 제안한 아키텍처 표현 방법으로, 논리·프로세스·구현·배포 뷰에 이들을 잇는 유스케이스 뷰를 더한 다섯 관점이다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "software-architecture"
+   ]
+  },
+  {
+   "id": "saam",
+   "term": "SAAM",
+   "en": "Software Architecture Analysis Method",
+   "def": "변경 용이성과 기능성을 중심으로 아키텍처를 평가하는 최초의 평가 방법이다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "atam"
+   ]
+  },
+  {
+   "id": "atam",
+   "term": "ATAM",
+   "en": "Architecture Trade-off Analysis Method",
+   "def": "SAAM을 발전시킨 아키텍처 평가 방법으로, 품질 속성의 만족 여부와 함께 품질 속성 사이의 상충 관계(trade-off)를 분석한다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "saam",
+    "cbam"
+   ]
+  },
+  {
+   "id": "cbam",
+   "term": "CBAM",
+   "en": "Cost Benefit Analysis Method",
+   "def": "ATAM을 바탕으로 아키텍처 결정의 비용과 이익(경제성)을 분석하는 평가 방법이다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "atam"
+   ]
+  },
+  {
+   "id": "architecture-pattern",
+   "term": "아키텍처 패턴",
+   "aka": [
+    "아키텍처 스타일"
+   ],
+   "en": "Architecture Pattern",
+   "def": "자주 생기는 시스템 구조 문제에 대한 검증된 전체 구조의 틀이다. 계층, 클라이언트-서버, 파이프-필터, 브로커, MVC 등이 있다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "mvc"
+   ]
+  },
+  {
+   "id": "mvc",
+   "term": "MVC",
+   "aka": [
+    "모델-뷰-컨트롤러"
+   ],
+   "en": "Model-View-Controller",
+   "def": "데이터와 핵심 기능(모델), 화면 표시(뷰), 사용자 입력 처리(컨트롤러)를 분리하는 아키텍처 패턴이다. 한 모델에 여러 뷰를 둘 수 있다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "architecture-pattern"
+   ]
+  },
+  {
+   "id": "reuse",
+   "term": "재사용",
+   "en": "Software Reuse",
+   "def": "이미 검증된 기능(함수·객체, 컴포넌트, 애플리케이션)을 새 시스템에 맞게 다시 쓰는 것이다. 방법으로 합성 중심과 생성 중심이 있다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "reengineering"
+   ]
+  },
+  {
+   "id": "reengineering",
+   "term": "재공학",
+   "en": "Reengineering",
+   "def": "기존 시스템을 버리지 않고 분석·재구성해 새 요구에 맞게 개선하는 것이다. 분석 → 재구성 → 역공학 → 이관 순으로 진행한다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "reverse-engineering",
+    "reuse"
+   ]
+  },
+  {
+   "id": "reverse-engineering",
+   "term": "역공학",
+   "en": "Reverse Engineering",
+   "def": "기존 소프트웨어의 코드를 분석해 설계 정보·명세 같은 상위 산출물을 거꾸로 뽑아내는 것이다.",
+   "units": [
+    "dev-architecture"
+   ],
+   "see": [
+    "reengineering"
+   ]
+  },
+  {
+   "id": "modularity",
+   "term": "모듈화",
+   "en": "Modularity",
+   "def": "시스템을 독립적으로 개발·수정할 수 있는 기능 단위(모듈)로 나누는 설계 원리다. 결합도는 낮추고 응집도는 높여 모듈 독립성을 높인다.",
+   "units": [
+    "dev-modularity",
+    "dev-architecture"
+   ],
+   "see": [
+    "coupling",
+    "cohesion"
+   ]
+  },
+  {
+   "id": "common-module",
+   "term": "공통 모듈",
+   "en": "Common Module",
+   "def": "여러 프로그램에서 함께 쓰는 기능을 하나로 묶은 모듈이다. 정확성·명확성·완전성·일관성·추적성을 지켜 명세한다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "modularity"
+   ]
+  },
+  {
+   "id": "coupling",
+   "term": "결합도",
+   "en": "Coupling",
+   "def": "모듈과 모듈이 서로 의존하는 정도다. 낮을수록 좋으며 강한 것부터 내용 > 공통 > 외부 > 제어 > 스탬프 > 자료 순이다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "cohesion",
+    "content-coupling",
+    "data-coupling"
+   ]
+  },
+  {
+   "id": "cohesion",
+   "term": "응집도",
+   "en": "Cohesion",
+   "def": "한 모듈 안의 구성 요소들이 하나의 목적을 위해 관련된 정도다. 높을수록 좋으며 강한 것부터 기능 > 순차 > 교환 > 절차 > 시간 > 논리 > 우연 순이다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "coupling",
+    "functional-cohesion",
+    "coincidental-cohesion"
+   ]
+  },
+  {
+   "id": "content-coupling",
+   "term": "내용 결합도",
+   "en": "Content Coupling",
+   "def": "한 모듈이 다른 모듈의 내부 기능이나 데이터를 직접 참조·수정하는 결합도다. 가장 강한(나쁜) 결합도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "coupling"
+   ]
+  },
+  {
+   "id": "common-coupling",
+   "term": "공통 결합도",
+   "en": "Common Coupling",
+   "def": "여러 모듈이 전역 변수 같은 공통 데이터 영역을 함께 쓰는 결합도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "coupling"
+   ]
+  },
+  {
+   "id": "control-coupling",
+   "term": "제어 결합도",
+   "en": "Control Coupling",
+   "def": "다른 모듈의 처리 흐름을 정하는 제어 신호(플래그 등)를 넘기는 결합도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "coupling"
+   ]
+  },
+  {
+   "id": "stamp-coupling",
+   "term": "스탬프 결합도",
+   "en": "Stamp Coupling",
+   "def": "배열·레코드·구조체 같은 자료 구조를 통째로 주고받는 결합도다. 자료 구조가 바뀌면 그 필드를 쓰지 않는 모듈도 영향을 받는다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "data-coupling"
+   ]
+  },
+  {
+   "id": "data-coupling",
+   "term": "자료 결합도",
+   "en": "Data Coupling",
+   "def": "꼭 필요한 단순 값(자료 요소)만 매개변수로 주고받는 결합도다. 가장 약한(바람직한) 결합도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "stamp-coupling",
+    "coupling"
+   ]
+  },
+  {
+   "id": "functional-cohesion",
+   "term": "기능적 응집도",
+   "en": "Functional Cohesion",
+   "def": "모듈 안의 모든 요소가 단 하나의 기능을 위해 모여 있는 응집도다. 가장 강한(바람직한) 응집도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "cohesion"
+   ]
+  },
+  {
+   "id": "communicational-cohesion",
+   "term": "교환적 응집도",
+   "aka": [
+    "통신적 응집도"
+   ],
+   "en": "Communicational Cohesion",
+   "def": "같은 입력이나 출력 자료를 써서 서로 다른 기능을 하는 요소들이 모인 응집도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "cohesion"
+   ]
+  },
+  {
+   "id": "coincidental-cohesion",
+   "term": "우연적 응집도",
+   "en": "Coincidental Cohesion",
+   "def": "서로 관련 없는 요소들이 우연히 한 모듈에 모인 응집도다. 가장 약한(나쁜) 응집도다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "cohesion"
+   ]
+  },
+  {
+   "id": "fan-in",
+   "term": "팬인",
+   "en": "Fan-In",
+   "def": "어떤 모듈을 제어(호출)하는 상위 모듈의 수다. 높으면 재사용이 잘 된다는 뜻이지만 그 모듈은 더 꼼꼼히 테스트해야 한다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "fan-out"
+   ]
+  },
+  {
+   "id": "fan-out",
+   "term": "팬아웃",
+   "en": "Fan-Out",
+   "def": "어떤 모듈이 제어(호출)하는 하위 모듈의 수다. 너무 높으면 복잡해지므로 낮게 유지한다.",
+   "units": [
+    "dev-modularity"
+   ],
+   "see": [
+    "fan-in"
+   ]
+  },
+  {
+   "id": "object-oriented",
+   "term": "객체지향",
+   "aka": [
+    "OOP"
+   ],
+   "en": "Object-Oriented",
+   "def": "데이터(속성)와 처리(메서드)를 묶은 객체들이 메시지를 주고받으며 동작하도록 프로그램을 만드는 방식이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "encapsulation",
+    "inheritance",
+    "polymorphism"
+   ]
+  },
+  {
+   "id": "instance",
+   "term": "인스턴스",
+   "en": "Instance",
+   "def": "클래스로부터 실제로 만들어진 객체다. 클래스로 객체를 만드는 것을 인스턴스화라 한다.",
+   "ex": "Student kim = new Student(); 에서 kim이 가리키는 객체",
+   "units": [
+    "dev-oop"
+   ],
+   "see": []
+  },
+  {
+   "id": "encapsulation",
+   "term": "캡슐화",
+   "en": "Encapsulation",
+   "def": "속성과 그 속성을 다루는 메서드를 하나의 객체로 묶는 것이다. 내부를 감추는 정보 은닉과 함께 쓰인다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "object-oriented"
+   ]
+  },
+  {
+   "id": "inheritance",
+   "term": "상속",
+   "en": "Inheritance",
+   "def": "상위 클래스의 속성과 메서드를 하위 클래스가 물려받는 것이다. 단일 상속과 다중 상속이 있으며 Java 클래스는 단일 상속만 허용한다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "overriding"
+   ]
+  },
+  {
+   "id": "polymorphism",
+   "term": "다형성",
+   "en": "Polymorphism",
+   "def": "같은 메시지(메서드 호출)에 객체마다 서로 다르게 반응하는 성질이다. 오버로딩과 오버라이딩으로 구현한다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "overloading",
+    "overriding"
+   ]
+  },
+  {
+   "id": "overloading",
+   "term": "오버로딩",
+   "en": "Overloading",
+   "def": "같은 이름의 메서드를 매개변수의 개수나 타입만 다르게 여러 개 정의하는 것이다. 반환형만 다른 것은 허용되지 않는다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "overriding",
+    "polymorphism"
+   ]
+  },
+  {
+   "id": "overriding",
+   "term": "오버라이딩",
+   "en": "Overriding",
+   "def": "상위 클래스의 메서드를 하위 클래스가 같은 이름·같은 매개변수로 다시 정의하는 것이다. 실행 시점에 실제 객체의 메서드가 호출된다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "overloading",
+    "inheritance"
+   ]
+  },
+  {
+   "id": "abstract-class",
+   "term": "추상 클래스",
+   "en": "Abstract Class",
+   "def": "몸체가 없는 추상 메서드를 가질 수 있어 직접 객체를 만들 수 없는 클래스다. 하위 클래스가 상속해 추상 메서드를 구현한다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "inheritance"
+   ]
+  },
+  {
+   "id": "solid",
+   "term": "SOLID",
+   "en": "SOLID Principles",
+   "def": "객체지향 설계 5원칙(SRP·OCP·LSP·ISP·DIP)의 앞 글자를 모은 말이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "srp",
+    "ocp",
+    "lsp",
+    "isp",
+    "dip"
+   ]
+  },
+  {
+   "id": "srp",
+   "term": "단일 책임 원칙",
+   "aka": [
+    "SRP"
+   ],
+   "en": "Single Responsibility Principle",
+   "def": "클래스는 하나의 책임만 가져야 하며, 클래스를 바꿀 이유도 하나뿐이어야 한다는 원칙이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "solid"
+   ]
+  },
+  {
+   "id": "ocp",
+   "term": "개방-폐쇄 원칙",
+   "aka": [
+    "OCP"
+   ],
+   "en": "Open-Closed Principle",
+   "def": "확장에는 열려 있고 수정에는 닫혀 있어야 한다는 원칙이다. 기존 코드를 고치지 않고 새 기능을 추가할 수 있어야 한다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "solid"
+   ]
+  },
+  {
+   "id": "lsp",
+   "term": "리스코프 치환 원칙",
+   "aka": [
+    "LSP"
+   ],
+   "en": "Liskov Substitution Principle",
+   "def": "하위 클래스는 상위 클래스 자리에 넣어도 프로그램이 올바르게 동작해야 한다는 원칙이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "solid"
+   ]
+  },
+  {
+   "id": "isp",
+   "term": "인터페이스 분리 원칙",
+   "aka": [
+    "ISP"
+   ],
+   "en": "Interface Segregation Principle",
+   "def": "클라이언트가 쓰지 않는 메서드에 의존하지 않도록 큰 인터페이스를 작게 나누어야 한다는 원칙이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "solid"
+   ]
+  },
+  {
+   "id": "dip",
+   "term": "의존 역전 원칙",
+   "aka": [
+    "DIP"
+   ],
+   "en": "Dependency Inversion Principle",
+   "def": "상위 모듈이 하위 모듈의 구체 클래스가 아니라 추상화(인터페이스)에 의존해야 한다는 원칙이다.",
+   "units": [
+    "dev-oop"
+   ],
+   "see": [
+    "solid"
+   ]
+  },
+  {
+   "id": "design-pattern",
+   "term": "디자인 패턴",
+   "en": "Design Pattern",
+   "def": "자주 반복되는 설계 문제에 대한 검증된 해결 구조를 이름 붙여 정리한 것이다. GoF의 23개 패턴은 생성 5·구조 7·행위 11개로 나눈다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "singleton-pattern",
+    "adapter-pattern",
+    "observer-pattern"
+   ]
+  },
+  {
+   "id": "singleton-pattern",
+   "term": "싱글톤 패턴",
+   "aka": [
+    "Singleton"
+   ],
+   "en": "Singleton Pattern",
+   "def": "클래스의 인스턴스가 오직 하나만 생기도록 보장하고 어디서든 그 하나에 접근하게 하는 생성 패턴이다.",
+   "ex": "설정 관리자, 로그 관리자",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "factory-method-pattern",
+   "term": "팩토리 메서드 패턴",
+   "aka": [
+    "Factory Method"
+   ],
+   "en": "Factory Method Pattern",
+   "def": "객체 생성 인터페이스는 상위 클래스가 정하고, 어떤 클래스의 객체를 만들지는 하위 클래스가 정하게 하는 생성 패턴이다. 가상 생성자라고도 한다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "abstract-factory-pattern",
+    "template-method-pattern"
+   ]
+  },
+  {
+   "id": "abstract-factory-pattern",
+   "term": "추상 팩토리 패턴",
+   "aka": [
+    "Abstract Factory"
+   ],
+   "en": "Abstract Factory Pattern",
+   "def": "서로 관련된 객체들의 묶음(제품군)을 구체 클래스를 몰라도 만들 수 있게 인터페이스를 제공하는 생성 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "factory-method-pattern"
+   ]
+  },
+  {
+   "id": "builder-pattern",
+   "term": "빌더 패턴",
+   "aka": [
+    "Builder"
+   ],
+   "en": "Builder Pattern",
+   "def": "복잡한 객체를 단계별로 조립하며, 같은 조립 절차로 서로 다른 표현의 객체를 만들 수 있게 하는 생성 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "prototype-pattern",
+   "term": "프로토타입 패턴",
+   "en": "Prototype Pattern",
+   "def": "원형 객체를 복제(clone)해 새 객체를 만드는 생성 패턴이다. 생성 비용이 큰 객체에 유리하다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "adapter-pattern",
+   "term": "어댑터 패턴",
+   "aka": [
+    "Adapter"
+   ],
+   "en": "Adapter Pattern",
+   "def": "맞지 않는 인터페이스를 클라이언트가 기대하는 인터페이스로 변환해 함께 동작하게 하는 구조 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "bridge-pattern",
+    "facade-pattern"
+   ]
+  },
+  {
+   "id": "bridge-pattern",
+   "term": "브리지 패턴",
+   "aka": [
+    "Bridge"
+   ],
+   "en": "Bridge Pattern",
+   "def": "기능(추상) 계층과 구현 계층을 분리해 각각 독립적으로 확장할 수 있게 하는 구조 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "adapter-pattern"
+   ]
+  },
+  {
+   "id": "composite-pattern",
+   "term": "컴포지트 패턴",
+   "aka": [
+    "Composite"
+   ],
+   "en": "Composite Pattern",
+   "def": "객체들을 트리 구조로 묶어 부분-전체 관계를 표현하고, 개별 객체와 복합 객체를 똑같이 다루게 하는 구조 패턴이다.",
+   "ex": "파일과 폴더",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "decorator-pattern",
+   "term": "데코레이터 패턴",
+   "aka": [
+    "Decorator"
+   ],
+   "en": "Decorator Pattern",
+   "def": "객체를 같은 인터페이스로 감싸 실행 중에 기능(책임)을 덧붙이는 구조 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "proxy-pattern"
+   ]
+  },
+  {
+   "id": "facade-pattern",
+   "term": "퍼사드 패턴",
+   "aka": [
+    "Facade"
+   ],
+   "en": "Facade Pattern",
+   "def": "복잡한 서브시스템 앞에 단순한 통합 창구(인터페이스) 하나를 두는 구조 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "adapter-pattern"
+   ]
+  },
+  {
+   "id": "proxy-pattern",
+   "term": "프록시 패턴",
+   "aka": [
+    "Proxy"
+   ],
+   "en": "Proxy Pattern",
+   "def": "실제 객체 대신 같은 인터페이스의 대리 객체가 요청을 받아 접근을 제어하는 구조 패턴이다(지연 생성, 권한 확인, 원격 접근).",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "decorator-pattern"
+   ]
+  },
+  {
+   "id": "observer-pattern",
+   "term": "옵저버 패턴",
+   "aka": [
+    "Observer"
+   ],
+   "en": "Observer Pattern",
+   "def": "한 객체의 상태가 바뀌면 그 객체에 등록된 객체들에게 자동으로 알리는 일대다 의존 구조의 행위 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "strategy-pattern",
+   "term": "전략 패턴",
+   "aka": [
+    "Strategy"
+   ],
+   "en": "Strategy Pattern",
+   "def": "같은 목적의 알고리즘들을 각각 캡슐화해 실행 중에 바꿔 끼울 수 있게 하는 행위 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "state-pattern",
+    "template-method-pattern"
+   ]
+  },
+  {
+   "id": "state-pattern",
+   "term": "상태 패턴",
+   "aka": [
+    "State"
+   ],
+   "en": "State Pattern",
+   "def": "객체의 내부 상태를 클래스로 만들어, 상태가 바뀌면 같은 요청에도 다르게 행동하게 하는 행위 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "strategy-pattern"
+   ]
+  },
+  {
+   "id": "template-method-pattern",
+   "term": "템플릿 메서드 패턴",
+   "aka": [
+    "Template Method"
+   ],
+   "en": "Template Method Pattern",
+   "def": "상위 클래스가 알고리즘의 골격(순서)을 정하고 일부 단계는 하위 클래스가 구현하게 하는 행위 패턴이다.",
+   "units": [
+    "dev-design-patterns"
+   ],
+   "see": [
+    "strategy-pattern",
+    "factory-method-pattern"
+   ]
+  },
+  {
+   "id": "requirements-engineering",
+   "term": "요구공학",
+   "aka": [
+    "Requirements Engineering"
+   ],
+   "en": "Requirements Engineering",
+   "def": "요구사항을 체계적으로 도출·분석·명세·확인하고, 확정된 요구사항의 변경과 추적을 관리하는 활동 전체다.",
+   "ex": "타당성 조사 → 도출 → 분석 → 명세 → 검증, 그리고 요구사항 관리",
+   "units": [
+    "dev-interface-design",
+    "dev-methodology"
+   ],
+   "see": [
+    "inspection",
+    "walkthrough"
+   ]
+  },
+  {
+   "id": "walkthrough",
+   "term": "워크스루",
+   "aka": [
+    "Walkthrough"
+   ],
+   "en": "Walkthrough",
+   "def": "검토 회의 전에 명세서를 미리 배포해 각자 읽어 오게 한 뒤, 짧은 회의로 결함을 찾는 검토 방법이다.",
+   "units": [
+    "dev-interface-design",
+    "dev-requirements"
+   ],
+   "see": [
+    "inspection"
+   ]
+  },
+  {
+   "id": "inspection",
+   "term": "인스펙션",
+   "aka": [
+    "Inspection"
+   ],
+   "en": "Inspection",
+   "def": "작성자를 제외한 검토 전문가들이 정해진 절차와 체크리스트로 산출물을 확인해 결함을 찾는 공식 검토 방법이다.",
+   "ex": "계획 → 사전 교육 → 준비 → 인스펙션 회의 → 수정 → 후속 조치",
+   "units": [
+    "dev-interface-design",
+    "dev-requirements"
+   ],
+   "see": [
+    "walkthrough"
+   ]
+  },
+  {
+   "id": "eai",
+   "term": "EAI",
+   "aka": [
+    "Enterprise Application Integration"
+   ],
+   "en": "Enterprise Application Integration",
+   "def": "기업 안의 서로 다른 애플리케이션을 연결해 데이터와 업무 흐름을 통합하는 솔루션이다. 구축 유형은 Point-to-Point, Hub & Spoke, Message Bus, Hybrid다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "esb"
+   ],
+   "figure": "dev-eai-types"
+  },
+  {
+   "id": "esb",
+   "term": "ESB",
+   "aka": [
+    "Enterprise Service Bus"
+   ],
+   "en": "Enterprise Service Bus",
+   "def": "애플리케이션 사이를 표준 기반 버스로 통합하는 방식이다. EAI와 비슷하지만 서비스 중심으로 시스템을 느슨하게 결합하며, SOA의 기반이 된다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "eai",
+    "web-service"
+   ]
+  },
+  {
+   "id": "web-service",
+   "term": "웹 서비스",
+   "aka": [
+    "Web Service"
+   ],
+   "en": "Web Service",
+   "def": "네트워크의 기능을 서비스로 공개해 플랫폼이 달라도 표준 프로토콜로 호출할 수 있게 한 것이다. SOAP, WSDL, UDDI로 구성된다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "soap",
+    "wsdl",
+    "uddi"
+   ]
+  },
+  {
+   "id": "soap",
+   "term": "SOAP",
+   "en": "Simple Object Access Protocol",
+   "def": "HTTP 같은 프로토콜 위에서 XML 형식의 메시지를 주고받는 웹 서비스 통신 규약이다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "web-service",
+    "wsdl"
+   ]
+  },
+  {
+   "id": "wsdl",
+   "term": "WSDL",
+   "en": "Web Services Description Language",
+   "def": "웹 서비스의 이름, 제공 위치, 메시지 형식, 호출 방법을 XML로 기술한 명세 언어다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "uddi",
+    "soap"
+   ]
+  },
+  {
+   "id": "uddi",
+   "term": "UDDI",
+   "en": "Universal Description, Discovery and Integration",
+   "def": "WSDL로 기술한 웹 서비스 정보를 등록하고 검색할 수 있게 하는 저장소(레지스트리)다.",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "wsdl",
+    "web-service"
+   ]
+  },
+  {
+   "id": "middleware",
+   "term": "미들웨어",
+   "aka": [
+    "Middleware"
+   ],
+   "en": "Middleware",
+   "def": "운영체제와 응용 프로그램 사이, 또는 분산된 서로 다른 시스템 사이에서 통신과 데이터 교환을 중개하는 소프트웨어다.",
+   "ex": "DB 미들웨어, RPC, MOM, TP 모니터, ORB, WAS",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "mom",
+    "tp-monitor",
+    "orb",
+    "was"
+   ]
+  },
+  {
+   "id": "mom",
+   "term": "MOM",
+   "aka": [
+    "메시지 지향 미들웨어",
+    "Message Oriented Middleware"
+   ],
+   "en": "Message Oriented Middleware",
+   "def": "메시지 큐를 이용해 메시지를 비동기로 전달하는 미들웨어다. 즉시 응답이 필요 없는 이기종 분산 시스템 연계에 적합하다.",
+   "ex": "IBM MQ, JMS, RabbitMQ",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "middleware"
+   ]
+  },
+  {
+   "id": "tp-monitor",
+   "term": "TP 모니터",
+   "aka": [
+    "Transaction Processing Monitor"
+   ],
+   "en": "Transaction Processing Monitor",
+   "def": "사용자가 많고 빠른 응답이 필요한 업무에서 온라인 트랜잭션을 처리하고 감시하는 미들웨어다.",
+   "ex": "은행·항공 예약 시스템. 제품 Tuxedo, Tmax",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "middleware"
+   ]
+  },
+  {
+   "id": "orb",
+   "term": "ORB",
+   "aka": [
+    "Object Request Broker"
+   ],
+   "en": "Object Request Broker",
+   "def": "네트워크에 흩어진 객체 사이의 요청과 응답을 중개하는 미들웨어다. OMG의 분산 객체 표준인 CORBA를 구현한다.",
+   "ex": "Orbix, VisiBroker",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "middleware"
+   ]
+  },
+  {
+   "id": "was",
+   "term": "WAS",
+   "aka": [
+    "Web Application Server"
+   ],
+   "en": "Web Application Server",
+   "def": "웹 환경에서 요청에 따라 동적 콘텐츠를 만들어 주는 미들웨어다. 웹 서버와 데이터베이스 사이에서 애플리케이션을 실행한다.",
+   "ex": "Tomcat, JEUS, WebLogic",
+   "units": [
+    "dev-interface-design"
+   ],
+   "see": [
+    "middleware"
+   ]
+  },
+  {
+   "id": "waterfall-model",
+   "term": "폭포수 모델",
+   "aka": [
+    "Waterfall"
+   ],
+   "en": "Waterfall Model",
+   "def": "생명주기 단계를 순차적으로 진행하는 고전적 모델이다. 각 단계를 마치고 검토·승인한 뒤 다음 단계로 가며, 앞 단계로 되돌아가기 어렵다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "prototype-model",
+   "term": "프로토타입 모델",
+   "en": "Prototype Model",
+   "def": "사용자 요구를 바탕으로 견본(시제품)을 빨리 만들어 보여 주고, 피드백을 받아 요구를 확정해 가는 모델이다. 요구가 불명확할 때 알맞다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "spiral-model",
+   "term": "나선형 모델",
+   "aka": [
+    "Spiral"
+   ],
+   "en": "Spiral Model",
+   "def": "보헴이 제안한 모델로, 계획 수립 → 위험 분석 → 개발 → 고객 평가를 반복하며 점점 완성한다. 위험 관리가 핵심이다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "rad",
+   "term": "RAD",
+   "aka": [
+    "Rapid Application Development"
+   ],
+   "en": "Rapid Application Development",
+   "def": "CASE 도구와 컴포넌트를 써서 매우 짧은 개발 주기(보통 60~90일)로 소프트웨어를 개발하는 생명주기 모델이다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "structured-methodology",
+   "term": "구조적 방법론",
+   "en": "Structured Methodology",
+   "def": "처리(프로세스) 중심으로, 큰 문제를 작게 나누는 분할과 정복 원리에 따라 요구를 분석·설계하는 방법론이다. 자료 흐름도(DFD)를 쓴다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "information-engineering"
+   ]
+  },
+  {
+   "id": "information-engineering",
+   "term": "정보공학 방법론",
+   "en": "Information Engineering Methodology",
+   "def": "데이터 중심으로 기업 전체 정보 시스템을 정보 전략 계획 → 업무 영역 분석 → 업무 시스템 설계 → 구축 순으로 체계화한 방법론이다. 대규모 정보 시스템에 알맞다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "structured-methodology"
+   ]
+  },
+  {
+   "id": "product-line-methodology",
+   "term": "제품 계열 방법론",
+   "en": "Product Line Methodology",
+   "def": "특정 제품군에 공통으로 들어갈 기능을 정의해 재사용하는 방법론이다. 임베디드 소프트웨어에 알맞고, 영역 공학과 응용 공학으로 나뉜다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "iso-iec-12207",
+   "term": "ISO/IEC 12207",
+   "en": "ISO/IEC 12207",
+   "def": "소프트웨어 생명주기 프로세스 국제 표준이다. 프로세스를 기본(획득·공급·개발·운영·유지보수), 지원, 조직 생명주기 프로세스로 나눈다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "cmmi",
+    "spice"
+   ]
+  },
+  {
+   "id": "cmmi",
+   "term": "CMMI",
+   "aka": [
+    "Capability Maturity Model Integration"
+   ],
+   "en": "Capability Maturity Model Integration",
+   "def": "SEI가 만든 조직의 소프트웨어 프로세스 성숙도 평가 모델이다. 초기 → 관리 → 정의 → 정량적 관리 → 최적화의 5단계다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "spice"
+   ]
+  },
+  {
+   "id": "spice",
+   "term": "SPICE",
+   "aka": [
+    "ISO/IEC 15504"
+   ],
+   "en": "Software Process Improvement and Capability dEtermination",
+   "def": "소프트웨어 프로세스 평가·개선 국제 표준(ISO/IEC 15504)이다. 프로세스 능력을 불완전(0) → 수행 → 관리 → 확립 → 예측 → 최적화(5)의 6단계로 평가한다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "cmmi"
+   ]
+  },
+  {
+   "id": "tailoring",
+   "term": "테일러링",
+   "aka": [
+    "Tailoring"
+   ],
+   "en": "Tailoring",
+   "def": "조직의 표준 개발 방법론을 프로젝트 특성에 맞게 절차·활동·산출물 등을 수정·보완하는 작업이다.",
+   "ex": "내부 요인: 목표 환경·요구사항·프로젝트 규모·보유 기술 / 외부 요인: 법적 제약사항·표준 품질 기준",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": []
+  },
+  {
+   "id": "software-framework",
+   "term": "소프트웨어 개발 프레임워크",
+   "aka": [
+    "프레임워크"
+   ],
+   "en": "Software Development Framework",
+   "def": "소프트웨어 개발에 공통으로 필요한 기능과 구조를 미리 만들어 제공하는 반제품 형태의 소프트웨어다. 모듈화·재사용성·확장성·제어의 역전이 특징이다.",
+   "ex": "스프링, 전자정부 표준 프레임워크",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "inversion-of-control"
+   ]
+  },
+  {
+   "id": "inversion-of-control",
+   "term": "제어의 역전",
+   "aka": [
+    "IoC",
+    "Inversion of Control"
+   ],
+   "en": "Inversion of Control",
+   "def": "프로그램의 흐름을 개발자 코드가 아니라 프레임워크가 제어하고, 필요할 때 개발자 코드를 호출하는 원리다. 라이브러리와 프레임워크를 가르는 기준이다.",
+   "units": [
+    "dev-methodology"
+   ],
+   "see": [
+    "software-framework"
+   ]
+  },
+  {
+   "id": "expert-judgment",
+   "term": "전문가 감정 기법",
+   "en": "Expert Judgment",
+   "def": "경험 많은 전문가 두 명 이상에게 비용 산정을 맡기는 하향식 기법이다. 빠르지만 개인의 편견이 들어갈 수 있다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "delphi-method"
+   ]
+  },
+  {
+   "id": "delphi-method",
+   "term": "델파이 기법",
+   "en": "Delphi Method",
+   "def": "전문가 감정 기법의 편견을 줄이려 여러 전문가와 한 명의 조정자를 두고, 익명 의견을 반복 수렴해 비용을 산정하는 하향식 기법이다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "expert-judgment"
+   ]
+  },
+  {
+   "id": "loc-method",
+   "term": "LOC 기법",
+   "en": "Lines Of Code",
+   "def": "원시 코드 라인 수의 낙관치·중간치·비관치로 예측치를 구해 노력·기간·비용을 계산하는 상향식 기법이다.",
+   "ex": "예측치 = (낙관 + 4 × 중간 + 비관) ÷ 6, 노력 = LOC ÷ 1인당 월 생산 LOC",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "man-month"
+   ]
+  },
+  {
+   "id": "man-month",
+   "term": "인월",
+   "aka": [
+    "Man-Month"
+   ],
+   "en": "Man-Month",
+   "def": "한 사람이 한 달 동안 하는 일의 양으로, 개발 노력의 단위다. 노력(인월) ÷ 투입 인원 = 개발 기간이다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "loc-method"
+   ]
+  },
+  {
+   "id": "cocomo",
+   "term": "COCOMO",
+   "en": "COnstructive COst MOdel",
+   "def": "보헴이 제안한 LOC 기반 수학적 비용 산정 모형이다. 유형은 조직형·반분리형·내장형, 단계는 기본형·중간형·발전형이다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "putnam-model",
+    "function-point"
+   ]
+  },
+  {
+   "id": "putnam-model",
+   "term": "푸트남 모형",
+   "aka": [
+    "Putnam"
+   ],
+   "en": "Putnam Model",
+   "def": "생명주기 전 과정의 노력 분포를 Rayleigh-Norden 곡선으로 가정하는 비용 산정 모형이다. 주로 대형 프로젝트에 쓰며 자동화 도구로 SLIM이 있다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "slim"
+   ]
+  },
+  {
+   "id": "function-point",
+   "term": "기능 점수",
+   "aka": [
+    "Function Point"
+   ],
+   "en": "Function Point",
+   "def": "사용자에게 제공하는 기능의 개수와 복잡도 가중치로 소프트웨어 규모를 재는 비용 산정 모형이다. 줄여서 FP라 한다.",
+   "ex": "외부 입력·외부 출력·외부 조회·내부 논리 파일·외부 인터페이스 파일",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "estimacs"
+   ]
+  },
+  {
+   "id": "slim",
+   "term": "SLIM",
+   "en": "Software LIfecycle Management",
+   "def": "Rayleigh-Norden 곡선과 푸트남 예측 모형을 바탕으로 한 비용 산정 자동화 도구다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "putnam-model"
+   ]
+  },
+  {
+   "id": "estimacs",
+   "term": "ESTIMACS",
+   "en": "ESTIMACS",
+   "def": "다양한 프로젝트와 개인별 요소를 반영하도록 기능 점수(FP) 모형을 바탕으로 만든 비용 산정 자동화 도구다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "function-point"
+   ]
+  },
+  {
+   "id": "pert",
+   "term": "PERT",
+   "en": "Program Evaluation and Review Technique",
+   "def": "작업 시간이 불확실할 때 낙관치·보통치·비관치 세 가지로 추정하고, 작업 선후 관계를 네트워크로 나타내는 일정 계획 기법이다.",
+   "ex": "기대 시간 = (낙관 + 4 × 보통 + 비관) ÷ 6",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "cpm"
+   ]
+  },
+  {
+   "id": "cpm",
+   "term": "CPM",
+   "en": "Critical Path Method",
+   "def": "작업 기간이 확정적일 때 네트워크에서 임계 경로를 찾아 일정을 관리하는 기법이다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "critical-path",
+    "pert"
+   ]
+  },
+  {
+   "id": "critical-path",
+   "term": "임계 경로",
+   "aka": [
+    "Critical Path"
+   ],
+   "en": "Critical Path",
+   "def": "작업 네트워크에서 시작부터 끝까지 가장 오래 걸리는 경로다. 그 길이가 프로젝트의 최소 완료 기간이고, 경로 위 작업은 여유 시간이 0이다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "cpm"
+   ]
+  },
+  {
+   "id": "gantt-chart",
+   "term": "간트 차트",
+   "aka": [
+    "Gantt Chart"
+   ],
+   "en": "Gantt Chart",
+   "def": "작업마다 시작일과 종료일을 가로 막대로 그린 일정표다. 진척 확인에 좋지만 작업 사이 선후 관계는 잘 드러나지 않는다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": [
+    "pert",
+    "cpm"
+   ]
+  },
+  {
+   "id": "project-3p",
+   "term": "3P",
+   "en": "People, Problem, Process",
+   "def": "효과적인 프로젝트 관리를 위해 중점을 두어야 할 세 요소인 사람(People), 문제(Problem), 프로세스(Process)다. 그중 사람이 가장 중요하다.",
+   "units": [
+    "dev-cost"
+   ],
+   "see": []
+  },
+  {
+   "id": "unit-module",
+   "term": "단위 모듈",
+   "aka": [
+    "Unit Module"
+   ],
+   "en": "Unit Module",
+   "def": "소프트웨어를 기능 단위로 나눴을 때 한 가지 기능을 수행하는 독립된 최소 단위의 프로그램이다. 단독으로 컴파일할 수 있고 재사용할 수 있다.",
+   "ex": "함수, 클래스, 서브루틴",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "test-driver",
+    "test-stub"
+   ]
+  },
+  {
+   "id": "test-driver",
+   "term": "테스트 드라이버",
+   "aka": [
+    "Test Driver",
+    "드라이버"
+   ],
+   "en": "Test Driver",
+   "def": "테스트 대상 모듈을 호출하는 상위 모듈 역할의 임시 코드다. 테스트 데이터를 넣어 대상 모듈을 호출하고 결과를 받는다. 상향식 통합 테스트에서 쓴다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "test-stub",
+    "unit-module"
+   ]
+  },
+  {
+   "id": "test-stub",
+   "term": "테스트 스텁",
+   "aka": [
+    "Test Stub",
+    "스텁"
+   ],
+   "en": "Test Stub",
+   "def": "테스트 대상 모듈이 호출하는 하위 모듈 역할의 임시 코드다. 호출되면 미리 정한 값을 돌려준다. 하향식 통합 테스트에서 쓴다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "test-driver",
+    "unit-module"
+   ]
+  },
+  {
+   "id": "ide",
+   "term": "통합 개발 환경",
+   "aka": [
+    "IDE",
+    "Integrated Development Environment"
+   ],
+   "en": "Integrated Development Environment",
+   "def": "코드 편집기, 컴파일러, 디버거, 빌드·배포 기능 등을 하나로 묶어 한 화면에서 코딩·컴파일·디버깅·배포를 할 수 있게 한 개발 도구다.",
+   "ex": "Eclipse, IntelliJ IDEA, Visual Studio, VS Code",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": []
+  },
+  {
+   "id": "collaboration-tool",
+   "term": "협업 도구",
+   "aka": [
+    "협업 소프트웨어"
+   ],
+   "en": "Collaboration Tool",
+   "def": "여러 사람이 서로 다른 장소와 시간에 일하면서도 작업과 정보를 공유하고 소통하도록 돕는 소프트웨어다. 프로젝트·일정 관리, 정보 공유·커뮤니케이션, 디자인 공유, 소스 공유 도구로 나눈다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": []
+  },
+  {
+   "id": "scm",
+   "term": "형상관리",
+   "aka": [
+    "형상 관리",
+    "SCM",
+    "Software Configuration Management"
+   ],
+   "en": "Software Configuration Management",
+   "def": "소프트웨어 개발 전 과정의 산출물 변경 사항을 식별·통제·감사·기록해 관리하는 활동이다. 변경을 추적할 수 있게 하고 무질서한 변경을 막는다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-item",
+    "baseline",
+    "configuration-control"
+   ]
+  },
+  {
+   "id": "configuration-item",
+   "term": "형상 항목",
+   "aka": [
+    "SCI",
+    "Software Configuration Item"
+   ],
+   "en": "Software Configuration Item",
+   "def": "형상관리 대상이 되는 산출물이다. 요구사항 명세서, 설계서, 소스 코드, 테스트 자료, 매뉴얼 등이 해당한다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "scm",
+    "configuration-identification"
+   ]
+  },
+  {
+   "id": "baseline",
+   "term": "베이스라인",
+   "aka": [
+    "Baseline",
+    "기준선"
+   ],
+   "en": "Baseline",
+   "def": "정식 검토와 승인을 거쳐 확정된 형상 항목의 기준점이다. 이후 변경은 공식 변경 통제 절차를 거쳐야 한다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-control",
+    "ccb"
+   ]
+  },
+  {
+   "id": "configuration-identification",
+   "term": "형상 식별",
+   "en": "Configuration Identification",
+   "def": "형상관리의 첫 단계로, 관리할 형상 항목을 정하고 이름·식별 번호·버전을 붙이는 활동이다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-item",
+    "configuration-control"
+   ]
+  },
+  {
+   "id": "configuration-control",
+   "term": "형상 통제",
+   "aka": [
+    "변경 통제"
+   ],
+   "en": "Configuration Control",
+   "def": "변경 요청을 검토해 승인 여부를 정하고 승인된 변경만 베이스라인에 반영하는 활동이다. 형상 통제 위원회(CCB)가 결정한다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "ccb",
+    "baseline",
+    "configuration-audit"
+   ]
+  },
+  {
+   "id": "ccb",
+   "term": "형상 통제 위원회",
+   "aka": [
+    "CCB",
+    "Configuration Control Board"
+   ],
+   "en": "Configuration Control Board",
+   "def": "변경 요청이 비용·일정·다른 산출물에 주는 영향을 검토해 승인, 보류, 거절을 결정하는 조직이다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-control"
+   ]
+  },
+  {
+   "id": "configuration-audit",
+   "term": "형상 감사",
+   "en": "Configuration Audit",
+   "def": "베이스라인에 반영된 변경이 요구대로 정확히 이루어졌는지 검토·확인해 형상의 무결성을 지키는 활동이다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-control",
+    "configuration-status-accounting"
+   ]
+  },
+  {
+   "id": "configuration-status-accounting",
+   "term": "형상 기록",
+   "aka": [
+    "형상 상태 보고"
+   ],
+   "en": "Configuration Status Accounting",
+   "def": "형상 항목과 변경 내용, 처리 상태를 기록하고 관계자에게 보고하는 활동이다. 형상관리 절차의 마지막 단계다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "configuration-audit"
+   ]
+  },
+  {
+   "id": "check-in",
+   "term": "체크인",
+   "aka": [
+    "Check-in"
+   ],
+   "en": "Check-in",
+   "def": "작업 공간에서 수정한 파일을 형상관리 도구의 저장소에 다시 넣는 것이다. 체크아웃의 반대 동작이다.",
+   "units": [
+    "dev-implementation"
+   ],
+   "see": [
+    "scm"
+   ]
+  },
+  {
+   "id": "app-packaging",
+   "term": "애플리케이션 패키징",
+   "aka": [
+    "패키징"
+   ],
+   "en": "Application Packaging",
+   "def": "개발이 끝난 소프트웨어를 설치 파일·실행 파일 같은 배포 형태로 묶는 작업이다. 사용자 중심으로 진행한다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "release-note",
+    "drm"
+   ]
+  },
+  {
+   "id": "release-note",
+   "term": "릴리즈 노트",
+   "aka": [
+    "Release Note",
+    "릴리스 노트"
+   ],
+   "en": "Release Note",
+   "def": "새로 배포하는 버전의 기능, 변경 사항, 고친 버그 등 릴리즈 정보를 최종 사용자와 공유하는 문서다. 처음 배포할 때와 버그 수정·기능 추가 등으로 바뀔 때마다 작성한다.",
+   "ex": "헤더, 개요, 목적, 이슈 요약, 재현 항목, 수정/개선 내용, 사용자 영향도, SW 지원 영향도, 노트, 면책 조항, 연락처",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "app-packaging"
+   ]
+  },
+  {
+   "id": "apm",
+   "term": "APM",
+   "aka": [
+    "Application Performance Management",
+    "애플리케이션 성능 관리"
+   ],
+   "en": "Application Performance Management",
+   "def": "애플리케이션의 응답 시간, 처리량, 자원 사용량을 실시간으로 측정·분석해 지연과 장애의 원인을 찾는 도구나 활동이다.",
+   "ex": "Jennifer, Scouter, Pinpoint",
+   "units": [
+    "dev-packaging",
+    "dev-interface-impl"
+   ],
+   "see": []
+  },
+  {
+   "id": "drm",
+   "term": "DRM",
+   "aka": [
+    "Digital Rights Management",
+    "디지털 저작권 관리"
+   ],
+   "en": "Digital Rights Management",
+   "def": "디지털 콘텐츠를 허가받은 사용자만 허락된 범위 안에서 쓰도록 콘텐츠의 생성·유통·이용 전 과정을 통제하는 기술이다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "packager",
+    "clearing-house"
+   ]
+  },
+  {
+   "id": "packager",
+   "term": "패키저",
+   "aka": [
+    "Packager"
+   ],
+   "en": "Packager",
+   "def": "DRM 구성 요소로, 콘텐츠를 메타데이터와 함께 배포 가능한 단위로 묶고 암호화하는 프로그램이다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "drm",
+    "clearing-house"
+   ]
+  },
+  {
+   "id": "clearing-house",
+   "term": "클리어링 하우스",
+   "aka": [
+    "Clearing House"
+   ],
+   "en": "Clearing House",
+   "def": "DRM 구성 요소로, 사용 권한과 라이선스를 발급하고 키 관리와 사용량에 따른 결제를 처리하는 곳이다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "drm",
+    "packager"
+   ]
+  },
+  {
+   "id": "iso-iec-9126",
+   "term": "ISO/IEC 9126",
+   "en": "ISO/IEC 9126",
+   "def": "소프트웨어 제품 품질을 기능성, 신뢰성, 사용성, 효율성, 유지보수성, 이식성의 6가지 특성과 부특성으로 정의한 국제 표준이다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "iso-iec-25010",
+    "square"
+   ]
+  },
+  {
+   "id": "iso-iec-25010",
+   "term": "ISO/IEC 25010",
+   "en": "ISO/IEC 25010",
+   "def": "ISO/IEC 9126을 대신하는 품질 모델로, 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성의 8가지 품질 특성을 정했다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "iso-iec-9126",
+    "square"
+   ]
+  },
+  {
+   "id": "square",
+   "term": "SQuaRE",
+   "aka": [
+    "ISO/IEC 25000",
+    "Software product Quality Requirements and Evaluation"
+   ],
+   "en": "Software product Quality Requirements and Evaluation",
+   "def": "ISO/IEC 9126, 14598, 12119를 통합한 소프트웨어 품질 요구사항 및 평가 표준 체계로, ISO/IEC 25000 시리즈다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "iso-iec-9126",
+    "iso-iec-25010"
+   ]
+  },
+  {
+   "id": "version-control-tool",
+   "term": "버전관리 도구",
+   "aka": [
+    "버전 관리 도구"
+   ],
+   "en": "Version Control System",
+   "def": "소스 코드와 문서의 변경 이력을 버전 단위로 저장해 변경을 추적하고 이전 버전으로 되돌릴 수 있게 하는 도구다. 공유 폴더, 클라이언트-서버, 분산 저장소 방식이 있다.",
+   "ex": "RCS·SCCS(공유 폴더), CVS·SVN(클라이언트-서버), Git·Mercurial(분산 저장소)",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "git",
+    "commit"
+   ]
+  },
+  {
+   "id": "git",
+   "term": "Git",
+   "en": "Git",
+   "def": "리누스 토르발스가 2005년 리눅스 커널 개발을 위해 만든 분산 저장소 방식의 버전관리 도구다. 개발자마다 전체 이력을 가진 로컬 저장소를 둔다.",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "version-control-tool",
+    "commit"
+   ]
+  },
+  {
+   "id": "commit",
+   "term": "커밋",
+   "aka": [
+    "Commit"
+   ],
+   "en": "Commit",
+   "def": "작업한 변경 내용을 저장소에 반영해 새 버전으로 기록하는 것이다. Git에서는 로컬 저장소에 기록되며, 원격 저장소에 올리려면 push가 필요하다.",
+   "units": [
+    "dev-packaging",
+    "dev-implementation"
+   ],
+   "see": [
+    "version-control-tool",
+    "git"
+   ]
+  },
+  {
+   "id": "build-automation-tool",
+   "term": "빌드 자동화 도구",
+   "en": "Build Automation Tool",
+   "def": "컴파일, 라이브러리 연결, 테스트, 패키징 같은 빌드 과정을 스크립트로 정해 두고 자동으로 반복 실행하게 하는 도구다.",
+   "ex": "Ant, Maven, Gradle, Jenkins",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "continuous-integration"
+   ]
+  },
+  {
+   "id": "continuous-integration",
+   "term": "지속적 통합",
+   "aka": [
+    "CI",
+    "Continuous Integration"
+   ],
+   "en": "Continuous Integration",
+   "def": "개발자들이 작성한 코드를 공유 저장소에 자주 통합하고, 통합할 때마다 자동으로 빌드와 테스트를 실행해 오류를 일찍 찾는 개발 방식이다.",
+   "ex": "Jenkins",
+   "units": [
+    "dev-packaging"
+   ],
+   "see": [
+    "build-automation-tool"
+   ]
+  },
+  {
+   "id": "pesticide-paradox",
+   "term": "살충제 패러독스",
+   "en": "Pesticide Paradox",
+   "def": "같은 테스트 케이스로 반복해 테스트하면 더는 새로운 결함을 찾지 못한다는 테스트 원리다. 테스트 케이스를 주기적으로 검토·보완해야 한다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": []
+  },
+  {
+   "id": "v-and-v",
+   "term": "검증과 확인",
+   "aka": [
+    "V&V"
+   ],
+   "en": "Verification and Validation",
+   "def": "검증(Verification)은 산출물이 명세·설계대로 만들어졌는지(제품을 올바르게 만드는가), 확인(Validation)은 제품이 사용자 요구를 만족하는지(올바른 제품을 만드는가) 보는 활동이다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": []
+  },
+  {
+   "id": "white-box-test",
+   "term": "화이트박스 테스트",
+   "en": "White Box Test",
+   "def": "소스 코드의 내부 논리 구조를 보고 문장·분기·경로가 실행되도록 케이스를 설계하는 구조 기반 테스트다. 기초 경로 검사, 제어 구조 검사가 있다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "cyclomatic-complexity",
+    "test-coverage",
+    "black-box-test"
+   ]
+  },
+  {
+   "id": "black-box-test",
+   "term": "블랙박스 테스트",
+   "en": "Black Box Test",
+   "def": "내부 구조를 보지 않고 요구사항 명세의 입력과 출력만으로 케이스를 설계하는 명세 기반 테스트다.",
+   "ex": "동등 분할, 경계값 분석, 원인-결과 그래프, 결정 테이블, 상태 전이, 오류 예측, 비교 검사, 페어와이즈",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "equivalence-partitioning",
+    "boundary-value-analysis",
+    "white-box-test"
+   ]
+  },
+  {
+   "id": "cyclomatic-complexity",
+   "term": "순환 복잡도",
+   "en": "Cyclomatic Complexity",
+   "def": "맥케이브(McCabe)가 제안한 프로그램 논리 복잡도 척도로, 제어 흐름 그래프에서 V(G) = E − N + 2(간선 − 노드 + 2) 또는 조건 분기 수 + 1로 구한다. 기초 경로 검사에서 시험할 독립 경로 수가 된다.",
+   "ex": "간선 10개, 노드 8개 → 10 − 8 + 2 = 4",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "white-box-test"
+   ]
+  },
+  {
+   "id": "test-coverage",
+   "term": "테스트 커버리지",
+   "aka": [
+    "코드 커버리지"
+   ],
+   "en": "Test Coverage",
+   "def": "테스트가 코드 구조를 얼마나 실행했는지 나타내는 기준이다. 구문 < 결정(분기) < 조건/결정 < 변경 조건/결정(MC/DC) < 다중 조건 순으로 강해진다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "white-box-test"
+   ]
+  },
+  {
+   "id": "equivalence-partitioning",
+   "term": "동등 분할",
+   "aka": [
+    "동치 분할",
+    "균등 분할"
+   ],
+   "en": "Equivalence Partitioning",
+   "def": "입력 영역을 결과가 같은 유효·무효 그룹으로 나누고 그룹마다 대표값을 골라 테스트하는 블랙박스 기법이다. 동치 분할, 균등 분할이라고도 한다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "boundary-value-analysis"
+   ]
+  },
+  {
+   "id": "boundary-value-analysis",
+   "term": "경계값 분석",
+   "en": "Boundary Value Analysis",
+   "def": "오류가 입력 구간의 경계에서 많이 생긴다는 점을 이용해 경계값과 그 바로 옆 값을 테스트 입력으로 고르는 블랙박스 기법이다.",
+   "ex": "유효 구간 60~89 → 59, 60, 89, 90",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "equivalence-partitioning"
+   ]
+  },
+  {
+   "id": "v-model",
+   "term": "V 모델",
+   "en": "V-Model",
+   "def": "개발 단계(요구사항 → 설계 → 구현)마다 짝이 되는 테스트 레벨을 두어 V자 모양으로 나타낸 모델이다. 상세 설계-단위, 아키텍처 설계-통합, 시스템 요구사항-시스템, 사용자 요구사항-인수 테스트가 짝이다.",
+   "units": [
+    "dev-testing",
+    "dev-methodology"
+   ],
+   "see": [
+    "alpha-test",
+    "beta-test"
+   ]
+  },
+  {
+   "id": "alpha-test",
+   "term": "알파 테스트",
+   "en": "Alpha Test",
+   "def": "인수 테스트의 하나로, 개발자의 장소에서 사용자가 테스트하고 개발자가 지켜보며 문제를 기록하는 통제된 환경의 테스트다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "beta-test",
+    "v-model"
+   ]
+  },
+  {
+   "id": "beta-test",
+   "term": "베타 테스트",
+   "en": "Beta Test",
+   "def": "인수 테스트의 하나로, 사용자의 실제 환경에서 개발자 없이 사용자가 테스트하고 발견한 문제를 개발자에게 알리는 테스트다. 필드 테스트라고도 한다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "alpha-test",
+    "v-model"
+   ]
+  },
+  {
+   "id": "test-case",
+   "term": "테스트 케이스",
+   "en": "Test Case",
+   "def": "특정 요구사항 만족 여부를 확인하려고 설계한 입력값, 실행 조건, 예상 결과의 묶음이다. 식별자, 테스트 항목, 입력 데이터, 테스트 조건, 예상 결과로 구성한다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "test-scenario",
+    "test-oracle"
+   ]
+  },
+  {
+   "id": "test-scenario",
+   "term": "테스트 시나리오",
+   "en": "Test Scenario",
+   "def": "여러 테스트 케이스를 실제 업무 흐름에 맞게 실행 순서대로 묶은 것이다.",
+   "ex": "회원가입 → 로그인 → 상품 담기 → 결제",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "test-case"
+   ]
+  },
+  {
+   "id": "test-oracle",
+   "term": "테스트 오라클",
+   "en": "Test Oracle",
+   "def": "테스트 결과가 맞는지 판단하려고 미리 정해 둔 참값이나 판단 기준이다. 참·샘플링·추정(휴리스틱)·일관성 검사 오라클이 있다.",
+   "units": [
+    "dev-testing"
+   ],
+   "see": [
+    "test-case"
+   ]
+  },
+  {
+   "id": "integration-test",
+   "term": "통합 테스트",
+   "en": "Integration Test",
+   "def": "단위 테스트를 마친 모듈을 결합하며 모듈 사이 인터페이스의 결함을 찾는 테스트다. 비점진적인 빅뱅 통합과 점진적인 하향식·상향식·샌드위치 통합이 있다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "big-bang-integration",
+    "top-down-integration",
+    "bottom-up-integration",
+    "sandwich-integration"
+   ]
+  },
+  {
+   "id": "big-bang-integration",
+   "term": "빅뱅 통합",
+   "en": "Big Bang Integration",
+   "def": "모든 모듈을 한꺼번에 결합해 전체를 테스트하는 비점진적 통합 방식이다. 드라이버·스텁이 필요 없지만 결함 위치를 찾기 어렵다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "integration-test"
+   ]
+  },
+  {
+   "id": "top-down-integration",
+   "term": "하향식 통합",
+   "en": "Top-down Integration",
+   "def": "최상위 주 제어 모듈부터 깊이 우선이나 너비 우선으로 아래 모듈을 결합해 가는 점진적 통합 방식이다. 아직 없는 하위 모듈은 스텁으로 대신한다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "bottom-up-integration",
+    "sandwich-integration"
+   ]
+  },
+  {
+   "id": "bottom-up-integration",
+   "term": "상향식 통합",
+   "en": "Bottom-up Integration",
+   "def": "최하위 모듈을 클러스터로 묶어 드라이버로 테스트한 뒤 위로 결합해 가는 점진적 통합 방식이다. 스텁이 필요 없다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "top-down-integration",
+    "sandwich-integration"
+   ]
+  },
+  {
+   "id": "sandwich-integration",
+   "term": "샌드위치 통합",
+   "aka": [
+    "혼합식"
+   ],
+   "en": "Sandwich Integration",
+   "def": "상위 쪽은 하향식, 하위 쪽은 상향식으로 동시에 결합하는 통합 방식이다. 스텁과 드라이버를 모두 쓴다. 혼합식 통합이라고도 한다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "top-down-integration",
+    "bottom-up-integration"
+   ]
+  },
+  {
+   "id": "regression-test",
+   "term": "회귀 테스트",
+   "en": "Regression Test",
+   "def": "결함 수정이나 모듈 결합 등 변경 뒤에, 이미 통과했던 부분에 새로운 결함이 생기지 않았는지 다시 하는 테스트다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "test-automation"
+   ]
+  },
+  {
+   "id": "test-automation",
+   "term": "테스트 자동화",
+   "en": "Test Automation",
+   "def": "사람이 반복하던 테스트 실행·비교·보고를 도구와 스크립트로 처리하는 것이다. 정적 분석·테스트 실행·성능 테스트·테스트 통제 도구 등을 쓴다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "data-driven-test",
+    "keyword-driven-test",
+    "test-harness"
+   ]
+  },
+  {
+   "id": "data-driven-test",
+   "term": "데이터 주도",
+   "en": "Data-driven Testing",
+   "def": "스프레드시트에 테스트 데이터를 저장해 두고 하나의 스크립트가 그 데이터를 읽어 반복 실행하는 테스트 실행 방식이다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "keyword-driven-test"
+   ]
+  },
+  {
+   "id": "keyword-driven-test",
+   "term": "키워드 주도",
+   "en": "Keyword-driven Testing",
+   "def": "스프레드시트에 테스트 동작을 키워드로 정의해 두고 그 키워드에 따라 테스트를 실행하는 방식이다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "data-driven-test"
+   ]
+  },
+  {
+   "id": "test-harness",
+   "term": "테스트 하네스",
+   "en": "Test Harness",
+   "def": "컴포넌트나 모듈을 테스트하는 데 필요한 코드·데이터·실행 환경의 묶음이다. 테스트 드라이버, 스텁, 슈트, 케이스, 스크립트, 목 오브젝트로 구성된다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "mock-object"
+   ]
+  },
+  {
+   "id": "mock-object",
+   "term": "목 오브젝트",
+   "en": "Mock Object",
+   "def": "사용자 행위를 미리 조건으로 정해 두면 그 상황에 맞는 예정된 행위를 수행하는 가짜 객체다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "test-harness"
+   ]
+  },
+  {
+   "id": "defect-management",
+   "term": "결함 관리",
+   "en": "Defect Management",
+   "def": "테스트에서 찾은 결함을 기록하고 검토·할당·수정·종료까지 상태를 추적하며 분석하는 활동이다. Mantis, Trac, Redmine, Bugzilla 같은 도구를 쓴다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "defect-severity",
+    "cause-effect-analysis"
+   ]
+  },
+  {
+   "id": "defect-severity",
+   "term": "결함 심각도",
+   "en": "Defect Severity",
+   "def": "결함이 시스템에 미치는 영향의 크기다. 치명적·주요·보통·경미·단순으로 나누며, 얼마나 빨리 고칠지인 우선순위와는 별개다.",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "defect-management"
+   ]
+  },
+  {
+   "id": "cause-effect-analysis",
+   "term": "특성 요인 분석",
+   "en": "Cause and Effect Analysis",
+   "def": "결함(결과)에 영향을 준 원인을 사람·방법·도구·환경 등으로 나눠 생선뼈 모양으로 정리하는 분석 기법이다(이시카와 다이어그램).",
+   "units": [
+    "dev-integration-test"
+   ],
+   "see": [
+    "defect-management"
+   ]
+  },
+  {
+   "id": "time-complexity",
+   "term": "시간 복잡도",
+   "aka": [
+    "빅오 표기"
+   ],
+   "en": "Time Complexity",
+   "def": "입력 크기 n이 커질 때 알고리즘의 실행 횟수가 늘어나는 정도다. 보통 빅오 표기로 최고차항만 남겨 나타낸다.",
+   "ex": "O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": []
+  },
+  {
+   "id": "stable-sort",
+   "term": "안정 정렬",
+   "en": "Stable Sort",
+   "def": "값이 같은 원소들의 정렬 전 상대 순서가 정렬 뒤에도 유지되는 정렬이다.",
+   "ex": "안정: 버블·삽입·병합·기수 / 불안정: 선택·셸·퀵·힙",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "quick-sort"
+   ]
+  },
+  {
+   "id": "quick-sort",
+   "term": "퀵 정렬",
+   "en": "Quick Sort",
+   "def": "피벗을 기준으로 작은 값과 큰 값으로 나눈 뒤 양쪽을 다시 정렬하는 분할 정복 정렬이다. 평균 O(n log n), 최악 O(n²)이며 불안정하다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "divide-and-conquer",
+    "stable-sort"
+   ]
+  },
+  {
+   "id": "binary-search",
+   "term": "이진 탐색",
+   "en": "Binary Search",
+   "def": "정렬된 자료에서 가운데 값과 비교해 탐색 범위를 절반씩 줄이는 탐색이다. O(log n)이며 n개에서 최대 ⌊log₂n⌋ + 1번 비교한다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "divide-and-conquer"
+   ]
+  },
+  {
+   "id": "hashing",
+   "term": "해싱",
+   "en": "Hashing",
+   "def": "해시 함수로 키에서 저장 주소를 바로 계산해 데이터를 넣고 찾는 방법이다. 평균 O(1)이며 충돌은 개방 주소법이나 체이닝으로 해결한다.",
+   "ex": "해시 함수: 제산법, 제곱법, 폴딩법, 기수 변환법, 숫자 분석법",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": []
+  },
+  {
+   "id": "divide-and-conquer",
+   "term": "분할 정복",
+   "en": "Divide and Conquer",
+   "def": "문제를 같은 꼴의 작은 문제로 나눠 풀고 그 답을 합쳐 전체 답을 구하는 설계 기법이다.",
+   "ex": "병합 정렬, 퀵 정렬, 이진 탐색",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "dynamic-programming"
+   ]
+  },
+  {
+   "id": "dynamic-programming",
+   "term": "동적 계획법",
+   "en": "Dynamic Programming",
+   "def": "겹치는 작은 부분 문제의 답을 저장해 두고 재사용해 전체 문제를 푸는 설계 기법이다.",
+   "ex": "피보나치 수, 0-1 배낭 문제, 플로이드 최단 경로",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "divide-and-conquer",
+    "greedy-algorithm"
+   ]
+  },
+  {
+   "id": "greedy-algorithm",
+   "term": "탐욕 알고리즘",
+   "en": "Greedy Algorithm",
+   "def": "매 단계에서 그 순간 가장 좋아 보이는 선택을 하는 설계 기법이다. 빠르지만 항상 전체 최적해를 보장하지는 않는다.",
+   "ex": "크루스칼·프림, 다익스트라, 거스름돈",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "dynamic-programming"
+   ]
+  },
+  {
+   "id": "static-analysis",
+   "term": "정적 분석",
+   "en": "Static Analysis",
+   "def": "프로그램을 실행하지 않고 소스 코드를 분석해 코딩 표준 위반, 복잡도, 잠재 결함을 찾는 것이다.",
+   "ex": "PMD, Checkstyle, cppcheck, SonarQube, ccm, cobertura",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "dynamic-analysis"
+   ]
+  },
+  {
+   "id": "dynamic-analysis",
+   "term": "동적 분석",
+   "en": "Dynamic Analysis",
+   "def": "프로그램을 실행하면서 메모리 누수, 스레드 결함처럼 실행 중에 드러나는 문제를 찾는 것이다.",
+   "ex": "Avalanche, Valgrind",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "static-analysis"
+   ]
+  },
+  {
+   "id": "clean-code",
+   "term": "클린 코드",
+   "en": "Clean Code",
+   "def": "누구나 쉽게 읽고 고치고 기능을 더할 수 있는 단순·명료한 코드다. 가독성, 단순성, 의존성 배제, 중복성 최소화, 추상화를 원칙으로 한다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "refactoring",
+    "spaghetti-code"
+   ]
+  },
+  {
+   "id": "spaghetti-code",
+   "term": "스파게티 코드",
+   "en": "Spaghetti Code",
+   "def": "무분별한 GOTO 등으로 제어 흐름이 실타래처럼 얽혀 이해하고 고치기 어려운 코드다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "alien-code",
+    "clean-code"
+   ]
+  },
+  {
+   "id": "alien-code",
+   "term": "외계인 코드",
+   "en": "Alien Code",
+   "def": "아주 오래되었거나 작성자·문서가 없어 아무도 이해하지 못해 유지보수가 매우 어려운 코드다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "spaghetti-code"
+   ]
+  },
+  {
+   "id": "refactoring",
+   "term": "리팩토링",
+   "en": "Refactoring",
+   "def": "외부에서 보이는 기능은 바꾸지 않고 코드의 내부 구조를 개선하는 것이다. 코드 스멜(중복 코드, 긴 메서드 등)이 리팩토링이 필요하다는 신호다.",
+   "units": [
+    "dev-algorithm"
+   ],
+   "see": [
+    "clean-code"
+   ]
+  },
+  {
+   "id": "json",
+   "term": "JSON",
+   "en": "JavaScript Object Notation",
+   "def": "속성-값 쌍과 배열로 데이터를 표현하는 가벼운 텍스트 형식이다. 웹 API와 AJAX 통신에서 가장 많이 쓴다.",
+   "ex": "{\"id\": 7, \"name\": \"김하늘\"}",
+   "units": [
+    "dev-interface-design",
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ajax"
+   ]
+  },
+  {
+   "id": "ajax",
+   "term": "AJAX",
+   "en": "Asynchronous JavaScript and XML",
+   "def": "자바스크립트로 서버와 비동기 통신해, 페이지 전체를 새로 고치지 않고 필요한 부분만 바꾸는 기법이다.",
+   "units": [
+    "dev-interface-design",
+    "dev-interface-impl"
+   ],
+   "see": [
+    "json"
+   ]
+  },
+  {
+   "id": "interface-spec",
+   "term": "인터페이스 명세서",
+   "en": "Interface Specification",
+   "def": "인터페이스 정의서에 있는 인터페이스 ID마다 송수신 데이터 항목의 타입·길이·필수 여부, 매핑, 오류 처리 방법을 상세히 적은 문서다.",
+   "units": [
+    "dev-interface-design",
+    "dev-interface-impl"
+   ],
+   "see": [
+    "interface-definition"
+   ]
+  },
+  {
+   "id": "ipsec",
+   "term": "IPSec",
+   "aka": [
+    "IP Security"
+   ],
+   "en": "IP Security",
+   "def": "IP 계층에서 패킷을 암호화하고 인증하는 보안 프로토콜이다. AH(인증)와 ESP(암호화)를 쓰며 전송 모드와 터널 모드가 있다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ssl-tls"
+   ]
+  },
+  {
+   "id": "ssl-tls",
+   "term": "SSL/TLS",
+   "aka": [
+    "TLS"
+   ],
+   "en": "Secure Sockets Layer / Transport Layer Security",
+   "def": "전송 계층 위에서 클라이언트와 서버 사이 세션을 암호화하는 보안 프로토콜이다. HTTPS의 바탕이 된다. SSL을 개선한 것이 TLS다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ipsec",
+    "s-http"
+   ]
+  },
+  {
+   "id": "s-http",
+   "term": "S-HTTP",
+   "aka": [
+    "Secure HTTP"
+   ],
+   "en": "Secure HTTP",
+   "def": "HTTP 메시지 하나하나를 암호화해 웹에서 클라이언트와 서버 사이의 메시지를 보호하는 프로토콜이다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ssl-tls"
+   ]
+  },
+  {
+   "id": "interface-integration-test",
+   "term": "연계 테스트",
+   "en": "Interface Integration Test",
+   "def": "송신 시스템에서 수신 시스템까지 데이터가 설계대로 정확히 전달·반영되는지 확인하는 테스트다. 단위 연계 테스트 후 통합 연계 테스트를 한다.",
+   "ex": "케이스 작성 → 환경 구축 → 수행 → 결과 검증",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": []
+  },
+  {
+   "id": "xunit",
+   "term": "xUnit",
+   "en": "xUnit",
+   "def": "JUnit(Java), CppUnit(C++), NUnit(.NET)처럼 여러 언어용 단위 테스트 프레임워크를 묶어 부르는 이름이다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "staf",
+    "fitnesse"
+   ]
+  },
+  {
+   "id": "staf",
+   "term": "STAF",
+   "en": "Software Testing Automation Framework",
+   "def": "서비스 호출 기반의 테스트 자동화 프레임워크다. 분산 환경의 각 테스트 대상에 데몬을 두어 크로스 플랫폼 테스트를 자동화한다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ntaf"
+   ]
+  },
+  {
+   "id": "fitnesse",
+   "term": "FitNesse",
+   "en": "FitNesse",
+   "def": "웹 기반 위키에 표 형태로 테스트 케이스를 작성·실행하고 결과를 확인하는 테스트 프레임워크다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "ntaf"
+   ]
+  },
+  {
+   "id": "ntaf",
+   "term": "NTAF",
+   "en": "NHN Test Automation Framework",
+   "def": "STAF와 FitNesse를 통합한 네이버(NHN)의 테스트 자동화 프레임워크다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "staf",
+    "fitnesse"
+   ]
+  },
+  {
+   "id": "selenium",
+   "term": "Selenium",
+   "en": "Selenium",
+   "def": "다양한 브라우저를 지원하는 웹 애플리케이션 테스트 프레임워크다. 브라우저 조작을 기록해 스크립트 언어를 몰라도 기능 테스트를 만들 수 있다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "watir"
+   ]
+  },
+  {
+   "id": "watir",
+   "term": "Watir",
+   "en": "Web Application Testing in Ruby",
+   "def": "Ruby 기반의 웹 애플리케이션 테스트 프레임워크로, 실제 브라우저를 제어해 테스트한다.",
+   "units": [
+    "dev-interface-impl"
+   ],
+   "see": [
+    "selenium"
+   ]
+  },
+  {
+   "id": "interface-definition",
+   "term": "인터페이스 정의서",
+   "en": "Interface Definition",
+   "def": "시스템 사이 인터페이스 전체 목록을 정리한 설계 문서다. 인터페이스 ID·이름, 송신·수신 시스템, 연계 방식, 처리 형태, 주기, 데이터 형식을 적는다.",
+   "units": [
+    "dev-interface-design",
+    "dev-interface-impl"
+   ],
+   "see": [
+    "interface-spec"
+   ]
+  }
+ ]
+}
