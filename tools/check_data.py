@@ -234,6 +234,10 @@ def check_hanja(where, t):
     if not hj or not chars:
         err(f"{where}: hanja와 chars는 함께 써야 함")
         return
+    if not t.get("gloss"):
+        err(f"{where}: 한자 풀이에 gloss(글자로 풀면)가 없음")
+    if len(chars) != len({p[0] for p in chars if isinstance(p, list) and p}):
+        err(f"{where}: chars에 같은 한자가 두 번")
     term = t.get("term", "")
     if len(hj) != len(term):
         err(f"{where}: hanja '{hj}'와 term '{term}'의 글자 수가 다름 (한자가 아닌 부분은 term 그대로)")
@@ -244,6 +248,8 @@ def check_hanja(where, t):
             err(f"{where}: chars는 [\"漢\", \"한수 한\"] 꼴: {pair}")
             continue
         h, hun = pair
+        if "\uf900" <= h <= "\ufaff":
+            err(f"{where}: {h}는 호환용 한자(U+{ord(h):04X}): 통합 한자로 바꿀 것")
         parts = hun.split()
         if len(parts) < 2 or len(parts[-1]) != 1:
             err(f"{where}: 훈음은 '뜻 음' 꼴 (예: '곧을 직'): {h} {hun}")

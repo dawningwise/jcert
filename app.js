@@ -515,11 +515,11 @@ async function vTerms(subject) {
   const groups = units.map(u => ({ title: u.title, ts: g.list.filter(t => t.units?.includes(u.id) && !seen.has(t.id) && seen.add(t.id)) }));
   const rest = g.list.filter(t => !seen.has(t.id));
   if (rest.length) groups.push({ title: '그 밖의 용어', ts: rest });
-  const item = t => `<li data-s="${esc([t.term, ...(t.aka || []), t.en || '', t.def].join(' ').toLowerCase())}"><button type="button" class="titem" data-g="${g.key}" data-term="${esc(t.id)}"><b>${esc(t.term)}${t.en ? ` <small class="ens" lang="en">${esc(t.en)}</small>` : ''}</b><span>${esc(t.def)}</span></button></li>`;
+  const item = t => `<li data-s="${esc([t.term, ...(t.aka || []), t.en || '', t.hanja || '', t.def].join(' ').toLowerCase())}"><button type="button" class="titem" data-g="${g.key}" data-term="${esc(t.id)}"><b>${esc(t.term)}${t.hanja ? ` <small class="hjs" lang="ko">${esc(t.hanja)}</small>` : ''}${t.en ? ` <small class="ens" lang="en">${esc(t.en)}</small>` : ''}</b><span>${esc(t.def)}</span></button></li>`;
   return `<a class="back" href="#study-${esc(g.subject)}">← ${esc(subj(g.subject).short)} 단원 목록</a>
   <h1>용어 사전</h1>
   <nav class="chips">${has.map(x => `<a href="#terms-${esc(x.subject)}" class="${x === g ? 'on' : ''}">${esc(subj(x.subject).short)}</a>`).join('')}</nav>
-  <input id="termq" type="search" placeholder="${esc(subj(g.subject).short)} 용어 ${g.list.length}개에서 찾기 (한글·영어)" aria-label="용어 찾기" autocomplete="off">
+  <input id="termq" type="search" placeholder="${esc(subj(g.subject).short)} 용어 ${g.list.length}개에서 찾기 (한글·영어·한자)" aria-label="용어 찾기" autocomplete="off">
   ${groups.filter(x => x.ts.length).map(x => `<section class="tgroup"><h3>${esc(x.title)}</h3><ul class="tlist">${x.ts.map(item).join('')}</ul></section>`).join('')}
   <div class="empty" id="termnone" hidden>찾는 용어가 없어요.</div>`;
 }
