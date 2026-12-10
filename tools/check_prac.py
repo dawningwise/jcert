@@ -45,9 +45,13 @@ def run(lang, src):
             r = subprocess.run(["javac", "-encoding", "UTF-8", str(p)], capture_output=True, text=True)
             if r.returncode:
                 return None, "javac: " + r.stderr.strip()[:400]
-            # main이 있는 클래스 찾기
-            mains = re.findall(r"class\s+(\w+)[^{]*\{(?:(?!\bclass\b).)*?static\s+void\s+main", src, re.S)
-            main = mains[0] if mains else name
+            # main이 있는 클래스 찾기: 컴파일된 클래스를 javap로 직접 본다(중첩 클래스가 main 앞에 있어도 맞게)
+            main = name
+            for c in sorted(Path(d).glob("*.class"), key=lambda c: (c.stem != name, "$" in c.stem, c.stem)):
+                jp = subprocess.run(["javap", "-cp", d, c.stem], capture_output=True, text=True)
+                if "public static void main(java.lang.String[])" in jp.stdout:
+                    main = c.stem
+                    break
             r = subprocess.run(["java", "-cp", d, main], capture_output=True, text=True, timeout=20)
             if r.returncode:
                 return r.stdout, "java: " + r.stderr.strip()[:400]

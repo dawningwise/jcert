@@ -705,6 +705,179 @@
     "1\nla\n10"
    ],
    "explain": "p는 r[0], p + 1은 r[1]을 가리킨다. 과목별 비교: 60 > 70 거짓, 95 > 85 참, 80 > 90 거짓 → 1.\n*(p->name + 1)은 \"alpha\"의 1번 글자 l, (p + 1)->name[3]은 \"beta\"의 3번 글자 a → la.\n(*(p + 1)).sc[2] = 80, p[0].sc[0] = 70 → 10. p->, (*p)., p[0].은 모두 같은 구조체의 멤버 접근이다."
+  },
+  {
+   "id": "q36",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char *w[4] = {\"java\", \"python\", \"kotlin\", \"swift\"};\n    char **pp = w;\n    printf(\"%s\\n\", *++pp);\n    printf(\"%c%c\\n\", **pp, *(*(pp + 1) + 2));\n    printf(\"%s %c\\n\", *pp + 3, pp[2][1]);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "python\npt\nhon w"
+   ],
+   "explain": "pp는 문자열 포인터 배열 w를 가리키는 이중 포인터다.\n*++pp: pp를 먼저 w + 1로 옮긴 뒤 역참조 → \"python\".\n**pp = \"python\"의 첫 글자 p. *(pp + 1)은 \"kotlin\", 거기서 + 2 칸의 글자 t.\n*pp + 3 = \"python\"의 3번 칸부터 → \"hon\". pp[2]는 지금 pp 기준 두 칸 뒤 \"swift\", [1]은 w.\npp가 이미 한 칸 옮겨졌으므로 pp[2]를 \"kotlin\"으로 보면 틀린다."
+  },
+  {
+   "id": "q37",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\nint mul(int a, int b) { return a * b; }\n\nint main(void) {\n    int (*op[3])(int, int) = {add, sub, mul};\n    int code[4] = {2, 0, 1, 2};\n    int i, r = 1;\n    for (i = 0; i < 4; i++) r = op[code[i]](r, i + 2);\n    printf(\"%d\\n\", r);\n    printf(\"%d\\n\", op[1](op[0](3, 4), op[2](2, 3)));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "5\n1"
+   ],
+   "explain": "op는 함수 포인터 3개짜리 배열이다. op[code[i]](r, i + 2)로 고른 함수를 호출한다.\ni=0: mul(1, 2) = 2\ni=1: add(2, 3) = 5\ni=2: sub(5, 4) = 1\ni=3: mul(1, 5) = 5\n둘째 줄: sub(add(3, 4), mul(2, 3)) = sub(7, 6) = 1.\n선언 int (*op[3])(int, int)는 \"함수 포인터의 배열\"이다. 괄호 위치를 외워 둔다."
+  },
+  {
+   "id": "q38",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint dbl(int x) { return x * 2; }\nint neg(int x) { return -x; }\n\nvoid apply(int *a, int n, int (*f)(int)) {\n    int i;\n    for (i = 0; i < n; i++) a[i] = f(a[i]);\n    n = 0;\n}\n\nint main(void) {\n    int a[4] = {1, 2, 3, 4};\n    int n = 4;\n    apply(a, n, dbl);\n    apply(a + 2, n - 2, neg);\n    printf(\"%d %d %d %d %d\\n\", a[0], a[1], a[2], a[3], n);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 4 -6 -8 4"
+   ],
+   "explain": "배열 이름은 첫 원소의 주소로 넘어가므로 함수 안에서 a[i]를 바꾸면 원래 배열이 바뀐다. 반면 n은 값이 복사되어 넘어가므로 함수 안의 n = 0은 main의 n과 상관없다.\napply(a, 4, dbl): {2, 4, 6, 8}.\napply(a + 2, 2, neg): a[2]부터 두 칸만 → {2, 4, -6, -8}.\nmain의 n은 그대로 4.\na + 2를 넘기면 함수 안의 a[0]이 main의 a[2]라는 점이 핵심이다."
+  },
+  {
+   "id": "q39",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid f(int n) {\n    if (n <= 0) return;\n    f(n - 1);\n    printf(\"%d\", n);\n    f(n - 2);\n}\n\nint main(void) {\n    f(4);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "1231412"
+   ],
+   "explain": "f(n)은 f(n - 1)을 다 찍고, n을 찍고, f(n - 2)를 찍는다. 작은 것부터 출력 문자열을 구해 올라간다.\nf(0), f(-1) = \"\" (아무것도 안 찍음)\nf(1) = f(0) + \"1\" + f(-1) = \"1\"\nf(2) = f(1) + \"2\" + f(0) = \"12\"\nf(3) = f(2) + \"3\" + f(1) = \"1231\"\nf(4) = f(3) + \"4\" + f(2) = \"1231412\"\n재귀 호출이 두 번인 문제는 위에서 내려가며 추적하기보다 이렇게 작은 n부터 표를 만드는 편이 빠르고 안전하다."
+  },
+  {
+   "id": "q40",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint total = 0;\n\nint step(int *p) {\n    static int total = 10;\n    total += *p;\n    *p += 1;\n    return total;\n}\n\nint main(void) {\n    int x = 1, i, r = 0;\n    for (i = 0; i < 3; i++) {\n        r = step(&x);\n        total += r;\n    }\n    printf(\"%d %d %d\\n\", x, r, total);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "4 16 40"
+   ],
+   "explain": "step 안의 static int total은 전역 total을 가리는 별개의 변수다. 처음 한 번만 10으로 초기화되고 값이 유지된다. main의 total += r은 전역 total이다.\ni=0: static 10 + 1 = 11, x = 2, r = 11, 전역 11\ni=1: 11 + 2 = 13, x = 3, r = 13, 전역 24\ni=2: 13 + 3 = 16, x = 4, r = 16, 전역 40\n*p += 1로 main의 x가 직접 바뀐다.\nstatic이 호출마다 10으로 돌아간다고 보거나, 두 total을 같은 변수로 보면 틀린다."
+  },
+  {
+   "id": "q41",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\ntypedef struct {\n    int x;\n    int y;\n} Point;\n\ntypedef struct {\n    char name[8];\n    Point lt;\n    Point rb;\n} Rect;\n\nint area(const Rect *r) {\n    return (r->rb.x - r->lt.x) * (r->rb.y - r->lt.y);\n}\n\nint main(void) {\n    Rect a = {\"box\", {1, 2}, {5, 7}};\n    Rect b = a;\n    Point *p = &b.rb;\n    p->x += 3;\n    b.name[0] = 'f';\n    printf(\"%s %d\\n\", a.name, area(&a));\n    printf(\"%s %d\\n\", b.name, area(&b));\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "box 20\nfox 35"
+   ],
+   "explain": "typedef로 구조체에 Point, Rect라는 새 이름을 붙였다. 구조체 안에 구조체를 넣으면 b.rb.x처럼 .을 이어 쓴다.\nb = a는 구조체 전체를 복사한다. 안의 char 배열 name도 통째로 복사되므로 b를 바꿔도 a는 그대로다.\np = &b.rb, p->x += 3 → b.rb.x = 8.\narea(&a) = (5 - 1) × (7 - 2) = 20\narea(&b) = (8 - 1) × (7 - 2) = 35, b.name은 \"fox\".\n함수에는 주소를 넘겼으므로 r->rb.x처럼 ->와 .을 섞어 쓴다."
+  },
+  {
+   "id": "q42",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct node {\n    int v;\n    struct node *next;\n};\n\nint main(void) {\n    struct node *head = NULL, *p, *t;\n    int i;\n    for (i = 1; i <= 4; i++) {\n        p = (struct node *)malloc(sizeof(struct node));\n        if (p == NULL) return 1;\n        p->v = i * i;\n        p->next = head;\n        head = p;\n    }\n    head->next->v += head->v;\n    for (p = head; p != NULL; p = p->next) printf(\"%d \", p->v);\n    printf(\"\\n\");\n    while (head != NULL) {\n        t = head;\n        head = head->next;\n        free(t);\n    }\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "16 25 4 1 "
+   ],
+   "explain": "malloc으로 노드를 만들 때마다 맨 앞(head)에 붙이므로 넣은 순서의 반대로 이어진다.\n1, 4, 9, 16 순서로 넣으면 head → 16 → 9 → 4 → 1.\nhead->next->v += head->v: 두 번째 노드 9에 16을 더해 25.\n출력: 16 25 4 1 (뒤 공백은 채점에서 무시).\n끝의 while은 노드를 하나씩 free로 돌려준다. 다음 주소를 t에 남기기 전에 free하면 안 된다."
+  },
+  {
+   "id": "q43",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"pointer\";\n    char *l = s, *r = s;\n    char t;\n    while (*r) r++;\n    printf(\"%d\\n\", (int)(r - l));\n    r--;\n    while (l < r) {\n        t = *l;\n        *l++ = *r;\n        *r-- = t;\n    }\n    printf(\"%s %c\\n\", s, *l);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "7\nretniop n"
+   ],
+   "explain": "r을 '\\0' 자리까지 옮기면 r - l이 글자 수 7이다(포인터끼리 빼면 칸 수).\nr--로 마지막 글자로 돌아와 양 끝을 맞바꾸며 가운데로 모인다.\n*l++ = *r: *r 값을 *l에 넣고 l을 한 칸 옮긴다(후위 증가는 대입이 끝난 뒤 효과).\n(l, r) = (0,6) (1,5) (2,4)에서 바꾸고 (3,3)에서 멈춘다. \"pointer\" → \"retniop\".\n멈췄을 때 l은 3번 칸의 'n'을 가리킨다."
+  },
+  {
+   "id": "q44",
+   "type": "write",
+   "q": "다음은 포인터로 문자열의 길이를 구하는 C 프로그램이다. 실행 결과가 5 0이 되도록 빈칸 ①, ②에 알맞은 식을 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint my_len(const char *s) {\n    const char *p = s;\n    while (( ① ) != '\\0') p++;\n    return ( ② );\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", my_len(\"jcert\"), my_len(\"\"));   // 출력: 5 0\n    return 0;\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "*p",
+      "p[0]"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "p - s",
+      "p-s",
+      "(int)(p - s)",
+      "(int)(p-s)"
+     ]
+    }
+   ],
+   "explain": "① p가 가리키는 글자가 '\\0'이 아닌 동안 p를 옮긴다. 글자를 보려면 역참조 *p를 쓴다. p만 쓰면 주소를 '\\0'(0)과 비교하게 되어 NULL 검사가 된다.\n② 반복이 끝나면 p는 '\\0' 자리에 있다. 같은 배열을 가리키는 포인터끼리 빼면 사이 칸 수가 나오므로 p - s가 길이다.\n\"jcert\": p가 5칸 이동 → 5. 빈 문자열 \"\"은 처음부터 '\\0'이라 0.\ns - p로 쓰면 음수가 된다."
+  },
+  {
+   "id": "q45",
+   "type": "write",
+   "q": "다음은 정수 5개를 담을 메모리를 실행 중에 할당해 쓰고 돌려주는 C 프로그램이다. 실행 결과가 45가 되도록 빈칸 ①~③에 알맞은 함수 이름이나 식을 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 5, i, sum = 0;\n    int *p = (int *)( ① )(n * ( ② ));\n    if (p == NULL) return 1;\n    for (i = 0; i < n; i++) p[i] = (i + 1) * 3;\n    for (i = 0; i < n; i++) sum += *(p + i);\n    printf(\"%d\\n\", sum);   // 출력: 45\n    ( ③ )(p);\n    return 0;\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "malloc"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "sizeof(int)",
+      "sizeof(*p)",
+      "sizeof *p",
+      "sizeof(p[0])"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "free"
+     ]
+    }
+   ],
+   "explain": "① malloc(바이트 수)는 힙(heap)에 메모리를 잡고 시작 주소를 돌려준다(실패하면 NULL). 반환형이 void *라서 (int *)로 바꿔 받는다.\n② 정수 n개의 바이트 수는 n * sizeof(int). int 크기를 4로 외워 쓰지 말고 sizeof로 구한다.\n③ 다 쓴 동적 메모리는 free(p)로 돌려준다. 돌려주지 않으면 메모리 누수가 생긴다.\n합: 3 + 6 + 9 + 12 + 15 = 45. p[i]와 *(p + i)는 같은 뜻이다.\ncalloc은 calloc(개수, 크기)처럼 인자가 두 개라 여기에 맞지 않는다."
   }
  ]
 }

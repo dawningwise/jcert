@@ -735,6 +735,179 @@
     "1024 5\n243 4"
    ],
    "explain": "pow(b, e)는 e를 반으로 줄여 가며 호출한다. pow(2, 10): e = 10 → 5 → 2 → 1 → 0으로 5번 호출. 돌아오며 1 → 1×1×2 = 2 → 2×2 = 4 → 4×4×2 = 32 → 32×32 = 1024. pow(3, 5): e = 5 → 2 → 1 → 0으로 4번, 1 → 3 → 9 → 9×9×3 = 243. static 변수 calls는 호출마다 1씩 쌓이고, 두 번째 계산 전에 0으로 되돌렸다."
+  },
+  {
+   "id": "q36",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int a = 0, b = 0, c = 0;\n        if (a++ > 0 && b++ > 0) {\n            c += 1;\n        }\n        if (a++ > 0 || b++ > 0) {\n            c += 10;\n        }\n        if (a++ > 5 & b++ > 5) {\n            c += 100;\n        }\n        System.out.println(a + \" \" + b + \" \" + c);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 1 10"
+   ],
+   "explain": "**단락 평가**(short-circuit): &&는 왼쪽이 false면, ||는 왼쪽이 true면 오른쪽을 아예 계산하지 않는다. 첫 if: a++ > 0은 0 > 0으로 false(a=1)라 b++는 실행되지 않는다. 둘째 if: 1 > 0이 true(a=2)라 ||의 오른쪽 b++를 건너뛰고 c=10. 셋째 if의 &는 비트(논리) 연산자라 단락 평가를 하지 않으므로 2 > 5가 false(a=3)여도 b++가 실행되어 b=1. 후위 증가는 비교에 옛값을 쓰고 나서 1을 더한다는 점도 함께 본다."
+  },
+  {
+   "id": "q37",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int cnt = 0;\n        outer:\n        for (int i = 1; i <= 3; i++) {\n            for (int j = 1; j <= 3; j++) {\n                if (j == 2) {\n                    continue outer;\n                }\n                if (i == 3) {\n                    break outer;\n                }\n                System.out.print(i * 10 + j + \" \");\n                cnt++;\n            }\n        }\n        System.out.println();\n        System.out.println(cnt);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "11 21\n2"
+   ],
+   "explain": "레이블(outer:)을 붙인 continue outer는 안쪽 반복을 끝내고 **바깥 for의 다음 회차**(i++)로 간다. break outer는 바깥 for까지 한꺼번에 빠져나온다. i=1: j=1에서 11 출력, j=2에서 continue outer. i=2: 21 출력 후 같은 방식으로 넘어감. i=3: j=1에서 j==2 검사는 거짓, i==3이 참이라 break outer로 종료. 출력은 2번이다. 레이블 없는 continue였다면 j=3까지 계속 돌았다는 차이를 구분한다."
+  },
+  {
+   "id": "q38",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int x = 10;\n        x += 2.9;\n        x *= 2 + 3;\n        char c = 'a';\n        c += 2;\n        short s = 10;\n        s -= 3.5;\n        System.out.println(x + \" \" + c + \" \" + s);\n        System.out.println(true ? 1 : 2.0);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "60 c 6\n1.0"
+   ],
+   "explain": "복합 대입 연산자(+=, -=, *=)는 계산 결과를 **왼쪽 변수의 타입으로 자동 형 변환**한다. x += 2.9는 (int)(12.9) = 12(소수점 버림). x *= 2 + 3은 오른쪽을 먼저 계산해 x = x * 5 = 60이다(x * 2 + 3이 아님). c += 2는 'a'에서 두 칸 뒤 'c', s -= 3.5는 (short)(6.5) = 6. 일반 대입 int x = x + 2.9;였다면 컴파일 오류다. 조건 연산자는 두 결과의 타입을 맞추므로 int 1과 double 2.0 가운데 double로 올라가 1.0이 출력된다."
+  },
+  {
+   "id": "q39",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String a = \"apple\", b = \"apply\", c = \"app\";\n        System.out.println(a.compareTo(b) + \" \" + a.compareTo(c) + \" \" + c.compareTo(a));\n        System.out.println(\"Java\".compareToIgnoreCase(\"JAVA\") + \" \" + \"B\".compareTo(\"a\"));\n        String s = \"banana\";\n        System.out.println(s.lastIndexOf(\"an\") + \" \" + s.indexOf('n', 3) + \" \" + s.startsWith(\"ban\"));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "-20 2 -2\n0 -31\n3 4 true"
+   ],
+   "explain": "compareTo는 앞에서부터 글자를 비교해 **처음 다른 글자의 코드 차이**를 돌려준다. apple과 apply는 다섯째 글자 'e'(101) - 'y'(121) = -20. 한쪽이 다른 쪽의 앞부분이면 **길이 차이**를 돌려준다: apple - app = 5 - 3 = 2, 반대는 -2. compareToIgnoreCase는 대소문자를 무시해 0. 'B'(66) - 'a'(97) = -31로 대문자가 소문자보다 앞선다. lastIndexOf(\"an\")은 뒤에서 찾은 위치 3, indexOf('n', 3)은 3번 위치부터 찾아 4. 같으면 0, 앞서면 음수라는 부호만 묻는 경우도 많지만 실기에서는 정확한 값을 써야 한다."
+  },
+  {
+   "id": "q40",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int i = 10, a = 0, b = 0;\n        while (i < 10) {\n            a++;\n            i++;\n        }\n        do {\n            b++;\n            i++;\n        } while (i < 10);\n        int n = 1234, rev = 0;\n        do {\n            rev = rev * 10 + n % 10;\n            n /= 10;\n        } while (n > 0);\n        System.out.println(a + \" \" + b + \" \" + i + \" \" + rev);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "0 1 11 4321"
+   ],
+   "explain": "while은 조건을 먼저 검사하므로 i < 10이 처음부터 거짓이면 한 번도 돌지 않는다(a=0). do-while은 본문을 **먼저 한 번 실행한 뒤** 조건을 보므로 조건이 거짓이어도 1번은 돈다(b=1, i=11). 아래 do-while은 n % 10으로 끝자리를 떼어 rev 뒤에 붙이고 n /= 10으로 자리를 줄인다: 4 → 43 → 432 → 4321. do-while 끝의 세미콜론(;)을 빠뜨리는 것도 빈칸 문제의 단골이다."
+  },
+  {
+   "id": "q41",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {5, 3, 8, 1, 4};\n        int swaps = 0;\n        for (int i = 0; i < a.length - 1; i++) {\n            int min = i;\n            for (int j = i + 1; j < a.length; j++) {\n                if (a[j] < a[min]) {\n                    min = j;\n                }\n            }\n            if (min != i) {\n                int t = a[i];\n                a[i] = a[min];\n                a[min] = t;\n                swaps++;\n            }\n            if (i == 1) {\n                for (int v : a) {\n                    System.out.print(v + \" \");\n                }\n                System.out.println();\n            }\n        }\n        System.out.println(swaps);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "1 3 8 5 4\n2"
+   ],
+   "explain": "**선택 정렬**: 회차마다 남은 구간에서 가장 작은 값의 위치(min)를 찾아 i번 자리와 바꾼다. i=0: 최솟값 1(3번 위치)과 5를 바꿔 [1, 3, 8, 5, 4], 교환 1회. i=1: 남은 3, 8, 5, 4 중 최솟값 3이 이미 제자리라 교환 없음 → 이때 배열을 출력. i=2: 8, 5, 4 중 4와 8을 바꿔 [1, 3, 4, 5, 8], 교환 2회. i=3: 5가 제자리. 교환 횟수는 min != i일 때만 센다는 점, 출력 시점이 i == 1 회차가 끝난 뒤라는 점을 놓치지 않는다."
+  },
+  {
+   "id": "q42",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int[] memo = new int[20];\n    static int calls = 0;\n\n    static int fib(int n) {\n        calls++;\n        if (n <= 1) {\n            return n;\n        }\n        if (memo[n] != 0) {\n            return memo[n];\n        }\n        return memo[n] = fib(n - 1) + fib(n - 2);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(6) + \" \" + calls);\n        calls = 0;\n        System.out.println(fib(7) + \" \" + calls);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "8 11\n13 3"
+   ],
+   "explain": "재귀 + static 배열(메모이제이션) + static 카운터가 엮인 문제다. fib(6)은 fib(5) → fib(4) → fib(3) → fib(2) → fib(1), fib(0)으로 내려간 뒤(7번), 돌아오면서 fib(1)(fib(3) 안), fib(2)·fib(3)·fib(4)(memo에서 바로 반환)를 한 번씩 더 불러 모두 11번이다. 값은 0 1 1 2 3 5 8로 8. memo는 static이라 fib(7) 때도 남아 있어 fib(7) → fib(6)(memo), fib(5)(memo)만 불러 3번, 값은 8 + 5 = 13. return memo[n] = …은 대입한 값을 그대로 돌려준다. calls는 0으로 되돌렸지만 memo는 지우지 않았다는 점이 함정이다."
+  },
+  {
+   "id": "q43",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[][] p = new int[5][];\n        for (int i = 0; i < p.length; i++) {\n            p[i] = new int[i + 1];\n            p[i][0] = p[i][i] = 1;\n            for (int j = 1; j < i; j++) {\n                p[i][j] = p[i - 1][j - 1] + p[i - 1][j];\n            }\n        }\n        int sum = 0;\n        for (int[] r : p) {\n            sum += r[r.length / 2];\n        }\n        System.out.println(p[4][2] + \" \" + p[3].length + \" \" + sum);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "6 4 13"
+   ],
+   "explain": "new int[5][]는 행만 만들고 열은 비워 둔 **가변 길이(jagged) 2차원 배열**이다. i행을 길이 i+1로 만들고 양 끝을 1, 가운데를 윗줄 두 값의 합으로 채우면 파스칼 삼각형이 된다: [1], [1,1], [1,2,1], [1,3,3,1], [1,4,6,4,1]. p[4][2] = 6, p[3].length = 4. r[r.length / 2]는 정수 나눗셈이라 길이 1, 2, 3, 4, 5에서 위치 0, 1, 1, 2, 2 → 1 + 1 + 2 + 3 + 6 = 13. p[i][0] = p[i][i] = 1은 오른쪽부터 대입되는 연쇄 대입이다."
+  },
+  {
+   "id": "q44",
+   "type": "write",
+   "q": "다음은 두 수의 최대공약수와 최소공배수를 구하는 Java 프로그램이다. 실행 결과가 6 36이 되도록 빈칸 ①, ②, ③에 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static int gcd(int a, int b) {\n        while (b != 0) {\n            int r = a ( ① ) b;\n            a = b;\n            b = ( ② );\n        }\n        return a;\n    }\n\n    public static void main(String[] args) {\n        int x = 12, y = 18;\n        int g = gcd(x, y);\n        System.out.println(g + \" \" + x * y / ( ③ ));\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "%"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "r"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "g",
+      "gcd(x,y)"
+     ]
+    }
+   ],
+   "explain": "**유클리드 호제법**: 큰 수를 작은 수로 나눈 나머지로 바꿔 가다가 나머지가 0이 되면 그때의 a가 최대공약수다. (12, 18) → r = 12 % 18 = 12 → (18, 12) → r = 6 → (12, 6) → r = 0 → (6, 0)이라 6. 나머지는 %(나눗셈 /가 아님), b에는 방금 구한 나머지 r을 넣는다. 최소공배수 = 두 수의 곱 ÷ 최대공약수 = 216 / 6 = 36. a < b로 시작해도 첫 회차에서 자리가 저절로 바뀐다."
+  },
+  {
+   "id": "q45",
+   "type": "write",
+   "q": "다음은 문자열에 나온 알파벳 소문자의 개수를 세는 Java 프로그램이다. 실행 결과가 a3b1n2가 되도록 빈칸 ①, ②, ③에 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        String s = \"banana\";\n        int[] cnt = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            cnt[s.( ① )(i) ( ② ) 'a']++;\n        }\n        for (int i = 0; i < cnt.( ③ ); i++) {\n            if (cnt[i] > 0) {\n                System.out.print((char) ('a' + i) + \"\" + cnt[i]);\n            }\n        }\n        System.out.println();\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "charAt"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "-"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "length"
+     ]
+    }
+   ],
+   "explain": "문자열의 i번째 글자는 charAt(i)로 꺼낸다(C처럼 s[i]로 쓸 수 없다). char는 정수처럼 계산되므로 글자 - 'a'가 0~25 위치가 된다: 'b' - 'a' = 1, 'n' - 'a' = 13. 배열 길이는 **필드 length**(괄호 없음), 문자열 길이는 **메서드 length()**(괄호 있음)라 빈칸 ③에는 length만 쓴다. 출력할 때 (char)('a' + i)로 다시 글자로 바꾸고, + \"\"로 문자열 연결을 시작해야 글자와 숫자가 더해지지 않는다."
   }
  ]
 }

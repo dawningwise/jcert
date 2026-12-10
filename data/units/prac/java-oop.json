@@ -724,6 +724,194 @@
     "8\nzxwfalse"
    ],
    "explain": "제네릭 클래스 Box<T>는 객체를 만들 때 정한 타입이 T 자리에 들어간다. s.get()은 String이라 length() = 3, n.get()은 Integer 5라 3 + 5 = 8(숫자 덧셈). 리스트: [x, y] → add(0, \"z\")로 맨 앞에 끼워 [z, x, y] → set(2, \"w\")는 2번 원소를 **바꿔** [z, x, w]. String.join(\"\", list)는 구분자 없이 이어 zxw, y는 없어졌으므로 contains는 false."
+  },
+  {
+   "id": "q35",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class A {\n    String m(A x) {\n        return \"AA\";\n    }\n}\n\nclass B extends A {\n    String m(A x) {\n        return \"BA\";\n    }\n\n    String m(B x) {\n        return \"BB\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        A ab = new B();\n        B b = new B();\n        System.out.println(ab.m(b) + \" \" + b.m(ab) + \" \" + b.m(b) + \" \" + new A().m(b));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "BA BA BB AA"
+   ],
+   "explain": "오버로딩과 오버라이딩이 섞이면 두 단계로 나눠 본다. ① **어떤 시그니처를 부를지**(오버로딩)는 컴파일 때 참조 변수와 인자의 **선언 타입**으로 정한다. ② **누구의 메서드를 실행할지**(오버라이딩)는 실행 때 실제 객체로 정한다. ab.m(b): ab의 타입 A에는 m(A)만 있으므로 m(A)가 골라지고, 실제 객체가 B라 B가 재정의한 m(A) → BA. b.m(ab): 인자의 선언 타입이 A라 m(A) → BA. b.m(b): m(B)가 더 구체적이라 BB. new A().m(b): A 객체라 AA. ab.m(b)를 BB로 쓰는 실수가 가장 많다."
+  },
+  {
+   "id": "q36",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.HashSet;\n\nclass P {\n    int x, y;\n\n    P(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public String toString() {\n        return \"(\" + x + \",\" + y + \")\";\n    }\n}\n\nclass Q extends P {\n    Q(int x, int y) {\n        super(x, y);\n    }\n\n    public boolean equals(Object o) {\n        if (!(o instanceof Q)) {\n            return false;\n        }\n        Q q = (Q) o;\n        return x == q.x && y == q.y;\n    }\n\n    public int hashCode() {\n        return x * 31 + y;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<P> s1 = new HashSet<>();\n        s1.add(new P(1, 2));\n        s1.add(new P(1, 2));\n        HashSet<P> s2 = new HashSet<>();\n        s2.add(new Q(1, 2));\n        s2.add(new Q(1, 2));\n        System.out.println(s1.size() + \" \" + s2.size());\n        P p = new Q(3, 4);\n        System.out.println(p + \" \" + p.equals(new Q(3, 4)) + \" \" + (p == new Q(3, 4)));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 1\n(3,4) true false"
+   ],
+   "explain": "HashSet은 hashCode()와 equals()로 같은 원소인지 판단한다. P는 둘 다 재정의하지 않아 Object의 것(객체 주소 기준)을 쓰므로 값이 같아도 다른 원소 → 크기 2. Q는 둘 다 재정의해 x, y가 같으면 같은 원소 → 중복이 들어가지 않아 크기 1. 문자열 연결이나 println에서 객체는 **toString()이 자동 호출**되어 (3,4)로 찍힌다(Q가 P의 toString을 물려받음). equals는 재정의한 값 비교라 true, ==는 서로 다른 객체라 false. equals만 재정의하고 hashCode를 빠뜨리면 HashSet에서 중복이 생길 수 있다."
+  },
+  {
+   "id": "q37",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.LinkedList;\nimport java.util.Queue;\nimport java.util.Stack;\n\npublic class Main {\n    public static void main(String[] args) {\n        Stack<Integer> st = new Stack<>();\n        Queue<Integer> q = new LinkedList<>();\n        for (int i = 1; i <= 4; i++) {\n            st.push(i);\n            q.offer(i * 10);\n        }\n        st.pop();\n        q.poll();\n        st.push(9);\n        q.offer(50);\n        System.out.println(st.peek() + \" \" + st.size() + \" \" + q.peek() + \" \" + q.size());\n        int s = 0;\n        while (!st.isEmpty()) {\n            s = s * 10 + st.pop();\n        }\n        System.out.println(s + \" \" + q);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "9 4 20 4\n9321 [20, 30, 40, 50]"
+   ],
+   "explain": "**스택**(Stack)은 나중에 넣은 것이 먼저 나오고(LIFO), **큐**(Queue)는 먼저 넣은 것이 먼저 나온다(FIFO). 스택 [1, 2, 3, 4]에서 pop은 4를 빼고, push(9) 뒤 [1, 2, 3, 9]. 큐 [10, 20, 30, 40]에서 poll은 10을 빼고, offer(50) 뒤 [20, 30, 40, 50]. peek은 꺼내지 않고 맨 앞(스택은 꼭대기)만 본다. 스택을 모두 pop하면 9, 3, 2, 1 순서라 s = 9321. 큐를 출력하면 앞쪽부터 [20, 30, 40, 50] 꼴로 나온다. 메서드 짝: push/pop/peek(스택), offer/poll/peek(큐)."
+  },
+  {
+   "id": "q38",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Res implements AutoCloseable {\n    String name;\n\n    Res(String name) {\n        this.name = name;\n        System.out.print(\"open\" + name + \" \");\n    }\n\n    public void close() {\n        System.out.print(\"close\" + name + \" \");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        try (Res a = new Res(\"A\"); Res b = new Res(\"B\")) {\n            System.out.print(\"use \");\n            throw new IllegalStateException(\"x\");\n        } catch (IllegalStateException e) {\n            System.out.print(\"catch\" + e.getMessage() + \" \");\n        } finally {\n            System.out.println(\"fin\");\n        }\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "openA openB use closeB closeA catchx fin"
+   ],
+   "explain": "**try-with-resources**: try 옆 괄호에서 만든 자원(AutoCloseable 구현)은 try 블록이 끝나면 자동으로 close()된다. 순서는 ① 자원을 적은 순서대로 생성(A, B) ② 본문 실행 ③ 예외가 나도 **catch로 가기 전에** 만든 역순(B, A)으로 close ④ catch ⑤ finally. close가 catch보다 먼저라는 점, 닫는 순서가 거꾸로라는 점이 함정이다."
+  },
+  {
+   "id": "q39",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "interface Op {\n    int calc(int a, int b);\n}\n\npublic class Main {\n    static int apply(Op op, int a, int b) {\n        return op.calc(a, b) + 1;\n    }\n\n    public static void main(String[] args) {\n        Op add = (a, b) -> a + b;\n        Op max = (a, b) -> a > b ? a : b;\n        Op sub = new Op() {\n            public int calc(int a, int b) {\n                return a - b;\n            }\n        };\n        System.out.println(apply(add, 3, 4) + \" \" + apply(max, 3, 4) + \" \" + apply(sub, 3, 4));\n        System.out.println(add.calc(max.calc(2, 5), sub.calc(9, 6)));\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "8 5 0\n8"
+   ],
+   "explain": "추상 메서드가 하나뿐인 인터페이스(함수형 인터페이스)는 **람다식** (매개변수) -> 식 으로 구현할 수 있다. 이름 없이 그 자리에서 구현하는 new Op() { … }는 **익명 클래스**다. apply는 계산 결과에 1을 더한다: 3 + 4 + 1 = 8, max(3, 4) + 1 = 5, 3 - 4 + 1 = 0. 둘째 줄은 안쪽부터: max.calc(2, 5) = 5, sub.calc(9, 6) = 3, add.calc(5, 3) = 8(apply를 거치지 않으므로 1을 더하지 않음)."
+  },
+  {
+   "id": "q40",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "abstract class Report {\n    static int made = 0;\n\n    final String print() {\n        made++;\n        return header() + body() + footer();\n    }\n\n    String header() {\n        return \"[\";\n    }\n\n    abstract String body();\n\n    String footer() {\n        return \"]\";\n    }\n}\n\nclass Sales extends Report {\n    String body() {\n        return \"S\" + made;\n    }\n}\n\nclass Hr extends Sales {\n    String header() {\n        return \"<\" + super.header();\n    }\n\n    String body() {\n        return \"H\" + super.body();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Report[] rs = { new Sales(), new Hr(), new Sales() };\n        String out = \"\";\n        for (Report r : rs) {\n            out += r.print();\n        }\n        System.out.println(out);\n        System.out.println(Report.made);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "[S1]<[HS2][S3]\n3"
+   ],
+   "explain": "상위 클래스가 처리 순서(header → body → footer)를 final 메서드로 고정하고, 세부 단계만 하위 클래스가 재정의하는 **템플릿 메서드 패턴**이다. 첫 Sales: made = 1, [ + S1 + ] → [S1]. Hr: made = 2, header는 \"<\" + 상위의 \"[\" → <[, body는 \"H\" + Sales의 body \"S2\" → HS2, footer는 물려받은 ] → <[HS2]. 둘째 Sales: made = 3 → [S3]. made는 static이라 모든 객체가 하나를 같이 쓰고, print() 안에서 body()보다 먼저 1을 더한다. 추상 클래스 + 오버라이딩 + super + static이 함께 묻는 추적 문제다."
+  },
+  {
+   "id": "q41",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Parent {\n    static int cnt = 0;\n    int id;\n\n    Parent() {\n        cnt++;\n        id = cnt;\n    }\n}\n\nclass Child extends Parent {\n    int snap = cnt;\n\n    Child() {\n        cnt += 10;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Parent();\n        Child c = new Child();\n        Parent p = new Child();\n        System.out.println(c.id + \" \" + c.snap + \" \" + p.id);\n        System.out.println(Parent.cnt + \" \" + Child.cnt);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "2 2 13\n23 23"
+   ],
+   "explain": "객체 생성 순서: ① 상위 생성자(super()) ② 하위 클래스의 필드 초기화(snap = cnt) ③ 하위 생성자 본문. new Parent(): cnt = 1. new Child(): Parent() → cnt = 2, id = 2 → snap = 2 → cnt = 12. 둘째 new Child(): cnt = 13, id = 13 → snap = 13 → cnt = 23. static 필드는 상위·하위 클래스가 **하나를 같이 쓰므로** Parent.cnt와 Child.cnt는 같은 23이다. 필드 초기화가 생성자 본문(cnt += 10)보다 먼저라 snap이 12가 아니라 2라는 점이 함정이다."
+  },
+  {
+   "id": "q42",
+   "type": "write",
+   "q": "다음은 객체를 하나만 만들어 함께 쓰는 **싱글톤 패턴**의 Java 코드다. 외부에서 new로 객체를 만들 수 없게 하고, 실행 결과가 true 2가 되도록 빈칸 ①, ②, ③에 알맞은 키워드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "class Config {\n    private ( ① ) Config instance;\n    int hits = 0;\n\n    ( ② ) Config() {\n    }\n\n    static Config getInstance() {\n        if (instance == ( ③ )) {\n            instance = new Config();\n        }\n        instance.hits++;\n        return instance;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Config a = Config.getInstance();\n        Config b = Config.getInstance();\n        System.out.println((a == b) + \" \" + b.hits);\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "static"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "private"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "null"
+     ]
+    }
+   ],
+   "explain": "싱글톤의 세 요소: ① 유일한 객체를 담을 **static** 필드(static 메서드 getInstance 안에서 쓰려면 static이어야 한다), ② 외부에서 new를 못 하게 막는 **private** 생성자, ③ 아직 만든 적이 없으면(null) 그때 한 번만 만드는 static 메서드. 두 번 불러도 같은 객체라 a == b는 true, hits는 한 객체에서 두 번 늘어 2다. 생성자를 public으로 두면 new Config()로 여러 개를 만들 수 있어 싱글톤이 깨진다."
+  },
+  {
+   "id": "q43",
+   "type": "write",
+   "q": "다음은 점수가 높은 순서로 이름을 출력하는 Java 프로그램이다. 실행 결과가 Lee Park Kim이 되도록 빈칸 ①, ②, ③에 알맞은 인터페이스 또는 메서드 이름을 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.ArrayList;\nimport java.util.Collections;\n\nclass Score implements ( ① )<Score> {\n    String name;\n    int pt;\n\n    Score(String name, int pt) {\n        this.name = name;\n        this.pt = pt;\n    }\n\n    public int ( ② )(Score o) {\n        return o.pt - this.pt;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Score> list = new ArrayList<>();\n        list.add(new Score(\"Kim\", 70));\n        list.add(new Score(\"Lee\", 95));\n        list.add(new Score(\"Park\", 80));\n        Collections.( ③ )(list);\n        for (Score s : list) {\n            System.out.print(s.name + \" \");\n        }\n        System.out.println();\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "Comparable"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "compareTo"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "sort"
+     ]
+    }
+   ],
+   "explain": "객체에 **기본 정렬 기준**을 주려면 Comparable<T> 인터페이스를 구현하고 compareTo(T o)를 재정의한다. 음수를 돌려주면 this가 앞, 양수면 뒤로 간다. this.pt - o.pt면 오름차순, 여기처럼 o.pt - this.pt면 **내림차순**이라 95(Lee), 80(Park), 70(Kim) 순서다. 정렬은 Collections.sort(list)로 한다. 따로 기준을 넘기는 방식은 Comparator(compare 메서드)로, 이름이 비슷해 헷갈리기 쉽다."
+  },
+  {
+   "id": "q44",
+   "type": "write",
+   "q": "다음 Java 프로그램은 리스트를 돌면서 짝수를 지운다. 실행 결과가 [3, 9, 15]가 되도록 빈칸 ①, ②, ③에 알맞은 메서드 이름을 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "import java.util.ArrayList;\nimport java.util.Iterator;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> list = new ArrayList<>();\n        for (int i = 1; i <= 6; i++) {\n            list.add(i * 3);\n        }\n        Iterator<Integer> it = list.( ① )();\n        while (it.( ② )()) {\n            int v = it.( ③ )();\n            if (v % 2 == 0) {\n                it.remove();\n            }\n        }\n        System.out.println(list);\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "iterator"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "hasNext"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "next"
+     ]
+    }
+   ],
+   "explain": "Iterator(반복자)는 컬렉션의 iterator()로 얻고, hasNext()로 남은 원소가 있는지 보고, next()로 하나씩 꺼낸다. 리스트는 [3, 6, 9, 12, 15, 18]이고 짝수 6, 12, 18을 it.remove()로 지워 [3, 9, 15]가 된다. 향상된 for문 안에서 list.remove()로 지우면 ConcurrentModificationException이 날 수 있어 반복 중 삭제는 Iterator의 remove()를 쓴다. 클래스 이름 Iterator(대문자)와 메서드 iterator(소문자)를 구분해 쓴다."
   }
  ]
 }

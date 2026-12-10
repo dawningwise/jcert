@@ -813,6 +813,182 @@
     "a3b1c2d4A1\n10"
    ],
    "explain": "같은 글자가 이어지는 동안 cnt를 늘리고, 글자가 바뀌거나 끝(i == 길이)에 이르면 '글자 + 개수'를 붙인다(런 길이 부호화). i가 s.length()까지 도는 것은 마지막 묶음 A를 붙이기 위해서다. 대소문자가 다르면 다른 글자다. 결과 a3b1c2d4A1은 10글자다."
+  },
+  {
+   "id": "q36",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int sieve[51] = {0};\n    int cnt = 0;\n    for (int i = 2; i * i <= 50; i++) {\n        if (sieve[i] == 0) {\n            for (int j = i * i; j <= 50; j += i)\n                sieve[j] = 1;\n        }\n    }\n    for (int i = 2; i <= 50; i++) {\n        if (sieve[i] == 0) {\n            cnt++;\n            if (i > 30) printf(\"%d \", i);\n        }\n    }\n    printf(\"\\n%d\\n\", cnt);\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "31 37 41 43 47\n15"
+   ],
+   "explain": "**에라토스테네스의 체**다. 2부터 시작해 아직 지워지지 않은 수 i의 배수를 i*i부터 지운다(i*i보다 작은 배수는 더 작은 소수가 이미 지웠다). i는 i*i <= 50인 2~7까지만 돌면 충분하다. 끝까지 지워지지 않은(sieve 값이 0인) 수가 소수다. 2~50의 소수는 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47로 **15개**이고, 30보다 큰 것만 출력하므로 첫 줄은 31 37 41 43 47이다. 함정: 1은 반복을 2부터 시작해 세지 않는다. 바깥 조건 i * i <= 50을 i <= 50으로 착각해도 결과는 같지만, 안쪽이 j = i * i에서 시작한다는 점은 추적 때 놓치기 쉽다."
+  },
+  {
+   "id": "q37",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "from collections import deque\n\ng = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"],\n     \"D\": [], \"E\": [\"F\"], \"F\": []}\n\ndef bfs(start):\n    seen, q, order = {start}, deque([start]), []\n    while q:\n        v = q.popleft()\n        order.append(v)\n        for w in g[v]:\n            if w not in seen:\n                seen.add(w)\n                q.append(w)\n    return order\n\ndef dfs(v, seen=None):\n    if seen is None:\n        seen = []\n    seen.append(v)\n    for w in g[v]:\n        if w not in seen:\n            dfs(w, seen)\n    return seen\n\nprint(\" \".join(bfs(\"A\")))\nprint(\" \".join(dfs(\"A\")))"
+   },
+   "output": true,
+   "answer": [
+    "A B C D E F\nA B D E F C"
+   ],
+   "explain": "**BFS(너비 우선 탐색)** 는 큐를 써서 가까운 정점부터, **DFS(깊이 우선 탐색)** 는 재귀(스택)로 한 갈래를 끝까지 들어간다.\nBFS: 큐 [A] → A 꺼내고 B, C 넣음 → B 꺼내고 D, E 넣음 → C 꺼내고 F 넣음 → D, E(F는 이미 seen), F 순서로 꺼냄 → A B C D E F.\nDFS: A → B → D(막힘) → E → F(막힘) → B·A로 돌아와 C, C의 F는 이미 방문 → A B D E F C.\n함정: BFS는 정점을 **큐에 넣을 때** 방문 표시를 하므로 F가 두 번 들어가지 않는다. DFS에서 F를 C 다음이 아니라 E 아래에서 먼저 만난다는 점을 놓치기 쉽다."
+  },
+  {
+   "id": "q38",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int[] coins = {6, 4, 1};\n        int amount = 8;\n\n        int rest = amount, greedy = 0;\n        for (int c : coins) {\n            greedy += rest / c;\n            rest %= c;\n        }\n\n        int[] dp = new int[amount + 1];\n        for (int m = 1; m <= amount; m++) {\n            dp[m] = Integer.MAX_VALUE;\n            for (int c : coins)\n                if (c <= m && dp[m - c] + 1 < dp[m])\n                    dp[m] = dp[m - c] + 1;\n        }\n        System.out.println(greedy + \" \" + dp[amount]);\n        System.out.println(dp[5] + \" \" + dp[7]);\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2\n2 2"
+   ],
+   "explain": "같은 문제를 **탐욕(Greedy)** 과 **동적 계획법(DP, Dynamic Programming)** 으로 푼 비교다.\n탐욕: 큰 동전부터 최대한 쓴다. 8 → 6 한 개(나머지 2) → 4는 0개 → 1 두 개 = **3개**.\nDP: dp[m] = 금액 m을 만드는 최소 동전 수 = min(dp[m - c] + 1). dp[1]=1, dp[2]=2, dp[3]=3, dp[4]=1, dp[5]=2(4+1), dp[6]=1, dp[7]=2(6+1), dp[8]=min(dp[2]+1, dp[4]+1, dp[7]+1)=**2**(4+4).\n그래서 첫 줄은 3 2, 둘째 줄은 dp[5], dp[7]인 2 2다. 탐욕법은 동전 단위가 서로 배수 관계가 아니면 최적해를 보장하지 못한다는 것이 이 문제의 핵심이다. Integer.MAX_VALUE에 1을 더하면 넘치지만, dp[m - c]는 이미 계산된 작은 값이라 여기서는 넘침이 생기지 않는다."
+  },
+  {
+   "id": "q39",
+   "type": "write",
+   "q": "다음 C 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint nextId(void) {\n    static int id = 0;\n    return ++id;\n}\n\nvoid visit(int depth) {\n    if (depth == 0) return;\n    int me = nextId();\n    visit(depth - 1);\n    printf(\"%d \", me);\n    visit(depth - 1);\n}\n\nint main(void) {\n    visit(3);\n    printf(\"\\n%d\\n\", nextId());\n    return 0;\n}"
+   },
+   "output": true,
+   "answer": [
+    "3 2 4 1 6 5 7\n8"
+   ],
+   "explain": "**재귀 + static 변수 + 트리 순회**가 엮인 문제다. nextId의 static id는 호출 사이에 값이 남아 부를 때마다 1, 2, 3 …을 돌려준다.\nvisit(d)는 번호를 먼저 받고(전위 순서로 번호 매김) → 왼쪽 visit(d-1) → 자기 번호 출력 → 오른쪽 visit(d-1)이다. 높이 3인 완전 이진 트리에 전위 순서로 번호를 붙이면 루트 1, 왼쪽 서브트리 2(자식 3, 4), 오른쪽 서브트리 5(자식 6, 7)가 된다.\n출력은 **중위 순서**이므로 3 2 4 1 6 5 7. visit는 번호 7개를 썼으므로 마지막 nextId()는 **8**이다.\n함정: 번호를 받는 시점(출력 전)과 출력 시점이 다르다. static이 아니면 매번 1이 된다."
+  },
+  {
+   "id": "q40",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "a = [1, 3, 4, 6, 8, 11, 13]\ntarget = 14\nlo, hi = 0, len(a) - 1\npairs = []\nsteps = 0\nwhile lo < hi:\n    steps += 1\n    s = a[lo] + a[hi]\n    if s == target:\n        pairs.append((a[lo], a[hi]))\n        lo += 1\n        hi -= 1\n    elif s < target:\n        lo += 1\n    else:\n        hi -= 1\nprint(pairs)\nprint(steps)"
+   },
+   "output": true,
+   "answer": [
+    "[(1, 13), (3, 11), (6, 8)]\n4"
+   ],
+   "explain": "정렬된 배열에서 합이 target인 쌍을 찾는 **투 포인터**다. 합이 작으면 왼쪽을 오른쪽으로, 크면 오른쪽을 왼쪽으로 옮긴다.\n1회: 1+13=14 찾음, lo=1·hi=5 / 2회: 3+11=14 찾음, lo=2·hi=4 / 3회: 4+8=12 < 14라 lo=3 / 4회: 6+8=14 찾음, lo=4·hi=3이 되어 종료.\n결과는 [(1, 13), (3, 11), (6, 8)], 반복 횟수 **4**. 함정: 짝을 찾으면 lo와 hi를 **둘 다** 움직인다. 튜플 리스트 출력의 괄호·쉼표 모양도 그대로 쓴다."
+  },
+  {
+   "id": "q41",
+   "type": "write",
+   "q": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        Node head = null;\n        for (int i = 5; i >= 1; i--) head = new Node(i * 10, head);\n\n        Node prev = null, cur = head;\n        while (cur != null) {\n            Node nx = cur.next;\n            cur.next = prev;\n            prev = cur;\n            cur = nx;\n        }\n        head = prev;\n\n        Node slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        StringBuilder sb = new StringBuilder();\n        for (Node p = head; p != null; p = p.next) sb.append(p.val).append(\" \");\n        System.out.println(sb.toString().trim());\n        System.out.println(slow.val);\n    }\n\n    static class Node {\n        int val;\n        Node next;\n\n        Node(int val, Node next) {\n            this.val = val;\n            this.next = next;\n        }\n    }\n}"
+   },
+   "output": true,
+   "answer": [
+    "50 40 30 20 10\n30"
+   ],
+   "explain": "**연결 리스트 만들기 + 뒤집기 + 중간 노드 찾기**가 엮인 문제다.\n만들기: i=5부터 1까지 앞에 붙이므로 head부터 10 20 30 40 50.\n뒤집기: prev·cur·nx 세 참조로 각 노드의 next를 거꾸로 돌린다. 끝나면 prev가 새 head이고 50 40 30 20 10.\n중간 찾기: slow는 한 칸, fast는 두 칸씩 간다. (slow, fast) = (50, 50) → (40, 30) → (30, 10)에서 fast.next가 null이라 멈춘다. 노드 5개의 가운데인 **30**.\n함정: 뒤집은 뒤에 중간을 찾으므로 값이 아니라 위치 기준 가운데다(여기선 우연히 둘 다 30). head = prev를 빼먹으면 원래 head(10)만 남는다."
+  },
+  {
+   "id": "q42",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "import heapq\n\nh = []\nfor x in [7, 3, 9, 1, 5]:\n    heapq.heappush(h, x)\nprint(h)\nout = [heapq.heappop(h) for _ in range(2)]\nprint(out, h)"
+   },
+   "output": true,
+   "answer": [
+    "[1, 3, 9, 7, 5]\n[1, 3] [5, 7, 9]"
+   ],
+   "explain": "heapq는 리스트를 **최소 힙**으로 다룬다. 넣을 때는 맨 끝에 붙이고 부모(인덱스 (i-1)//2)보다 작으면 위로 올린다.\n7 → [7] / 3 → 부모 7과 교환 [3, 7] / 9 → [3, 7, 9] / 1 → 끝에 넣고 부모 7과 교환, 다시 부모 3과 교환 [1, 3, 9, 7] / 5 → 부모 3보다 커서 그대로 [1, 3, 9, 7, 5].\n꺼낼 때는 최솟값(루트)을 돌려준다. 1을 꺼내면 [3, 5, 9, 7], 3을 꺼내면 [5, 7, 9]가 남는다.\n함정: 힙 리스트는 **정렬된 상태가 아니다**([1, 3, 9, 7, 5]). 꺼내는 순서만 오름차순이다."
+  },
+  {
+   "id": "q43",
+   "type": "write",
+   "q": "다음 Python 프로그램의 실행 결과를 쓰시오.",
+   "code": {
+    "lang": "python",
+    "src": "text = \"to be or not to be that is the question to ask\"\nfreq = {}\nfor w in text.split():\n    freq[w] = freq.get(w, 0) + 1\nranked = sorted(freq.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(ranked[:3])\nprint(len(freq), [w for w, c in ranked if c == 1][-2:])"
+   },
+   "output": true,
+   "answer": [
+    "[('to', 3), ('be', 2), ('ask', 1)]\n9 ['that', 'the']"
+   ],
+   "explain": "**딕셔너리 빈도 세기 + 정렬 키 + 슬라이싱**이 엮인 문제다.\nfreq: to 3, be 2, 나머지 or, not, that, is, the, question, ask는 1 → 서로 다른 단어 **9개**.\n정렬 키 (-빈도, 단어)는 빈도 내림차순, 같으면 단어 오름차순이다. 그래서 to, be 다음은 빈도 1인 단어 중 사전순으로 가장 앞선 ask.\n빈도 1인 단어를 사전순으로 늘어놓으면 ask, is, not, or, question, that, the이고 [-2:]는 뒤의 두 개 ['that', 'the'].\n함정: -kv[1]의 마이너스 때문에 빈도는 내림차순이지만 단어는 오름차순이다. items()는 (키, 값) 튜플이라 출력에 괄호가 붙는다."
+  },
+  {
+   "id": "q44",
+   "type": "write",
+   "q": "다음은 오름차순으로 정렬된 배열 a(원소 n개)에서 key의 위치를 찾고, 없으면 -1을 돌려주는 **이진 탐색** C 함수다. 빈칸 ①, ②, ③에 들어갈 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "c",
+    "src": "int binSearch(int a[], int n, int key) {\n    int low = 0, high = n - 1;\n    while ( ① ) {\n        int mid = (low + high) / 2;\n        if (a[mid] == key)\n            return mid;\n        else if (a[mid] < key)\n            low = ( ② );\n        else\n            high = ( ③ );\n    }\n    return -1;\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "low <= high",
+      "high >= low"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "mid + 1",
+      "1 + mid"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "mid - 1"
+     ]
+    }
+   ],
+   "explain": "탐색 범위 [low, high]가 비어 있지 않은 동안(low <= high) 반복한다. 가운데 값이 key보다 작으면 key는 오른쪽 절반에 있으므로 low = mid + 1, 크면 왼쪽 절반이므로 high = mid - 1로 줄인다. mid는 이미 비교했으므로 범위에서 뺀다.\n함정: ①을 low < high로 쓰면 원소가 하나 남았을 때 비교하지 않고 끝나 찾지 못하는 경우가 생긴다. ②·③에 +1, -1을 빼고 low = mid로 쓰면 범위가 줄지 않아 무한 반복에 빠질 수 있다."
+  },
+  {
+   "id": "q45",
+   "type": "write",
+   "q": "다음은 배열을 오름차순으로 정렬하는 **버블 정렬** Java 메서드다. 회전마다 이미 확정된 뒤쪽 원소는 비교하지 않고, 한 회전 동안 교환이 한 번도 없으면 정렬이 끝난 것으로 보고 반복을 멈춘다. 빈칸 ①, ②, ③에 들어갈 알맞은 코드를 쓰시오.",
+   "code": {
+    "lang": "java",
+    "src": "static void bubble(int[] a) {\n    int n = a.length;\n    for (int i = 0; i < n - 1; i++) {\n        boolean swapped = false;\n        for (int j = 0; j < ( ① ); j++) {\n            if (a[j] > a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n                swapped = ( ② );\n            }\n        }\n        if (!swapped) ( ③ );\n    }\n}"
+   },
+   "blanks": [
+    {
+     "label": "①",
+     "answer": [
+      "n - 1 - i",
+      "n - i - 1"
+     ]
+    },
+    {
+     "label": "②",
+     "answer": [
+      "true"
+     ]
+    },
+    {
+     "label": "③",
+     "answer": [
+      "break",
+      "return"
+     ]
+    }
+   ],
+   "explain": "i회전이 끝날 때마다 가장 큰 값이 뒤에서 i+1번째 자리에 확정된다. 그래서 i회전에서는 j가 0부터 n - 1 - i 직전까지만 a[j]와 a[j + 1]을 비교하면 된다. 교환이 일어나면 swapped를 true로 바꾸고, 한 회전이 끝났는데도 false이면 이미 정렬된 것이므로 break로 바깥 반복을 끝낸다(메서드 끝이라 return도 같은 효과).\n이 개선 덕분에 이미 정렬된 배열은 1회전만에 끝나 최선의 경우 O(n)이 된다. 함정: ①을 n - 1로 써도 결과는 맞지만 문제 조건(확정된 원소 제외)에 맞지 않고, j < n으로 쓰면 a[j + 1]이 배열 범위를 벗어난다."
   }
  ]
 }
