@@ -839,6 +839,148 @@
       ],
       "answer": 1,
       "explain": "데코레이터 패턴이다. 가장 바깥 Syrup의 desc()는 안쪽 객체의 desc()를 먼저 구한 뒤 \"+시럽\"을 붙이므로, 가장 안쪽 Basic부터 \"커피\" → \"+우유\" → \"+우유\" → \"+시럽\" 순으로 이어진다. 가격은 3000 + 500 + 500 + 300 = 4300이다. Milk로 **두 번** 감쌌다는 점을 놓치면 3800이 나온다."
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "q": "문서 편집기에서 글꼴·크기가 같은 글자 'ㄱ'이 수만 번 나온다. 글자마다 새 객체를 만들지 않고, 모양 정보를 가진 객체 하나를 여러 위치에서 함께 써서 메모리를 아끼려 한다. 알맞은 패턴은?",
+      "choices": [
+        "플라이웨이트",
+        "프로토타입",
+        "싱글톤",
+        "컴포지트"
+      ],
+      "answer": 1,
+      "explain": "같은 내용의 작은 객체를 **공유**해 메모리를 줄이는 구조 패턴은 **플라이웨이트**다. 프로토타입은 원형을 복제해 새 객체를 '만드는' 패턴이라 객체 수가 줄지 않는다. 싱글톤은 클래스의 인스턴스를 하나로 제한하는 것이라 글자 종류마다 하나씩 공유하는 상황과 다르다."
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "q": "햄버거 주문 객체는 빵, 패티, 치즈, 소스, 음료 등 선택 항목이 많다. 매개변수가 긴 생성자 대신 항목을 하나씩 차례로 설정한 뒤 마지막에 build()로 완성된 객체를 받도록 했다. 알맞은 패턴은?",
+      "choices": [
+        "빌더",
+        "추상 팩토리",
+        "프로토타입",
+        "데코레이터"
+      ],
+      "answer": 1,
+      "explain": "복잡한 객체를 **단계별로 조립**해 완성하는 생성 패턴은 **빌더**다. 추상 팩토리는 관련된 여러 객체의 묶음(제품군)을 만드는 패턴이고, 데코레이터는 이미 만든 객체를 감싸 실행 중에 기능을 덧붙이는 구조 패턴이다."
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "q": "문서를 이루는 제목·문단·표 요소 클래스는 그대로 두고, 'HTML로 내보내기', '맞춤법 검사' 같은 새 연산을 별도 클래스로 만들어 요소들을 차례로 돌며 적용하려 한다. 알맞은 패턴은?",
+      "choices": [
+        "방문자",
+        "반복자",
+        "컴포지트",
+        "전략"
+      ],
+      "answer": 1,
+      "explain": "객체 구조는 바꾸지 않고 구조에 적용할 **연산을 별도 클래스**로 떼어 새 연산을 쉽게 더하는 패턴은 **방문자**(Visitor)다. 반복자는 요소에 차례로 접근하는 방법만 제공하고, 컴포지트는 요소들을 트리로 묶는 구조 패턴이다."
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "q": "계산기 프로그램에서 '숫자', '더하기식', '곱하기식' 같은 간단한 수식 언어의 문법 규칙을 각각 클래스로 표현하고, 입력된 식을 그 클래스들로 해석해 값을 계산한다. 알맞은 패턴은?",
+      "choices": [
+        "인터프리터",
+        "커맨드",
+        "컴포지트",
+        "템플릿 메서드"
+      ],
+      "answer": 1,
+      "explain": "간단한 언어의 **문법**을 클래스로 나타내고 문장을 해석하는 행위 패턴은 **인터프리터**다. 해석용 클래스들이 트리 모양을 이루기는 하지만, 부분-전체를 똑같이 다루는 것이 목적인 컴포지트와 달리 '문법 해석'이 목적이다. 커맨드는 요청을 객체로 만드는 패턴이다."
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "import java.util.ArrayList;\nimport java.util.List;\n\ninterface Listener {\n    void update(int v);\n}\nclass Printer implements Listener {\n    public void update(int v) { System.out.print(v + \" \"); }\n}\nclass Doubler implements Listener {\n    public void update(int v) { System.out.print(v * 2 + \" \"); }\n}\nclass Subject {\n    private List<Listener> list = new ArrayList<>();\n    void add(Listener l) { list.add(l); }\n    void set(int v) {\n        for (Listener l : list) l.update(v);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Subject s = new Subject();\n        s.add(new Printer());\n        s.set(3);\n        s.add(new Doubler());\n        s.set(5);\n    }\n}"
+      },
+      "choices": [
+        "3 5 10",
+        "3 6 5 10",
+        "5 10",
+        "3 10"
+      ],
+      "answer": 1,
+      "explain": "**옵저버** 패턴이다. set(3) 때는 Printer만 등록되어 있어 3이 출력된다. 그 뒤 Doubler를 등록하고 set(5)를 부르면 등록 순서대로 Printer가 5, Doubler가 10을 출력한다. 나중에 등록한 구독자는 등록 전의 통지(3)를 받지 않으므로 6은 나오지 않는다. 결과는 **3 5 10**이다."
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "interface Image {\n    void show();\n}\nclass RealImage implements Image {\n    RealImage() { System.out.print(\"load \"); }\n    public void show() { System.out.print(\"show \"); }\n}\nclass ProxyImage implements Image {\n    private RealImage real;\n    public void show() {\n        if (real == null) real = new RealImage();\n        real.show();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Image img = new ProxyImage();\n        System.out.print(\"start \");\n        img.show();\n        img.show();\n    }\n}"
+      },
+      "choices": [
+        "start load show show",
+        "load start show show",
+        "start load show load show",
+        "start show show"
+      ],
+      "answer": 1,
+      "explain": "**프록시** 패턴의 지연 생성이다. ProxyImage를 만들 때는 RealImage를 만들지 않으므로 start가 먼저 나온다. 첫 show()에서 real이 null이라 그때 RealImage를 만들며 load가 찍히고, 이후로는 같은 객체를 재사용해 load가 다시 나오지 않는다. 결과는 **start load show show**다."
+    },
+    {
+      "id": "q35",
+      "type": "choice",
+      "q": "싱글톤 패턴에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "외부에서 자유롭게 객체를 만들 수 있도록 생성자를 public으로 둔다.",
+        "하나뿐인 인스턴스는 클래스의 static 메서드(getInstance 등)로 얻는다.",
+        "여러 스레드가 동시에 처음 접근하면 객체가 둘 생길 수 있어 동기화가 필요하다.",
+        "전역 상태처럼 쓰이면 결합도가 높아지고 테스트가 어려워질 수 있다."
+      ],
+      "answer": 1,
+      "explain": "싱글톤은 밖에서 new로 객체를 만들지 못하게 **생성자를 private**으로 막는다. 생성자가 public이면 인스턴스가 여러 개 생길 수 있어 싱글톤이 깨진다. 나머지는 싱글톤의 접근 방법과 단점을 바르게 설명했다."
+    },
+    {
+      "id": "q36",
+      "type": "choice",
+      "q": "전략·상태·템플릿 메서드 패턴에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "템플릿 메서드 패턴은 알고리즘 전체를 객체로 만들어 실행 중에 다른 객체로 통째로 바꿔 끼운다.",
+        "전략 패턴에서는 주로 클라이언트가 사용할 알고리즘 객체를 골라 끼운다.",
+        "상태 패턴에서는 상태 객체가 스스로 다음 상태로 전환하기도 한다.",
+        "전략 패턴과 상태 패턴은 클래스 구조가 비슷해 구조보다 의도로 구분한다."
+      ],
+      "answer": 1,
+      "explain": "템플릿 메서드는 **상속**으로 알고리즘의 골격(순서)을 상위 클래스에 고정하고 일부 단계만 하위 클래스가 바꾼다. 알고리즘 전체를 객체로 만들어 **합성**으로 바꿔 끼우는 것은 **전략** 패턴이다. 나머지 셋은 옳다."
+    },
+    {
+      "id": "q37",
+      "type": "choice",
+      "q": "상황과 디자인 패턴을 짝지은 것으로 옳은 것은?",
+      "choices": [
+        "컬렉션 내부가 배열이든 연결 리스트든 같은 방법으로 요소를 차례로 꺼낸다. - 반복자",
+        "한 객체의 상태가 바뀌면 등록된 여러 객체에 자동으로 알린다. - 중재자",
+        "요청을 객체로 만들어 대기열에 넣고, 나중에 실행 취소도 한다. - 메멘토",
+        "비용이 큰 객체를 원형에서 복제해 새로 만든다. - 싱글톤"
+      ],
+      "answer": 1,
+      "explain": "내부 구조를 드러내지 않고 요소에 차례로 접근하는 것은 **반복자**다. 상태 변화를 등록된 객체들에 자동 통지하는 것은 옵저버, 요청을 객체로 캡슐화해 대기열·실행 취소를 하는 것은 커맨드, 원형을 복제하는 것은 프로토타입이다. 메멘토는 객체 상태를 저장했다 복원하는 패턴이다."
+    },
+    {
+      "id": "q38",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과와 적용된 디자인 패턴을 바르게 짝지은 것은?",
+      "code": {
+        "lang": "java",
+        "src": "interface Discount {\n    int apply(int price);\n}\nclass Rate implements Discount {\n    private int r;\n    Rate(int r) { this.r = r; }\n    public int apply(int price) { return price - price * r / 100; }\n}\nclass Fixed implements Discount {\n    private int amt;\n    Fixed(int amt) { this.amt = amt; }\n    public int apply(int price) { return price - amt; }\n}\nclass Order {\n    private Discount d;\n    Order(Discount d) { this.d = d; }\n    void setDiscount(Discount d) { this.d = d; }\n    int pay(int price) { return d.apply(price); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Order o = new Order(new Rate(10));\n        System.out.print(o.pay(20000) + \" \");\n        o.setDiscount(new Fixed(3000));\n        System.out.print(o.pay(20000));\n    }\n}"
+      },
+      "choices": [
+        "18000 17000 / 전략",
+        "18000 17000 / 상태",
+        "18000 18000 / 전략",
+        "20000 17000 / 템플릿 메서드"
+      ],
+      "answer": 1,
+      "explain": "Rate(10)은 20000 − 20000 × 10 / 100 = 18000, setDiscount()로 Fixed(3000)을 끼운 뒤에는 20000 − 3000 = 17000이다. 같은 목적의 할인 알고리즘을 인터페이스로 캡슐화하고 **클라이언트가 실행 중에 골라 끼우므로** 전략 패턴이다. 상태 패턴이라면 상태 객체가 스스로 다음 상태로 바꾸는 흐름이 있어야 한다."
     }
   ]
 }

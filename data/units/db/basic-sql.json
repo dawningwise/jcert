@@ -719,6 +719,142 @@
       ],
       "answer": 1,
       "explain": "**데이터 디렉터리**(Data Directory)는 데이터 사전 정보의 위치를 관리하며 시스템만 접근한다. 시스템 카탈로그는 데이터 사전의 다른 이름으로 사용자도 SELECT로 조회할 수 있다. 트랜잭션 로그는 회복용 변경 기록이고, 뷰는 가상 테이블이다."
+    },
+    {
+      "id": "q26",
+      "type": "choice",
+      "q": "SQL 데이터 형식에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "CHAR(10)은 고정 길이 문자형이라 'ABC'를 넣어도 10자리 공간을 쓰고 남는 자리는 공백으로 채운다.",
+        "VARCHAR(10)은 가변 길이 문자형이라 실제 넣은 글자 수만큼만 공간을 쓴다.",
+        "VARCHAR(10)은 값의 길이와 관계없이 항상 10자리 공간을 차지한다.",
+        "길이가 늘 같은 코드값(예: 학과코드 3자리)은 CHAR로 두기에 알맞다."
+      ],
+      "answer": 3,
+      "explain": "**VARCHAR**(가변 길이)는 넣은 글자 수만큼만 저장한다(최대 길이만 정해 둠). 항상 선언한 길이만큼 차지하고 남는 자리를 공백으로 채우는 것은 **CHAR**(고정 길이)다. 그래서 길이가 일정한 코드값은 CHAR, 이름·주소처럼 길이가 들쭉날쭉한 값은 VARCHAR가 알맞다."
+    },
+    {
+      "id": "q27",
+      "type": "choice",
+      "q": "관계형 데이터 모델에서 하나의 속성(열)이 가질 수 있는 원자값들의 집합을 무엇이라 하는가?",
+      "choices": [
+        "차수",
+        "카디널리티",
+        "도메인",
+        "스키마"
+      ],
+      "answer": 3,
+      "explain": "**도메인**(Domain)은 한 속성이 가질 수 있는 값의 범위다. 예: 학년 속성의 도메인은 {1, 2, 3, 4}. 차수는 속성(열)의 개수, 카디널리티는 튜플(행)의 개수, 스키마는 릴레이션의 이름과 속성 등 구조를 정의한 것이다."
+    },
+    {
+      "id": "q28",
+      "type": "choice",
+      "q": "SQL 명령과 분류를 짝지은 것으로 옳지 않은 것은?",
+      "choices": [
+        "RENAME – DDL",
+        "REVOKE – DCL",
+        "SAVEPOINT – TCL",
+        "TRUNCATE – DML"
+      ],
+      "answer": 4,
+      "explain": "**TRUNCATE**는 테이블의 모든 행을 지우지만 DML이 아니라 **DDL**(Data Definition Language, 데이터 정의어)이다. RENAME은 객체 이름을 바꾸는 DDL, REVOKE는 권한을 회수하는 DCL(데이터 제어어), SAVEPOINT는 트랜잭션 저장점을 만드는 TCL(트랜잭션 제어어)이다."
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "q": "학생 테이블을 만들 때 CONSTRAINT fk_학과로 이름을 붙여 둔 외래키 제약조건만 없애려고 한다. 알맞은 SQL은?",
+      "choices": [
+        "DROP CONSTRAINT fk_학과 ON 학생;",
+        "ALTER TABLE 학생 DROP CONSTRAINT fk_학과;",
+        "DELETE CONSTRAINT fk_학과 FROM 학생;",
+        "UPDATE TABLE 학생 DROP CONSTRAINT fk_학과;"
+      ],
+      "answer": 2,
+      "explain": "제약조건을 더하거나 없애는 것은 테이블 구조를 바꾸는 일이라 **ALTER TABLE**로 한다: ALTER TABLE 테이블 DROP CONSTRAINT 제약이름. 제약에 이름을 붙여 두는 이유가 이렇게 지울 때 가리키기 쉽게 하려는 것이다. DELETE·UPDATE는 행(데이터)을 다루는 DML이라 구조를 바꾸지 못하고, DROP CONSTRAINT를 단독 명령으로 쓰지도 않는다."
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "q": "아래와 같이 사원 테이블의 부서번호가 부서 테이블을 ON DELETE SET NULL로 참조한다. 부서 테이블에는 D1, D2가 있고 사원 테이블에는 (1, D1), (2, D1), (3, D2), (4, NULL), (5, D1)이 있다. DELETE FROM 부서 WHERE 부서번호 = 'D1'; 을 실행한 뒤 SELECT COUNT(*), COUNT(부서번호) FROM 사원; 의 결과는?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 사원 (\n  사번     INT PRIMARY KEY,\n  부서번호 CHAR(2) REFERENCES 부서(부서번호)\n           ON DELETE SET NULL\n);"
+      },
+      "choices": [
+        "5, 1",
+        "2, 1",
+        "5, 4",
+        "2, 2"
+      ],
+      "answer": 1,
+      "explain": "**ON DELETE SET NULL**은 자식 행을 지우지 않고 외래키 값만 NULL로 바꾼다. 사원 1, 2, 5의 부서번호가 NULL이 되어 행은 그대로 5개다. COUNT(부서번호)는 NULL을 세지 않으므로 D2를 가진 사원 3 하나만 센다. 행이 2개로 줄었다고 보면 CASCADE와 헷갈린 것이다."
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "q": "계좌 이체 전후에 '두 계좌 잔액의 합은 같아야 하고, 잔액은 0보다 작을 수 없다'는 규칙을 트랜잭션 실행 뒤에도 항상 만족해야 한다. 이에 해당하는 ACID 성질은?",
+      "choices": [
+        "원자성",
+        "일관성",
+        "독립성",
+        "지속성"
+      ],
+      "answer": 2,
+      "explain": "트랜잭션 실행 전과 후 모두 DB가 무결성 제약과 업무 규칙을 만족하는 상태여야 한다는 것이 **일관성**(Consistency)이다. 원자성은 '모두 반영 또는 전혀 반영 안 함', 독립성은 동시에 실행되는 트랜잭션끼리 간섭하지 않음, 지속성은 COMMIT한 결과가 장애 뒤에도 남는 성질이다."
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "q": "아래처럼 학생은 학과를, 수강은 학생을 각각 ON DELETE CASCADE로 참조한다. 학과는 C1, C2, 학생은 (S1, C1), (S2, C1), (S3, C2), 수강은 (S1, DB), (S1, OS), (S2, DB), (S3, DB), (S3, OS)가 있다. DELETE FROM 학과 WHERE 학과코드 = 'C1'; 을 실행한 뒤 학생 테이블과 수강 테이블의 행 수는?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 학생 (\n  학번     CHAR(2) PRIMARY KEY,\n  학과코드 CHAR(2) REFERENCES 학과(학과코드)\n           ON DELETE CASCADE\n);\nCREATE TABLE 수강 (\n  학번 CHAR(2) REFERENCES 학생(학번)\n       ON DELETE CASCADE,\n  과목 VARCHAR(10),\n  PRIMARY KEY (학번, 과목)\n);"
+      },
+      "choices": [
+        "학생 1행, 수강 2행",
+        "학생 1행, 수강 5행",
+        "학생 3행, 수강 5행",
+        "학생 3행, 수강 2행"
+      ],
+      "answer": 1,
+      "explain": "CASCADE는 **연쇄**로 이어진다. 학과 C1을 지우면 C1을 참조하던 학생 S1, S2가 지워지고, 다시 S1, S2를 참조하던 수강 (S1, DB), (S1, OS), (S2, DB)도 지워진다. 남는 것은 학생 S3 1행, 수강 (S3, DB), (S3, OS) 2행이다. 학생만 지워지고 수강은 남는다고 보면 두 번째 단계의 CASCADE를 빠뜨린 것이다."
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "q": "SQL 제약조건에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "한 테이블에 PRIMARY KEY 제약조건을 여러 개 둘 수 있다.",
+        "한 테이블에서 여러 열에 각각 UNIQUE 제약조건을 둘 수 있다.",
+        "외래키는 참조하는 테이블의 기본키만 가리킬 수 있고 UNIQUE 열은 가리킬 수 없다.",
+        "DEFAULT를 지정한 열은 INSERT에서 값을 직접 주어도 기본값이 대신 저장된다."
+      ],
+      "answer": 2,
+      "explain": "**UNIQUE**는 이메일, 주민번호처럼 여러 열에 각각 둘 수 있다. 반면 PRIMARY KEY는 테이블에 하나뿐이다(여러 열을 묶어 하나의 기본키로 만드는 것은 가능). 외래키는 기본키뿐 아니라 UNIQUE 열도 참조할 수 있다(관계 모델 정의는 '다른 릴레이션의 기본키 참조'로 설명하지만, SQL에서는 UNIQUE 열도 된다). DEFAULT는 값을 주지 않았을 때만 쓰이고, 값을 직접 주면 그 값이 저장된다."
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "q": "학생 테이블의 학과코드는 학과 테이블(학과코드 C1, C2)을 참조하는 외래키다. 빈 학생 테이블에 다음 INSERT 문을 하나씩 따로 실행했다(실패한 문장은 무시하고 다음을 실행). 마지막에 SELECT COUNT(*), COUNT(학과코드) FROM 학생; 의 결과는?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 학생 (\n  학번     CHAR(2) PRIMARY KEY,\n  학과코드 CHAR(2) REFERENCES 학과(학과코드)\n);\n\nINSERT INTO 학생 VALUES ('S1', 'C1');\nINSERT INTO 학생 VALUES ('S2', 'C9');\nINSERT INTO 학생 VALUES ('S3', NULL);\nINSERT INTO 학생 VALUES ('S1', 'C2');\nINSERT INTO 학생 VALUES ('S4', 'C2');"
+      },
+      "choices": [
+        "3, 2",
+        "5, 4",
+        "4, 3",
+        "3, 3"
+      ],
+      "answer": 1,
+      "explain": "S1(C1) 성공. S2(C9)는 학과에 없는 값이라 **참조 무결성** 위반으로 실패. S3(NULL)은 외래키 열에 NULL을 허용하므로 성공. 두 번째 S1은 **기본키 중복**으로 실패. S4(C2) 성공. 남은 행은 S1, S3, S4로 3행이고 COUNT(학과코드)는 NULL인 S3을 빼서 2다. 외래키에 NULL을 넣을 수 없다고 보면 2, 2를 고르게 된다."
+    },
+    {
+      "id": "q35",
+      "type": "ox",
+      "q": "자동 커밋(auto commit)이 켜진 상태에서 DELETE 문을 실행했다면, 바로 다음에 ROLLBACK을 실행해도 지운 행을 되돌릴 수 없다.",
+      "answer": "O",
+      "explain": "자동 커밋이 켜져 있으면 DML 한 문장이 끝날 때마다 바로 **COMMIT**된다. ROLLBACK은 마지막 COMMIT 이후의 변경만 취소하므로 이미 확정된 DELETE는 되돌릴 수 없다. 여러 문장을 묶어 취소하려면 자동 커밋을 끄거나 트랜잭션을 명시적으로 시작해야 한다."
     }
   ]
 }

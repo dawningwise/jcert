@@ -708,6 +708,148 @@
       ],
       "answer": 1,
       "explain": "**오버로딩**(어느 f를 부를지)은 **컴파일 시점**에 인자의 **선언 타입**으로 정한다. a.f(s)는 s가 String이라 f(String)이 고정되고, B는 f(String)을 오버라이딩하지 않았으므로 A-String이 찍힌다. a.f(o)는 o의 선언 타입이 Object라 f(Object)가 골라지고(실제 값이 문자열이어도), **오버라이딩**은 **실행 시점**에 실제 객체 기준이므로 B의 f(Object)가 실행되어 B-Object가 찍힌다. 'A-String A-String'은 o를 실제 값 기준으로 본 경우, 'A-String A-Object'는 변수 a의 타입 A 기준으로 본 경우다."
+    },
+    {
+      "id": "q26",
+      "type": "choice",
+      "q": "객체지향 분석 방법론 가운데 유스케이스(Use Case)를 중심에 두고 사용자 관점에서 시스템을 분석하는 것은?",
+      "choices": [
+        "제이콥슨(Jacobson) 방법",
+        "부치(Booch) 방법",
+        "코드-요던(Coad-Yourdon) 방법",
+        "럼바우(Rumbaugh) 방법"
+      ],
+      "answer": 1,
+      "explain": "**제이콥슨** 방법은 유스케이스를 강조해 사용자 관점에서 분석한다. 부치는 미시적·거시적 개발 프로세스, 코드-요던은 E-R 다이어그램으로 객체의 행위 모델링, 럼바우는 객체→동적→기능 모델링 순서가 열쇠말이다."
+    },
+    {
+      "id": "q27",
+      "type": "choice",
+      "q": "학생 관리 프로그램에서 객체지향 구성 요소와 예를 짝지은 것으로 옳지 않은 것은?",
+      "choices": [
+        "클래스 - Student",
+        "인스턴스 - new Student(\"김하늘\")로 만든 객체",
+        "속성 - 수강신청()",
+        "메시지 - kim.수강신청(\"DB\")"
+      ],
+      "answer": 3,
+      "explain": "수강신청()은 객체가 할 수 있는 동작이므로 **메서드**(연산)다. 속성은 이름·학년처럼 객체가 가진 데이터다. Student는 틀인 클래스, new로 만든 객체는 인스턴스, kim에게 수강신청을 실행하라고 보내는 요청은 메시지다."
+    },
+    {
+      "id": "q28",
+      "type": "choice",
+      "q": "개방-폐쇄 원칙(OCP, Open-Closed Principle)에서 '수정에는 닫혀 있다'는 말의 뜻으로 가장 알맞은 것은?",
+      "choices": [
+        "새 기능을 더할 때 이미 동작하는 기존 코드를 고치지 않아도 되게 한다.",
+        "클래스를 final로 선언해 다른 클래스가 상속하지 못하게 한다.",
+        "모든 필드를 private으로 막아 외부에서 읽지 못하게 한다.",
+        "한 번 배포한 기능에는 새 기능을 더할 수 없게 한다."
+      ],
+      "answer": 1,
+      "explain": "OCP는 확장(새 기능 추가)에는 열려 있고, 그때 **기존 코드 수정**은 필요 없게(닫혀 있게) 하라는 원칙이다. 확장을 막는다는 뜻이 아니다. 상속 금지나 private 필드는 OCP의 뜻과 다르다."
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "class Counter {\n    static int total = 0;\n    int mine = 0;\n    Counter() {\n        total++;\n        mine++;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Counter a = new Counter();\n        Counter b = new Counter();\n        Counter c = new Counter();\n        System.out.print(Counter.total + \" \" + a.mine + \" \" + c.mine);\n    }\n}"
+      },
+      "choices": [
+        "3 1 1",
+        "1 1 1",
+        "3 3 3",
+        "3 1 3"
+      ],
+      "answer": 1,
+      "explain": "static 필드 total은 **클래스에 하나만** 있어 모든 객체가 함께 쓴다. 객체를 세 번 만들었으니 3이다. mine은 인스턴스 필드라 객체마다 따로 있고, 각 객체의 생성자에서 한 번씩만 늘어 a.mine과 c.mine은 모두 1이다. 그래서 **3 1 1**이다."
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "abstract class Shape {\n    abstract int area();\n    int twice() { return area() * 2; }\n}\nclass Square extends Shape {\n    int s;\n    Square(int s) { this.s = s; }\n    int area() { return s * s; }\n}\nclass Rect extends Shape {\n    int w, h;\n    Rect(int w, int h) { this.w = w; this.h = h; }\n    int area() { return w * h; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape[] arr = { new Square(3), new Rect(2, 5) };\n        int sum = 0;\n        for (Shape x : arr) sum += x.twice();\n        System.out.print(sum);\n    }\n}"
+      },
+      "choices": [
+        "38",
+        "19",
+        "28",
+        "0"
+      ],
+      "answer": 1,
+      "explain": "twice()는 상위 클래스에 있지만 그 안의 area()는 **실제 객체**의 메서드가 실행된다. Square(3)은 9 × 2 = 18, Rect(2, 5)는 10 × 2 = 20이다. 합은 **38**이다. 두 배를 빼먹으면 19가 된다."
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "q": "Java 접근 제어자를 접근할 수 있는 범위가 넓은 것부터 차례로 나열한 것은?",
+      "choices": [
+        "public → protected → default → private",
+        "public → default → protected → private",
+        "protected → public → default → private",
+        "public → protected → private → default"
+      ],
+      "answer": 1,
+      "explain": "public은 어디서나, protected는 같은 패키지 + 다른 패키지의 하위 클래스, default(아무것도 안 씀)는 같은 패키지 안, private은 같은 클래스 안이다. 그래서 **public → protected → default → private** 순이다. protected가 default보다 넓다는 점을 헷갈리기 쉽다."
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "class P {\n    static String s() { return \"P\"; }\n    String i() { return \"P\"; }\n}\nclass C extends P {\n    static String s() { return \"C\"; }\n    String i() { return \"C\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        P p = new C();\n        System.out.print(p.s() + p.i() + ((C) p).s());\n    }\n}"
+      },
+      "choices": [
+        "PCC",
+        "CCC",
+        "PPC",
+        "PCP"
+      ],
+      "answer": 1,
+      "explain": "static 메서드는 오버라이딩되지 않고 **변수의 선언 타입**으로 컴파일 시점에 정해진다(정적 바인딩). p의 선언 타입은 P라서 p.s()는 \"P\", (C)로 바꾼 뒤의 s()는 \"C\"다. 인스턴스 메서드 i()는 오버라이딩되어 **실제 객체** C의 것이 실행되므로 \"C\"다. 결과는 **PCC**다. static 메서드까지 실제 객체 기준으로 보면 CCC로 틀린다."
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "q": "여러 클래스의 공통점을 묶어 상위 클래스를 만드는 것을 일반화라 한다. 반대로 상위 클래스를 바탕으로 더 구체적인 하위 클래스를 만들어 내려가는 것은?",
+      "choices": [
+        "특수화",
+        "집단화",
+        "분류화",
+        "인스턴스화"
+      ],
+      "answer": 1,
+      "explain": "일반화(is-a)의 반대 방향은 **특수화**다. 동물 → 개·고양이처럼 세부 클래스로 나눈다. 집단화는 부분이 모여 전체를 이루는 관계(part-of), 분류화는 공통 성질의 객체들을 한 클래스로 묶는 것, 인스턴스화는 클래스로 실제 객체를 만드는 것이다."
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "q": "이미 각자 다른 상위 클래스를 상속하고 있는 자동차, 스마트폰, 노트북 클래스에 '충전할 수 있다'는 기능 약속(charge() 메서드)만 똑같이 지우려 한다. Java에서 가장 알맞은 방법은?",
+      "choices": [
+        "Chargeable 인터페이스를 만들고 세 클래스가 implements로 구현한다.",
+        "Chargeable 추상 클래스를 만들고 세 클래스가 extends로 하나 더 상속한다.",
+        "세 클래스에 charge()를 매개변수만 다르게 여러 개 오버로딩한다.",
+        "charge()를 가진 클래스의 생성자를 private으로 막고 static 메서드로만 쓰게 한다."
+      ],
+      "answer": 1,
+      "explain": "서로 관련 없는 클래스에 같은 기능 약속만 지우려면 **인터페이스**를 쓴다. 한 클래스는 인터페이스를 여러 개 implements할 수 있다. 이미 다른 클래스를 상속 중이므로 추상 클래스를 extends로 하나 더 상속하는 것은 Java에서 불가능하다(클래스 다중 상속 금지)."
+    },
+    {
+      "id": "q35",
+      "type": "choice",
+      "q": "SOLID 원칙에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "의존 역전 원칙(DIP)은 하위 모듈이 상위 모듈의 구체 클래스에 의존하도록 의존 방향을 뒤집는 것이다.",
+        "단일 책임 원칙(SRP)은 클래스를 바꿀 이유가 하나뿐이도록 책임을 하나만 두는 것이다.",
+        "리스코프 치환 원칙(LSP)은 하위 클래스 객체를 상위 클래스 자리에 넣어도 프로그램이 올바르게 동작해야 한다는 것이다.",
+        "인터페이스 분리 원칙(ISP)은 클라이언트가 쓰지 않는 메서드에 의존하지 않도록 큰 인터페이스를 작게 나누는 것이다."
+      ],
+      "answer": 1,
+      "explain": "**DIP**는 상위 모듈과 하위 모듈이 모두 구체 클래스가 아니라 **추상화(인터페이스)**에 의존하라는 원칙이다. '하위가 상위의 구체 클래스에 의존'은 여전히 구체 클래스에 묶인 구조라 DIP가 아니다. 나머지 셋은 각 원칙을 바르게 설명했다."
     }
   ]
 }

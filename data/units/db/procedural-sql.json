@@ -716,6 +716,224 @@
       ],
       "answer": 3,
       "explain": "TRANSACTION 부분에서 COMMIT·ROLLBACK으로 변경의 확정·취소를 정한다. CONTROL은 조건문·반복문으로 흐름을 제어하고, EXCEPTION은 오류를 처리하며, DECLARE는 변수·커서 같은 이름과 형을 선언한다."
+    },
+    {
+      "id": "q26",
+      "type": "choice",
+      "q": "여러 테이블을 조인한 뷰에 INSERT 문이 들어오면, 그 문장을 실행하는 대신 각 기본 테이블에 나누어 INSERT하도록 정의하는 트리거는?",
+      "choices": [
+        "INSTEAD OF 트리거",
+        "BEFORE 행 트리거",
+        "AFTER 문장 트리거",
+        "이벤트"
+      ],
+      "answer": 1,
+      "explain": "**INSTEAD OF 트리거**는 원래 문장 '대신' 트리거 본문을 실행한다. 조인 뷰처럼 직접 INSERT·UPDATE·DELETE할 수 없는 뷰에 걸어 기본 테이블 변경으로 바꿔 처리한다(Oracle, SQL Server). BEFORE·AFTER 트리거는 원래 문장을 실행하면서 그 앞뒤에 덧붙여 실행되고, 이벤트는 시간이 계기다."
+    },
+    {
+      "id": "q27",
+      "type": "choice",
+      "q": "사원 테이블에 부서가 '총무'인 사원은 한 명도 없다. 다음 PL/SQL 블록을 실행했을 때 출력되는 것은?",
+      "code": {
+        "lang": "sql",
+        "src": "DECLARE\n  v_급여 사원.급여%TYPE;\nBEGIN\n  SELECT 급여 INTO v_급여\n    FROM 사원 WHERE 부서 = '총무';\n  DBMS_OUTPUT.PUT_LINE('A');\nEXCEPTION\n  WHEN TOO_MANY_ROWS THEN\n    DBMS_OUTPUT.PUT_LINE('B');\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('C');\n  WHEN OTHERS THEN\n    DBMS_OUTPUT.PUT_LINE('D');\nEND;"
+      },
+      "choices": [
+        "C",
+        "A",
+        "AC",
+        "D"
+      ],
+      "answer": 1,
+      "explain": "SELECT … INTO 결과가 0행이면 **NO_DATA_FOUND** 예외가 난다. 예외가 나면 실행부의 남은 문장(PUT_LINE('A'))은 건너뛰고 EXCEPTION 부분으로 넘어가, 맞는 처리기 하나만 실행한다. 그래서 C만 출력된다. 2행 이상이었다면 TOO_MANY_ROWS로 B가 나온다. WHEN OTHERS는 앞에서 잡지 못한 예외만 받으므로 D는 나오지 않는다."
+    },
+    {
+      "id": "q28",
+      "type": "choice",
+      "q": "아래 사원 테이블에 대해 다음 PL/SQL 블록을 실행했을 때 출력되는 것은?",
+      "code": {
+        "lang": "sql",
+        "src": "DECLARE\n  CURSOR c IS\n    SELECT 급여 FROM 사원 WHERE 부서 = '개발';\n  v_급여 사원.급여%TYPE;\n  v_cnt  NUMBER := 0;\nBEGIN\n  OPEN c;\n  LOOP\n    FETCH c INTO v_급여;\n    EXIT WHEN c%NOTFOUND;\n    IF v_급여 >= 350 THEN\n      v_cnt := v_cnt + 1;\n    END IF;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(c%ROWCOUNT || ' ' || v_cnt);\n  CLOSE c;\nEND;"
+      },
+      "table": {
+        "head": [
+          "사번",
+          "부서",
+          "급여"
+        ],
+        "rows": [
+          [
+            "1",
+            "영업",
+            "300"
+          ],
+          [
+            "2",
+            "개발",
+            "400"
+          ],
+          [
+            "3",
+            "개발",
+            "340"
+          ],
+          [
+            "4",
+            "인사",
+            "280"
+          ],
+          [
+            "5",
+            "개발",
+            "360"
+          ]
+        ]
+      },
+      "choices": [
+        "3 2",
+        "2 2",
+        "3 3",
+        "5 2"
+      ],
+      "answer": 1,
+      "explain": "커서는 개발 부서 3행(400, 340, 360)을 한 행씩 꺼낸다. 명시적 커서의 **%ROWCOUNT**는 지금까지 FETCH한 행 수라서, 네 번째 FETCH가 실패해 %NOTFOUND로 빠져나온 뒤에도 3이다. v_cnt는 급여 350 이상인 400, 360만 세어 2다. %ROWCOUNT를 테이블 전체 행 수(5)나 조건에 맞은 행 수(2)로 헷갈리지 않는다."
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "q": "회원 테이블에 행이 들어올 때, 사용자가 입력한 이메일을 소문자로 바꾼 값으로 저장되게 하려고 한다. 가장 알맞은 트리거는?",
+      "choices": [
+        "BEFORE INSERT 행 트리거에서 :NEW.이메일 값을 바꾼다",
+        "AFTER INSERT 문장 트리거에서 :NEW.이메일 값을 바꾼다",
+        "AFTER DELETE 행 트리거에서 :OLD.이메일 값을 바꾼다",
+        "매일 새벽에 실행되는 이벤트로 이메일을 바꾼다"
+      ],
+      "answer": 1,
+      "explain": "저장되기 **전에** 들어올 값을 고치려면 **BEFORE 행 트리거**에서 :NEW 값을 바꾼다. AFTER 트리거는 이미 저장된 뒤에 실행되므로 :NEW 값을 바꿀 수 없고(Oracle은 오류), 문장 트리거(FOR EACH ROW 없음)에서는 :NEW·:OLD를 쓸 수 없다. 이벤트는 정해진 시간에 실행되므로 입력 즉시 바뀌지 않는다."
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "q": "다음 PL/SQL 블록을 실행했을 때 출력되는 값은?",
+      "code": {
+        "lang": "sql",
+        "src": "DECLARE\n  v NUMBER := 0;\nBEGIN\n  FOR i IN 1..3 LOOP\n    FOR j IN i..3 LOOP\n      v := v + 1;\n    END LOOP;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v);\nEND;"
+      },
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explain": "바깥 i가 1이면 안쪽 j는 1..3으로 3번, i가 2이면 2..3으로 2번, i가 3이면 3..3으로 1번 돈다. 3 + 2 + 1 = **6**이다. 안쪽 범위가 i부터 시작한다는 점을 놓치고 3 × 3으로 계산하면 9가 된다."
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "q": "Oracle 트리거에서 :NEW와 :OLD의 사용으로 옳지 않은 것은?",
+      "choices": [
+        "UPDATE 행 트리거에서 :OLD.급여는 바뀌기 전 급여, :NEW.급여는 바뀐 뒤 급여다.",
+        "INSERT 행 트리거에서 :NEW.급여로 새로 들어오는 급여를 참조한다.",
+        "DELETE 행 트리거에서 :NEW.급여로 삭제되는 행의 급여를 참조한다.",
+        "FOR EACH ROW가 없는 문장 트리거에서는 :NEW와 :OLD를 쓸 수 없다."
+      ],
+      "answer": 3,
+      "explain": "DELETE는 새 값이 없으므로 **:NEW를 쓸 수 없고**, 삭제되는 행의 값은 **:OLD**로 참조한다. 반대로 INSERT에는 :OLD가 없다. :NEW·:OLD는 행 하나의 값이라 행 트리거에서만 쓰고, 문장 전체에 한 번 실행되는 문장 트리거에서는 쓸 수 없다."
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "q": "아래 사원 테이블과 트리거가 있다. 두 UPDATE 문을 차례로 실행한 뒤 경고 테이블의 행 수는?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE OR REPLACE TRIGGER trg_감액\nAFTER UPDATE ON 사원\nFOR EACH ROW\nBEGIN\n  IF :NEW.급여 < :OLD.급여 THEN\n    INSERT INTO 경고 (사번) VALUES (:OLD.사번);\n  END IF;\nEND;\n\nUPDATE 사원 SET 급여 = 급여 - 50 WHERE 부서 = '개발';\nUPDATE 사원 SET 급여 = 300 WHERE 급여 >= 300;"
+      },
+      "table": {
+        "head": [
+          "사번",
+          "부서",
+          "급여"
+        ],
+        "rows": [
+          [
+            "1",
+            "영업",
+            "300"
+          ],
+          [
+            "2",
+            "개발",
+            "400"
+          ],
+          [
+            "3",
+            "개발",
+            "340"
+          ],
+          [
+            "4",
+            "인사",
+            "280"
+          ],
+          [
+            "5",
+            "개발",
+            "360"
+          ]
+        ]
+      },
+      "choices": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "explain": "트리거는 **급여가 줄어든 행**마다 경고를 남긴다. 첫 번째 UPDATE: 개발 3명(400 → 350, 340 → 290, 360 → 310)이 모두 줄어 3행. 이제 급여는 300, 350, 290, 280, 310이다. 두 번째 UPDATE는 300 이상인 사번 1, 2, 5를 300으로 바꾸는데, 사번 1은 300 → 300으로 그대로라 조건이 거짓이고 사번 2(350), 5(310)만 줄어 2행. 합계 **5**행이다. 트리거가 실행된 횟수(3 + 3 = 6)와 경고가 들어간 횟수를 구분한다."
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "q": "MySQL에서 2027년 1월 1일 0시에 딱 한 번만 실행되는 이벤트를 만들려고 한다. CREATE EVENT ev_정산 ON SCHEDULE 뒤에 올 내용으로 알맞은 것은?",
+      "choices": [
+        "AT '2027-01-01 00:00:00'",
+        "EVERY 1 DAY STARTS '2027-01-01 00:00:00'",
+        "FOR EACH ROW",
+        "AFTER INSERT ON 정산"
+      ],
+      "answer": 1,
+      "explain": "MySQL 이벤트는 **AT 시각**이면 그 시각에 한 번, **EVERY 간격**이면 주기마다 반복 실행된다(STARTS로 시작 시각 지정). FOR EACH ROW와 AFTER INSERT ON은 트리거를 만들 때 쓰는 표현이다. 이벤트가 실제로 돌려면 이벤트 스케줄러(event_scheduler)가 켜져 있어야 한다."
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "q": "저장 프로시저의 매개변수 모드에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "모드를 생략하면 IN으로 취급한다.",
+        "IN 매개변수는 프로시저 안에서 값을 바꿔 호출한 쪽에 돌려줄 수 있다.",
+        "OUT 매개변수는 프로시저의 결과를 호출한 쪽에 돌려줄 때 쓴다.",
+        "IN OUT 매개변수는 값을 받아 바꾼 뒤 다시 돌려준다."
+      ],
+      "answer": 2,
+      "explain": "**IN**(기본값)은 호출한 쪽에서 프로시저로 값을 넘기기만 하는 모드라 호출한 쪽으로 값을 돌려주지 않는다(Oracle은 IN 매개변수에 대입하면 컴파일 오류). 결과를 돌려주려면 OUT, 받은 값을 바꿔 돌려주려면 IN OUT(MySQL은 INOUT)을 쓴다."
+    },
+    {
+      "id": "q35",
+      "type": "choice",
+      "q": "다음 PL/SQL 블록을 실행했을 때 출력되는 값은?",
+      "code": {
+        "lang": "sql",
+        "src": "DECLARE\n  v NUMBER := 0;\nBEGIN\n  v := v + 1;\n  BEGIN\n    v := v + 10;\n    v := v / 0;\n    v := v + 100;\n  EXCEPTION\n    WHEN ZERO_DIVIDE THEN\n      v := v + 1000;\n  END;\n  v := v + 10000;\n  DBMS_OUTPUT.PUT_LINE(v);\nEND;"
+      },
+      "choices": [
+        "11011",
+        "11111",
+        "1011",
+        "10011"
+      ],
+      "answer": 1,
+      "explain": "v는 1 → 11이 된 뒤 v / 0에서 **ZERO_DIVIDE** 예외가 나서 대입은 일어나지 않고(v는 11 그대로) 안쪽 블록의 남은 문장(+100)을 건너뛴다. 안쪽 블록의 EXCEPTION이 예외를 처리해 1011이 되고, 예외가 처리되었으므로 **바깥 블록은 계속 실행**되어 +10000을 더해 11011이다. 예외가 나면 바깥 블록까지 멈춘다고 보면 1011, +100까지 실행된다고 보면 11111을 고르게 된다."
     }
   ]
 }

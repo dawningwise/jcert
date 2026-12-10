@@ -915,6 +915,152 @@
       ],
       "answer": 3,
       "explain": "쿠키·숨은 필드·파라미터처럼 **사용자가 바꿀 수 있는 입력값**으로 인증·권한 같은 보안 결정을 내리는 것은 '보안 기능 결정에 사용되는 부적절한 입력값'(입력 데이터 검증 및 표현 항목)이다. 권한 정보는 서버 쪽 세션에 두고 서버에서 확인해야 한다. DNS lookup 의존은 도메인 이름으로 신뢰를 판단하는 경우, 잘못된 세션에 의한 정보 노출은 공유 멤버 변수 때문에 다른 사용자 정보가 섞이는 경우다."
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "q": "행정안전부·KISA 소프트웨어 개발보안 가이드의 구현 단계 보안 약점 7개 항목에 해당하지 않는 것은?",
+      "choices": [
+        "입력 데이터 검증 및 표현",
+        "시간 및 상태",
+        "캡슐화",
+        "세션 통제"
+      ],
+      "answer": 4,
+      "explain": "구현 단계 7개 항목은 **입력 데이터 검증 및 표현, 보안 기능, 시간 및 상태, 에러 처리, 코드 오류, 캡슐화, API 오용**이다. **세션 통제**는 설계 단계 보안 분야(입력 데이터 검증 및 표현, 보안 기능, 에러 처리, 세션 통제)의 이름이다. 구현 단계에서 세션 관련 약점('잘못된 세션에 의한 데이터 정보 노출')은 캡슐화 항목에 들어간다."
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "q": "다음 Python 코드는 사용자가 입력한 계산식을 계산해 돌려준다. 실행 결과와 이 코드의 보안 약점을 바르게 짝지은 것은?",
+      "code": {
+        "lang": "python",
+        "src": "def calc(expr):\n    return eval(expr)   # 사용자가 입력한 계산식을 그대로 계산\n\nprint(calc(\"2*3+1\"))\nprint(calc(\"__import__('string').digits\"))"
+      },
+      "choices": [
+        "7과 0123456789가 출력된다 - 코드 삽입",
+        "7과 0123456789가 출력된다 - 운영체제 명령어 삽입",
+        "7이 출력되고, 두 번째 줄은 입력 문자열이 그대로 출력된다 - 코드 삽입",
+        "7이 출력되고, 두 번째 호출에서 오류가 난다 - XML 삽입"
+      ],
+      "answer": 1,
+      "explain": "eval()은 문자열을 **파이썬 코드로 실행**한다. 첫 호출은 7, 두 번째 호출은 string 모듈을 불러와 그 digits 값 0123456789를 돌려준다. 계산식 대신 모듈을 불러오는 코드를 넣어도 실행되므로 **코드 삽입**이다. 셸 명령이 아니라 언어 해석기(eval)로 실행되는 것이므로 운영체제 명령어 삽입이 아니다. 대응은 입력을 코드로 실행하지 않고, 꼭 필요하면 숫자·연산자만 화이트리스트로 허용하는 것이다."
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "q": "회원 정보를 XML 파일에 저장하고 //user[id='입력한 아이디' and pw='입력한 비밀번호'] 형태의 질의로 로그인을 확인한다. 공격자가 비밀번호 칸에 ' or '1'='1 을 넣자 비밀번호 없이 로그인되었다. 해당하는 보안 약점은?",
+      "choices": [
+        "SQL 삽입",
+        "부적절한 XML 외부 개체 참조(XXE)",
+        "XML 삽입",
+        "LDAP 삽입"
+      ],
+      "answer": 3,
+      "explain": "XML 문서를 조회하는 **XPath** 질의에 입력을 이어 붙여 조건을 항상 참으로 만든 것이므로 **XML 삽입**이다. 원리는 SQL 삽입과 같지만 대상이 DB 질의(SQL)가 아니라 XPath·XQuery다. XXE는 DTD에 외부 개체를 선언해 파서가 서버 파일을 읽게 하는 약점으로, 질의 조건 조작과는 다르다. 대응은 파라미터화된 XPath 질의와 특수문자 이스케이프다."
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "q": "보안 약점과 대응을 짝지은 것으로 옳지 않은 것은?",
+      "choices": [
+        "부적절한 XML 외부 개체 참조(XXE) - XML 파서에서 DTD와 외부 개체 처리를 끈다",
+        "경로 조작 및 자원 삽입 - 경로를 정규화한 뒤 기준 폴더 안에 있는지 확인한다",
+        "신뢰할 수 없는 데이터의 역직렬화 - 허용한 클래스만 복원하고 전자서명·HMAC으로 무결성을 확인한다",
+        "HTTP 응답 분할 - 헤더에 넣을 값의 < > 를 HTML 엔티티로 인코딩한다"
+      ],
+      "answer": 4,
+      "explain": "HTTP 응답 분할은 응답 **헤더**에 들어간 **CR(%0D)·LF(%0A)** 때문에 헤더가 끝나고 응답이 나뉘는 약점이다. 대응은 헤더 값에서 CR·LF를 제거하거나 거부하는 것이다. < > 를 HTML 엔티티로 바꾸는 출력 인코딩은 응답 본문에 스크립트가 섞이는 XSS 대응이고, CR·LF는 그대로 남는다. 나머지 짝은 모두 옳다."
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "q": "검색 결과 페이지가 검색어를 '○○에 대한 결과'처럼 그대로 다시 보여 준다. 공격자가 검색어 파라미터에 스크립트를 넣은 링크를 메일로 보냈고, 링크를 누른 사용자의 브라우저에서만 스크립트가 실행되었다. 스크립트는 서버에 저장되지 않았다. 이 공격은?",
+      "choices": [
+        "저장형 XSS",
+        "반사형 XSS",
+        "DOM 기반 XSS",
+        "크로스 사이트 요청 위조(CSRF)"
+      ],
+      "answer": 2,
+      "explain": "요청에 담긴 스크립트를 서버가 응답 페이지에 **그대로 되돌려 보내** 실행되는 것은 **반사형(Reflected) XSS**다. 저장형(Stored) XSS는 게시글처럼 서버에 저장된 스크립트가 그 글을 여는 모든 사용자에게 실행되는 것이고, DOM 기반 XSS는 서버 응답이 아니라 브라우저의 자바스크립트가 URL 값 등을 페이지에 넣으면서 생긴다. CSRF는 스크립트 실행이 아니라 피해자 권한으로 요청을 보내게 하는 공격이다."
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "q": "XSS로 세션 쿠키를 훔쳐 가는 피해를 줄이려고, 브라우저의 자바스크립트(document.cookie)가 쿠키를 읽지 못하게 하는 쿠키 속성은?",
+      "choices": [
+        "Secure",
+        "SameSite",
+        "HttpOnly",
+        "Domain"
+      ],
+      "answer": 3,
+      "explain": "**HttpOnly**를 붙인 쿠키는 HTTP 요청에만 실려 가고 스크립트로는 읽을 수 없어, XSS가 실행돼도 세션 쿠키를 빼 가기 어렵다. **Secure**는 HTTPS로만 쿠키를 보내게 하는 속성(도청 대비), **SameSite**는 다른 사이트에서 시작된 요청에 쿠키를 싣지 않게 하는 속성(CSRF 대비)이다. Domain은 쿠키를 보낼 도메인 범위를 정할 뿐 보안 속성이 아니다."
+    },
+    {
+      "id": "q35",
+      "type": "choice",
+      "q": "다음 Java 코드를 실행한 결과와 해당하는 보안 약점을 바르게 짝지은 것은?",
+      "code": {
+        "lang": "java",
+        "src": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    static Map<String, String> roles = new HashMap<>();\n\n    public static void main(String[] args) {\n        roles.put(\"kim\", \"admin\");\n        System.out.println(\"start\");\n        String role = roles.get(\"lee\");\n        if (role.equals(\"admin\"))\n            System.out.println(\"관리자\");\n        System.out.println(\"end\");\n    }\n}"
+      },
+      "choices": [
+        "start만 출력된 뒤 예외로 비정상 종료된다 - 널 포인터 역참조",
+        "start와 end가 출력된다 - 널 포인터 역참조",
+        "start만 출력된 뒤 예외로 비정상 종료된다 - 초기화되지 않은 변수 사용",
+        "컴파일 오류가 난다 - 초기화되지 않은 변수 사용"
+      ],
+      "answer": 1,
+      "explain": "Map에 없는 키 lee로 get()하면 **null**이 돌아온다. 그 값으로 role.equals()를 부르면 **NullPointerException**이 나 start만 출력되고 프로그램이 멈춘다. null일 수 있는 참조를 확인 없이 쓴 **널 포인터 역참조**(코드 오류 항목)다. role은 null로 값이 정해져 있으므로 초기화되지 않은 변수가 아니고 컴파일도 된다. 대응은 null 검사, 또는 \"admin\".equals(role)처럼 상수 쪽에서 비교하는 것이다."
+    },
+    {
+      "id": "q36",
+      "type": "choice",
+      "q": "'취약한 API 사용' 약점을 피하려고 sprintf 대신 snprintf로 바꾼 C 코드다. 실행 결과는?",
+      "code": {
+        "lang": "c",
+        "src": "#include <stdio.h>\n\nint main(void) {\n    char buf[8];\n    int n = snprintf(buf, sizeof buf, \"%s\", \"ABCDEFGHIJ\");\n    printf(\"%s %d\\n\", buf, n);\n    return 0;\n}"
+      },
+      "choices": [
+        "ABCDEFG 10",
+        "ABCDEFGH 8",
+        "ABCDEFGHIJ 10",
+        "ABCDEFG 7"
+      ],
+      "answer": 1,
+      "explain": "snprintf는 버퍼 크기(8)를 넘겨 쓰지 않는다. 마지막 칸에는 문자열 끝 표시(\\0)를 넣으므로 실제 글자는 **7개(ABCDEFG)**만 들어간다. 반환값은 실제로 쓴 수가 아니라 **크기 제한이 없었다면 쓸 글자 수(10)**다. 그래서 반환값이 버퍼 크기 이상이면 잘렸다는 뜻이다. sprintf였다면 10글자와 \\0을 8바이트 버퍼에 써서 메모리 버퍼 오버플로가 났다."
+    },
+    {
+      "id": "q37",
+      "type": "choice",
+      "q": "입력값 검증에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "화이트리스트 검증은 허용할 형식·값만 정해 두고 나머지를 거부한다",
+        "블랙리스트 검증은 인코딩을 바꾸거나 대소문자를 섞은 우회 입력을 놓치기 쉽다",
+        "파라미터 바인딩은 질의 구조를 먼저 확정하고 입력은 값으로만 넣는다",
+        "위험 문자를 충분히 등록한 블랙리스트는 화이트리스트보다 안전하므로 블랙리스트를 우선 적용한다"
+      ],
+      "answer": 4,
+      "explain": "위험한 것을 골라 막는 **블랙리스트**는 아무리 늘려도 새로운 우회 표현(인코딩 변경, 대소문자 섞기, 다른 특수문자)을 모두 막을 수 없다. 그래서 개발보안 가이드는 허용할 것만 정하는 **화이트리스트**를 기본으로 한다. 나머지 설명은 모두 옳다."
+    },
+    {
+      "id": "q38",
+      "type": "choice",
+      "q": "파일 다운로드 기능에서 경로 조작을 막으려고 만든 검사 함수다. 실행 결과를 차례로 바르게 나열한 것은?",
+      "code": {
+        "lang": "python",
+        "src": "import posixpath\n\nBASE = \"/app/files\"\n\ndef check(name):\n    p = posixpath.normpath(posixpath.join(BASE, name))\n    return p if p.startswith(BASE + \"/\") else \"거부\"\n\nprint(check(\"report.pdf\"))\nprint(check(\"../../etc/passwd\"))\nprint(check(\"img/../report.pdf\"))"
+      },
+      "choices": [
+        "/app/files/report.pdf, 거부, /app/files/report.pdf",
+        "/app/files/report.pdf, /etc/passwd, /app/files/report.pdf",
+        "/app/files/report.pdf, 거부, 거부",
+        "/app/files/report.pdf, /app/files/../../etc/passwd, /app/files/img/../report.pdf"
+      ],
+      "answer": 1,
+      "explain": "normpath는 경로의 ..를 실제로 계산해 정리(**정규화**)한다. ../../etc/passwd는 /app/files에서 두 단계 올라가 **/etc/passwd**가 되어 기준 폴더 밖이므로 거부된다. img/../report.pdf는 img로 들어갔다 나와 /app/files/report.pdf가 되므로 허용된다. 정규화 없이 문자열만 보고 판단하면 ..가 섞인 경로를 기준 폴더 안으로 잘못 볼 수 있다. 이것이 '경로를 정규화한 뒤 기준 폴더 안인지 확인'하라는 대응이다."
     }
   ]
 }

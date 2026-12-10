@@ -881,6 +881,160 @@
    ],
    "answer": 2,
    "explain": "\"10\"은 100 // 10 = 10. \"x\"는 int()로 바꿀 수 없어 **ValueError**라 V. \"0\"은 int 변환은 되지만 100 // 0에서 **ZeroDivisionError**라 Z다. 예외를 처리했으므로 반복은 끝까지 이어진다. // 는 정수 몫이라 10.0이 아니라 10이다."
+  },
+  {
+   "id": "q29",
+   "type": "choice",
+   "q": "C 언어의 이스케이프 문자와 뜻을 짝지은 것으로 옳지 않은 것은?",
+   "choices": [
+    "\\\" - 큰따옴표 문자",
+    "\\r - 새 줄을 추가하고 다음 줄 맨 앞으로 이동",
+    "\\t - 수평 탭",
+    "\\0 - 문자열의 끝을 나타내는 널 문자"
+   ],
+   "answer": 2,
+   "explain": "\\r(캐리지 리턴)은 줄을 바꾸지 않고 **커서를 현재 줄 맨 앞으로** 옮긴다. 새 줄로 넘기는 것은 \\n(줄바꿈)이다. \\t는 탭, \\0은 널 문자, \\\"는 큰따옴표로 옳다."
+  },
+  {
+   "id": "q30",
+   "type": "choice",
+   "q": "Java의 Scanner로 입력 'Kim Hana'를 받을 때, 공백 앞까지인 'Kim' 한 단어만 읽어 오는 메서드는?",
+   "choices": [
+    "next()",
+    "nextLine()",
+    "nextInt()",
+    "nextDouble()"
+   ],
+   "answer": 1,
+   "explain": "**next()**는 공백 전까지 한 단어를 읽는다. nextLine()은 줄 끝까지 'Kim Hana' 전체를 읽고, nextInt()·nextDouble()은 정수·실수를 읽으므로 'Kim'을 만나면 예외(InputMismatchException)가 난다."
+  },
+  {
+   "id": "q31",
+   "type": "choice",
+   "q": "정수 두 개를 받아 정수를 돌려주는 함수 add를 main 위에서 미리 선언하려 한다. C 함수 원형으로 옳은 것은?",
+   "choices": [
+    "int add(int a, int b)",
+    "add(int a, int b) int;",
+    "int add(int a, int b) { }",
+    "int add(int, int);"
+   ],
+   "answer": 4,
+   "explain": "함수 원형은 **반환형 이름(매개변수 타입 목록);** 꼴로 본문 없이 쓰고 세미콜론으로 끝낸다. 매개변수 이름은 생략해도 된다. 세미콜론이 없는 것은 원형이 아니고, 중괄호 본문이 붙으면 원형이 아니라 함수 정의다. 반환형은 이름 앞에 쓴다."
+  },
+  {
+   "id": "q32",
+   "type": "choice",
+   "q": "Java 패키지와 그 패키지에 들어 있는 클래스를 짝지은 것으로 옳지 않은 것은?",
+   "choices": [
+    "java.lang - ArrayList",
+    "java.util - Scanner",
+    "java.io - BufferedReader",
+    "java.net - Socket"
+   ],
+   "answer": 1,
+   "explain": "ArrayList는 HashMap·Scanner·Random과 함께 **java.util**에 있다. java.lang에는 String·Math·System·Integer 같은 기본 클래스가 있고 import 없이 쓴다. BufferedReader는 입출력(java.io), Socket은 네트워크(java.net)로 옳다."
+  },
+  {
+   "id": "q33",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double x = -2.5;\n    printf(\"%.0f %.0f \", ceil(x), floor(x));\n    printf(\"%.1f %.0f\\n\", fabs(x), pow(2, 10));\n    return 0;\n}"
+   },
+   "choices": [
+    "-2 -3 -2.5 1024",
+    "-3 -2 2.5 20",
+    "-2 -3 2.5 1024",
+    "-3 -2 2.5 1024"
+   ],
+   "answer": 3,
+   "explain": "ceil은 그 수보다 크거나 같은 가장 작은 정수(올림)라 ceil(-2.5)는 **-2**, floor는 작거나 같은 가장 큰 정수(내림)라 floor(-2.5)는 **-3**이다. 음수에서 올림·내림 방향을 거꾸로 생각하기 쉽다. fabs는 실수 절댓값 2.5, pow(2, 10)은 2의 10제곱 1024다(%.0f라 소수점 아래 없이 출력)."
+  },
+  {
+   "id": "q34",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[20] = \"ab\";\n    char b[20];\n    strcat(a, \"cd\");\n    strcpy(b, a);\n    b[1] = 'X';\n    int n = strlen(a);\n    printf(\"%d %s %s %d\\n\", n, a, b, strcmp(a, b) > 0);\n    return 0;\n}"
+   },
+   "choices": [
+    "4 aXcd aXcd 0",
+    "2 abcd aXcd 1",
+    "4 abcd aXcd 0",
+    "4 abcd aXcd 1"
+   ],
+   "answer": 4,
+   "explain": "strcat으로 a는 \"abcd\"(길이 4)가 되고, strcpy는 a의 내용을 b에 **복사**하므로 b[1]을 바꿔도 a는 그대로다. b는 \"aXcd\". strcmp는 앞에서부터 문자 코드를 비교하는데 두 번째 글자 'b'(98)가 'X'(88)보다 크므로 a가 더 커서 양수를 돌려준다. 그래서 strcmp(a, b) > 0은 참 **1**이다. 대문자가 소문자보다 코드가 작다."
+  },
+  {
+   "id": "q35",
+   "type": "choice",
+   "q": "다음 Java 프로그램의 실행 결과는? (빈칸 한 칸은 _로 나타낸다)",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        System.out.printf(\"[%4d][%-4s][%.2f]%n\", 7, \"ok\", 2.0 / 3);\n    }\n}"
+   },
+   "choices": [
+    "[___7][ok__][0.67]",
+    "[7___][__ok][0.67]",
+    "[___7][ok__][0.66]",
+    "[0007][ok__][0.67]"
+   ],
+   "answer": 1,
+   "explain": "System.out.printf는 C와 같은 서식을 쓴다. %4d는 4칸 **오른쪽 정렬**(___7), %-4s는 4칸 **왼쪽 정렬**(ok__), %.2f는 2.0/3 = 0.666…을 소수점 아래 둘째 자리로 **반올림**해 0.67이다. 0으로 채우려면 %04d처럼 0을 붙여야 한다. %n은 줄바꿈이다."
+  },
+  {
+   "id": "q36",
+   "type": "choice",
+   "q": "다음 Python 코드의 실행 결과는?",
+   "code": {
+    "lang": "python",
+    "src": "data = [1, 2]\ninfo = {\"k\": 5}\nr = \"\"\nfor t in [0, 1, 2, 3]:\n    try:\n        if t == 0: r += str(data[2])\n        if t == 1: r += str(info[\"x\"])\n        if t == 2: r += \"1\" + 1\n        if t == 3: raise ValueError(\"v\")\n    except (IndexError, KeyError):\n        r += \"L\"\n    except TypeError:\n        r += \"T\"\n    except Exception as e:\n        r += str(e)\nprint(r)"
+   },
+   "choices": [
+    "ILTv",
+    "LLTv",
+    "LKTv",
+    "LLTValueError"
+   ],
+   "answer": 2,
+   "explain": "t=0은 data[2]로 IndexError, t=1은 없는 키 \"x\"로 KeyError인데 except (IndexError, KeyError)처럼 **튜플로 묶어** 한 블록에서 둘 다 잡으므로 둘 다 L이다. t=2는 문자열과 정수 더하기라 TypeError → T. t=3의 ValueError(\"v\")는 앞의 except에 맞지 않아 except Exception as e에서 잡히고, str(e)는 예외 이름이 아니라 **메시지** \"v\"다. 결과는 LLTv."
+  },
+  {
+   "id": "q37",
+   "type": "choice",
+   "q": "다음 Java 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    static void inner() {\n        try {\n            System.out.print(\"1\");\n            String s = null;\n            s.length();\n            System.out.print(\"2\");\n        } catch (ArithmeticException e) {\n            System.out.print(\"3\");\n        } finally {\n            System.out.print(\"4\");\n        }\n        System.out.print(\"5\");\n    }\n\n    public static void main(String[] args) {\n        try {\n            inner();\n            System.out.print(\"6\");\n        } catch (NullPointerException e) {\n            System.out.print(\"7\");\n        }\n        System.out.println(\"8\");\n    }\n}"
+   },
+   "choices": [
+    "14578",
+    "13458",
+    "1458",
+    "1478"
+   ],
+   "answer": 4,
+   "explain": "inner에서 1을 출력한 뒤 s.length()에서 **NullPointerException**이 난다. inner의 catch는 ArithmeticException만 잡으므로 맞지 않는다. 그래도 finally는 항상 실행되어 4를 출력하고, 처리되지 않은 예외는 inner를 빠져나가 호출한 main으로 넘어간다. 그래서 5와 6은 건너뛰고 main의 catch가 7, 그 뒤 8을 출력한다. 결과는 1478."
+  },
+  {
+   "id": "q38",
+   "type": "choice",
+   "q": "다음 Python 코드의 실행 결과는? (빈칸 한 칸은 _, 줄바꿈은 / 로 나타낸다)",
+   "code": {
+    "lang": "python",
+    "src": "print(f\"[{'ab':>4}][{'ab':<4}][{'ab':^4}]\")\nprint(\"[%5.1f][%-3d]\" % (3.14159, 7))"
+   },
+   "choices": [
+    "[__ab][ab__][_ab_] / [3.1__][7__]",
+    "[__ab][ab__][ab__] / [_3.14][7__]",
+    "[__ab][ab__][_ab_] / [__3.1][7__]",
+    "[ab__][__ab][_ab_] / [__3.1][__7]"
+   ],
+   "answer": 3,
+   "explain": "f-string 서식에서 **>는 오른쪽, <는 왼쪽, ^는 가운데** 정렬이고 4는 전체 칸 수다. 'ab'를 4칸 가운데 정렬하면 양쪽에 한 칸씩(_ab_). % 서식은 C와 같아 %5.1f는 3.1을 5칸 오른쪽 정렬(__3.1), %-3d는 7을 3칸 왼쪽 정렬(7__)한다."
   }
  ]
 }

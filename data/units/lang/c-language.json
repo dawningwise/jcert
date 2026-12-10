@@ -721,6 +721,164 @@
    ],
    "answer": 1,
    "explain": "m[1]은 1행의 첫 원소 m[1][0]의 주소라 p는 4를 가리키고, *(p + 1)은 m[1][1] = 5다. *m은 0행의 첫 원소 주소라 *(*m + 2)는 m[0][2] = 3이고, p[0] = 4를 더해 7이다. *(m + 1)은 1행이고 거기서 2칸 간 *(*(m + 1) + 2)는 m[1][2] = 6이다. m[1]을 0행으로 보면 2가 나온다."
+  },
+  {
+   "id": "q29",
+   "type": "choice",
+   "q": "C 언어에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "벨 연구소의 데니스 리치가 UNIX 운영체제를 개발하는 데 쓰면서 널리 퍼졌다.",
+    "포인터로 메모리 주소를 직접 다룰 수 있다.",
+    "문자열 타입이 따로 없어 char 배열 끝에 널 문자('\\0')를 붙여 문자열을 표현한다.",
+    "클래스와 상속을 문법으로 지원하는 객체지향 언어다."
+   ],
+   "answer": 4,
+   "explain": "C는 함수 중심의 **절차적 언어**로 클래스·상속이 없다. C에 클래스를 더한 객체지향 언어가 C++이다. 나머지는 모두 C의 특징이다."
+  },
+  {
+   "id": "q30",
+   "type": "choice",
+   "q": "본문을 먼저 실행한 뒤 조건을 검사하므로, 조건이 처음부터 거짓이어도 본문이 최소 한 번은 실행되는 C의 반복문은?",
+   "choices": [
+    "do-while",
+    "while",
+    "for",
+    "switch"
+   ],
+   "answer": 1,
+   "explain": "**do-while**은 조건 검사가 본문 뒤에 있어 최소 1번 실행된다. while과 for는 조건을 먼저 검사하므로 한 번도 실행되지 않을 수 있다. switch는 반복문이 아니라 선택문이다."
+  },
+  {
+   "id": "q31",
+   "type": "choice",
+   "q": "C의 제어문에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "switch에서 case 끝에 break가 없으면 아래 case의 문장도 이어서 실행한다.",
+    "continue를 만나면 남은 본문을 건너뛰고 다음 반복으로 넘어간다.",
+    "이중 반복문의 안쪽에서 break를 실행하면 바깥쪽 반복문까지 한 번에 빠져나간다.",
+    "맞는 case가 없으면 default의 문장을 실행한다."
+   ],
+   "answer": 3,
+   "explain": "break는 **자기를 감싼 가장 가까운** 반복문(또는 switch) 하나만 빠져나간다. 안쪽에서 break하면 바깥쪽 반복은 계속된다. case에 break가 없을 때 아래로 이어지는 것은 fall-through다."
+  },
+  {
+   "id": "q32",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int i, j, cnt = 0;\n    for (i = 1; i <= 3; i++) {\n        for (j = 1; j <= 3; j++) {\n            if (j > i) break;\n            cnt += j;\n        }\n    }\n    printf(\"%d %d %d\\n\", cnt, i, j);\n    return 0;\n}"
+   },
+   "choices": [
+    "10 4 4",
+    "10 3 3",
+    "14 4 4",
+    "6 4 4"
+   ],
+   "answer": 1,
+   "explain": "break는 안쪽 for만 끝낸다. i = 1이면 j = 1만 더하고(1), i = 2이면 1 + 2(3), i = 3이면 1 + 2 + 3(6)을 더해 cnt = **10**. i = 3일 때 안쪽 반복은 j가 4가 되어 조건으로 끝나고, 바깥 반복도 i가 4가 되어 끝나므로 i = 4, j = 4다."
+  },
+  {
+   "id": "q33",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char *p = \"HELLO\";\n    printf(\"%s %c %c\\n\", p + 2, *(p + 1), *p + 1);\n    return 0;\n}"
+   },
+   "choices": [
+    "LLO E I",
+    "LLO E E",
+    "HELLO E I",
+    "L E I"
+   ],
+   "answer": 1,
+   "explain": "p + 2는 세 번째 글자의 주소라 %s로 그 위치부터 널 문자 전까지 \"LLO\"를 출력한다. *(p + 1)은 두 번째 글자 'E'다. *p + 1은 *가 먼저라 'H' + 1 = 'I'다. 다음 글자를 뜻하는 *(p + 1)과 구분한다."
+  },
+  {
+   "id": "q34",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char *s[3] = {\"apple\", \"kiwi\", \"melon\"};\n    printf(\"%c%c %s \", s[1][0], *s[2], s[0] + 3);\n    printf(\"%d\\n\", (int)strlen(s[1]));\n    return 0;\n}"
+   },
+   "choices": [
+    "km le 4",
+    "km le 5",
+    "ka le 4",
+    "km apple 4"
+   ],
+   "answer": 1,
+   "explain": "s는 문자열 3개의 시작 주소를 담은 **포인터 배열**이다. s[1][0]은 \"kiwi\"의 첫 글자 k, *s[2]는 \"melon\"의 첫 글자 m이다. s[0] + 3은 \"apple\"의 네 번째 글자부터라 \"le\", strlen(s[1])은 널 문자를 빼고 4다."
+  },
+  {
+   "id": "q35",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nstruct P {\n    int x;\n    int y;\n};\n\nvoid f(struct P a) { a.x = 100; }\nvoid g(struct P *a) { a->y = 200; }\n\nint main(void) {\n    struct P p = {1, 2};\n    f(p);\n    g(&p);\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}"
+   },
+   "choices": [
+    "1 200",
+    "100 200",
+    "1 2",
+    "100 2"
+   ],
+   "answer": 1,
+   "explain": "구조체도 그냥 넘기면 **값에 의한 호출**이라 f는 복사본의 x만 바꾸고 원본 p.x는 1 그대로다. g는 주소를 받아 -> 로 원본 멤버 y를 바꾼다. 배열과 달리 구조체 변수는 넘길 때 통째로 복사된다."
+  },
+  {
+   "id": "q36",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는? (cnt는 fib가 호출된 총 횟수다)",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint cnt = 0;\n\nint fib(int n) {\n    cnt++;\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    int r = fib(5);\n    printf(\"%d %d\\n\", r, cnt);\n    return 0;\n}"
+   },
+   "choices": [
+    "5 15",
+    "5 9",
+    "8 15",
+    "5 16"
+   ],
+   "answer": 1,
+   "explain": "fib(5) = 5. 호출 횟수를 C(n)이라 하면 C(0) = C(1) = 1, C(n) = 1 + C(n − 1) + C(n − 2)이다. C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 1 + 9 + 5 = **15**. 같은 값을 여러 번 다시 계산하므로 재귀 피보나치는 호출 수가 빠르게 늘어난다."
+  },
+  {
+   "id": "q37",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"ab1c\";\n    int i, x = 0;\n    for (i = 0; s[i] != '\\0'; i++) {\n        switch (s[i]) {\n            case 'a': x += 1;\n            case 'b': x += 10;\n                break;\n            case '1': continue;\n            default: x += 100;\n        }\n        x *= 2;\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+   },
+   "choices": [
+    "328",
+    "456",
+    "248",
+    "164"
+   ],
+   "answer": 1,
+   "explain": "'a': case 'a'에 break가 없어 case 'b'까지 실행(fall-through) → 11, x *= 2 → 22. 'b': 32 → 64. '1': continue는 switch가 아니라 **for의 다음 반복**으로 가므로 x *= 2도 건너뛴다 → 64. 'c': default → 164 → **328**. continue를 break처럼 보면 456, fall-through를 빠뜨리면 248이 나온다."
+  },
+  {
+   "id": "q38",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main(void) {\n    int a[5] = {5, 1, 4, 2, 3};\n    int i;\n    for (i = 0; i < 4; i++)\n        if (a[i] > a[i + 1])\n            swap(&a[i], &a[i + 1]);\n    for (i = 0; i < 5; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   "choices": [
+    "1 4 2 3 5",
+    "1 2 3 4 5",
+    "5 1 4 2 3",
+    "1 4 5 2 3"
+   ],
+   "answer": 1,
+   "explain": "이웃한 두 값을 비교해 앞이 크면 swap으로 맞바꾼다(버블 정렬 1회전). 5가 계속 뒤로 밀려 1 5 4 2 3 → 1 4 5 2 3 → 1 4 2 5 3 → 1 4 2 3 5. 한 회전만 하므로 가장 큰 값만 맨 뒤로 가고 전체가 정렬되지는 않는다. swap은 주소를 받아 원본 배열을 바꾼다."
   }
  ]
 }
