@@ -134,16 +134,22 @@ const table = (t, cell = rich) => `${t.caption ? `<p class="tcap">${esc(t.captio
 // ───────── 용어 사전 (data/terms/과목.json, catalog.json의 glossaries에 등록) ─────────
 // 단원 설명·풀이에 나오는 용어 글자에 자동으로 링크를 걸고, 누르면 뜻풀이 창을 띄운다.
 // 문제(지문·보기)에는 걸지 않는다: 답을 미리 알려 줄 수 있어서.
-const GL = new Map(); // 과목 → { key, list, byId, bySurface, re }
+const GL = new Map(); // 과목 → { key, list, byId, reBy: 단원 → { re, by: 표기 → 용어 } }
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function gloss(subject) {
   const key = subject;
   if (!GL.has(key)) {
     const m = (C.glossaries || []).find(g => g.subject === subject);
-    GL.set(key, (m ? load(m.file) : Promise.resolve({ terms: [] })).catch(() => ({ terms: [] })).then(d => {
-      const list = d.terms || [], byId = new Map(list.map(t => [t.id, t])), bySurface = new Map();
-      list.forEach(t => [t.term, ...(t.aka || [])].forEach(n => bySurface.set(esc(n), t.id)));
-      const g = { key, subject, list, byId, bySurface, reBy: new Map() };
+    GL.set(key, (m ? load(m.file) : Promise.resolve({ terms: [] })).catch(() => ({ terms: [] })).then(async d => {
+      // 실기 사전의 {"from":"db","id":…}: 필기 사전 용어를 빌려 와 실기 단원에 건다. 누르면 원래 과목 사전(home)의 창이 열린다
+      const list = (await Promise.all((d.terms || []).map(async t => {
+        if (!t.from) return t;
+        const src = (await gloss(t.from)).byId.get(t.id);
+        // also: 실기 본문에서만 쓰는 다른 표기, skip: 그 단원에서 뜻이 여럿이라 걸지 않을 표기(예: MAC)
+        return src && { ...src, aka: [...(src.aka || []).filter(a => !t.skip?.includes(a)), ...(t.also || [])], units: t.units, home: t.from };
+      }))).filter(Boolean), byId = new Map();
+      list.forEach(t => byId.has(t.id) || byId.set(t.id, t)); // 실기 사전은 id가 같은 다른 과목 용어를 빌릴 수 있음: 창은 home으로 열리므로 첫 번째만
+      const g = { key, subject, list, byId, reBy: new Map() };
       GL.set(key, Object.assign(Promise.resolve(g), { ready: g }));
       return g;
     }));
@@ -152,26 +158,27 @@ function gloss(subject) {
 }
 const glossNow = subject => GL.get(subject)?.ready; // 이미 불러온 사전 (없으면 undefined)
 // 단원 uid에서 찾을 용어: 그 단원을 units에 적은 용어만 (다른 단원의 비슷한 낱말에 잘못 걸리지 않게)
+// 표기 → 용어는 단원마다 따로: 실기 사전에서는 '상속'이 Java 단원과 Python 단원에서 다른 용어일 수 있음
 function termRe(g, uid) {
   if (!g.reBy.has(uid)) {
-    // 긴 말부터: '슈퍼키'가 '키'보다 먼저 걸리게
-    const names = [...g.bySurface].filter(([, id]) => { const u = g.byId.get(id).units; return !u?.length || u.includes(uid); })
-      .map(([n]) => n).sort((a, b) => b.length - a.length);
-    g.reBy.set(uid, names.length ? new RegExp(names.map(reEsc).join('|'), 'g') : null);
+    const by = new Map();
+    g.list.filter(t => !t.units?.length || t.units.includes(uid)).forEach(t => [t.term, ...(t.aka || [])].forEach(n => by.set(esc(n), t)));
+    const names = [...by.keys()].sort((a, b) => b.length - a.length); // 긴 말부터: '슈퍼키'가 '키'보다 먼저 걸리게
+    g.reBy.set(uid, names.length ? { re: new RegExp(names.map(reEsc).join('|'), 'g'), by } : null);
   }
   return g.reBy.get(uid);
 }
 // rich()로 만든 HTML의 글자 부분에서만 용어를 찾아 버튼으로 감싼다. used: 한 묶음(카드·풀이) 안에서 용어마다 첫 번째만
 function linkTerms(html, g, uid, used = new Set()) {
-  const re = g && termRe(g, uid);
+  const { re, by } = (g && termRe(g, uid)) || {};
   if (!re) return html;
   const AN = /[A-Za-z0-9]/; // 'SOA'가 'SOAP' 안에서 걸리지 않게: 영문·숫자 끝은 앞뒤도 영문·숫자가 아니어야 함
   return html.split(/(<[^>]+>)/).map((part, i) => i % 2 ? part : part.replace(re, (w, at, s) => {
     if ((AN.test(w[0]) && AN.test(s[at - 1] || '')) || (AN.test(w.at(-1)) && AN.test(s[at + w.length] || ''))) return w;
-    const id = g.bySurface.get(w);
-    if (used.has(id)) return w;
-    used.add(id);
-    return `<button type="button" class="term" data-g="${g.key}" data-term="${esc(id)}">${w}</button>`;
+    const t = by.get(w);
+    if (used.has(t)) return w;
+    used.add(t);
+    return `<button type="button" class="term" data-g="${t.home || g.key}" data-term="${esc(t.id)}">${w}</button>`;
   })).join('');
 }
 // ───────── 창(dialog) 공통: 휴대폰 '뒤로' 버튼이 페이지 대신 맨 위 창을 닫도록 기록을 한 칸씩 추가 ─────────
@@ -215,7 +222,7 @@ async function openTerm(subject, id, push = true) {
     <p class="def">${rich(t.def)}</p>
     ${t.ex ? `<p class="ex"><b>예</b>${rich(t.ex)}</p>` : ''}
     ${figs(t.figure)}
-    ${sees.length ? `<div class="see"><b>함께 보기</b>${sees.map(s => `<button type="button" class="chip" data-g="${g.key}" data-term="${esc(s.id)}">${esc(s.term)}</button>`).join('')}</div>` : ''}
+    ${sees.length ? `<div class="see"><b>함께 보기</b>${sees.map(s => `<button type="button" class="chip" data-g="${s.home || g.key}" data-term="${esc(s.id)}">${esc(s.term)}</button>`).join('')}</div>` : ''}
     ${units.length ? `<div class="see"><b>나오는 단원</b>${units.map(u => `<a class="chip" href="#unit-${esc(u.id)}">${esc(u.title)}</a>`).join('')}</div>` : ''}
     <a class="linkbtn" href="#terms-${esc(subject)}">${esc(subj(subject).name)} 용어 사전 전체 보기</a>`;
   hydrateFigs($('#termBody'));
@@ -394,6 +401,7 @@ async function vPrac() {
   const { exam: ex, groups, majors } = P();
   const { us } = await subjProg(PRAC);
   const n = pracMockN(us), mins = Math.round(n * ex.minutes / ex.questions);
+  const g = await gloss(PRAC);
   return `<h1>실기</h1>
   <div class="exam prac"><div class="exam-t"><span>${esc(ex.name)} · ${esc(ex.subject)}</span><b>${esc(ex.format)} ${ex.questions}문항 안팎 · ${clock(ex.minutes * 60e3).replace(/:00$/, '').replace(':', '시간 ')}분</b></div>
     <div class="exam-s"><span>100점 만점 ${ex.pass}점 이상 합격</span><span>여러 칸은 칸마다 부분 점수</span><span>필기 합격 후 응시</span></div></div>
@@ -402,6 +410,7 @@ async function vPrac() {
     <li><b>용어</b>는 한글이나 영문 중 하나를 정확히. 이 앱은 띄어쓰기·대소문자는 따지지 않는다.</li>
     <li><b>SQL 작성</b>처럼 답이 여러 모양인 문제는 써 본 뒤 모범 답안과 비교해 스스로 채점한다.</li>
     <li>표기만 달라 틀렸다고 나오면 <b>맞게 썼어요</b>를 누른다.</li></ul></section>
+  ${g.list.length ? `<a class="glossbtn" href="#terms-${PRAC}"><b>실기 용어 사전</b><span>용어 ${g.list.length}개 뜻풀이 · 한자 풀이</span></a>` : ''}
   ${n ? `<a class="btn" href="#mock-prac">실기 모의고사 ${n}문제 · ${mins}분</a>` : ''}
   ${groups.map(g => { const gu = us.filter(u => u.major === g.no); return gu.length ? `<section class="major"><h2 class="ugroup"><span class="mno">${g.no}</span>${esc(g.title)}</h2><ol class="units">${gu.map(unitLi).join('')}</ol></section>` : ''; }).join('') || '<div class="empty">실기 단원을 준비하고 있어요.</div>'}
   <details class="card crit"><summary>실기 출제기준 주요항목 ${majors.length}개와 단원</summary>
@@ -468,7 +477,7 @@ async function vUnit(id) {
   ${rel.length ? `<div class="see rel"><b>개념은 필기 단원에서</b>${rel.map(x => `<a class="chip" href="#unit-${esc(x.id)}">${esc(subj(x.subject).short)} · ${esc(x.title.split(':')[0])}</a>`).join('')}</div>` : ''}
   ${u.summary ? `<p class="lead">${linkTerms(rich(u.summary), g, u.id)}</p>` : ''}
   ${mindmap(u)}
-  ${key.length ? `<section class="keyterms"><h3>이 단원 용어 <small>눌러서 뜻 보기</small></h3><div>${key.map(t => `<button type="button" class="chip" data-g="${g.key}" data-term="${esc(t.id)}">${esc(t.term)}</button>`).join('')}</div></section>` : ''}
+  ${key.length ? `<section class="keyterms"><h3>이 단원 용어 <small>눌러서 뜻 보기</small></h3><div>${key.map(t => `<button type="button" class="chip" data-g="${t.home || g.key}" data-term="${esc(t.id)}">${esc(t.term)}</button>`).join('')}</div></section>` : ''}
   <h2>자세히 보기</h2>
   ${u.cards.map((c, idx) => card(c, c.kind === 'warn' ? 0 : k++, idx, g, u.id)).join('')}
   <div class="dock"><a class="btn" href="#quiz-${esc(u.id)}">확인문제 ${n}개 풀기</a></div>`;
@@ -506,17 +515,17 @@ async function vExams() {
 
 // ───────── 화면: 용어 사전 (#terms-과목) ─────────
 async function vTerms(subject) {
-  const gs = await Promise.all(SUBJ().map(s => gloss(s)));
+  const gs = await Promise.all([...SUBJ(), ...(P() ? [PRAC] : [])].map(s => gloss(s)));
   const has = gs.filter(g => g.list.length);
   if (!has.length) return '<h1>용어 사전</h1><div class="empty">용어 사전을 준비하고 있어요.</div>';
   const g = has.find(x => x.subject === subject) || has[0];
   // 단원별로 묶음. 한 용어가 여러 단원에 나오면 첫 단원에만
   const units = unitsOf(g.subject), seen = new Set();
-  const groups = units.map(u => ({ title: u.title, ts: g.list.filter(t => t.units?.includes(u.id) && !seen.has(t.id) && seen.add(t.id)) }));
-  const rest = g.list.filter(t => !seen.has(t.id));
+  const groups = units.map(u => ({ title: u.title, ts: g.list.filter(t => t.units?.includes(u.id) && !seen.has(t) && seen.add(t)) }));
+  const rest = g.list.filter(t => !seen.has(t));
   if (rest.length) groups.push({ title: '그 밖의 용어', ts: rest });
-  const item = t => `<li data-s="${esc([t.term, ...(t.aka || []), t.en || '', t.hanja || '', t.def].join(' ').toLowerCase())}"><button type="button" class="titem" data-g="${g.key}" data-term="${esc(t.id)}"><b>${esc(t.term)}${t.hanja ? ` <small class="hjs" lang="ko">${esc(t.hanja)}</small>` : ''}${t.en ? ` <small class="ens" lang="en">${esc(t.en)}</small>` : ''}</b><span>${esc(t.def)}</span></button></li>`;
-  return `<a class="back" href="#study-${esc(g.subject)}">← ${esc(subj(g.subject).short)} 단원 목록</a>
+  const item = t => `<li data-s="${esc([t.term, ...(t.aka || []), t.en || '', t.hanja || '', t.def].join(' ').toLowerCase())}"><button type="button" class="titem" data-g="${t.home || g.key}" data-term="${esc(t.id)}"><b>${esc(t.term)}${t.hanja ? ` <small class="hjs" lang="ko">${esc(t.hanja)}</small>` : ''}${t.en ? ` <small class="ens" lang="en">${esc(t.en)}</small>` : ''}</b><span>${esc(t.def)}</span></button></li>`;
+  return `<a class="back" href="${homeOf(g.subject)}">← ${esc(subj(g.subject).short)} 단원 목록</a>
   <h1>용어 사전</h1>
   <nav class="chips">${has.map(x => `<a href="#terms-${esc(x.subject)}" class="${x === g ? 'on' : ''}">${esc(subj(x.subject).short)}</a>`).join('')}</nav>
   <input id="termq" type="search" placeholder="${esc(subj(g.subject).short)} 용어 ${g.list.length}개에서 찾기 (한글·영어·한자)" aria-label="용어 찾기" autocomplete="off">

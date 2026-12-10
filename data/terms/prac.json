@@ -1,0 +1,7645 @@
+{
+ "subject": "prac",
+ "terms": [
+  {
+   "from": "lang",
+   "id": "conditional-operator",
+   "units": [
+    "prac-c-basic",
+    "prac-java-basic"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "short-circuit-evaluation",
+   "units": [
+    "prac-c-basic",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "fall-through",
+   "units": [
+    "prac-c-basic",
+    "prac-java-basic"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "array",
+   "units": [
+    "prac-c-basic",
+    "prac-c-pointer",
+    "prac-java-basic",
+    "prac-java-oop",
+    "prac-algorithm",
+    "prac-se",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "null-character",
+   "units": [
+    "prac-c-basic"
+   ]
+  },
+  {
+   "id": "postfix-increment",
+   "term": "후위 증가",
+   "en": "Postfix Increment",
+   "hanja": "後位 增加",
+   "chars": [
+    [
+     "後",
+     "뒤 후"
+    ],
+    [
+     "位",
+     "자리 위"
+    ],
+    [
+     "增",
+     "더할 증"
+    ],
+    [
+     "加",
+     "더할 가"
+    ]
+   ],
+   "gloss": "뒤(後) 자리(位)에 붙여 더하고(增) 보탠다(加)는 말이다. ++를 변수 뒤에 붙여, 지금 값을 먼저 쓰고 나서 늘린다는 뜻이다.",
+   "def": "a++처럼 변수 뒤에 ++를 붙인 증가 연산이다. 식에는 원래 값을 쓰고 그다음에 1 증가하며, 앞에 붙인 ++a(전위)는 먼저 증가한 값을 쓴다.",
+   "ex": "a = 5; b = a++ + 3; → b = 8, a = 6",
+   "units": [
+    "prac-c-basic"
+   ]
+  },
+  {
+   "id": "integer-division",
+   "term": "정수 나눗셈",
+   "en": "Integer Division",
+   "hanja": "整數 나눗셈",
+   "chars": [
+    [
+     "整",
+     "가지런할 정"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "가지런히(整) 떨어지는 수(數), 곧 소수점이 없는 정수끼리의 나눗셈이라는 말이다. 결과도 정수로만 남아 소수 부분이 사라진다는 뜻이다.",
+   "def": "정수끼리 나누면 소수 부분을 버리고 몫만 남는 나눗셈이다. C·Java는 0 쪽으로 버려 -17 / 5 = -3이고, 나머지 %의 부호는 왼쪽 피연산자를 따른다.",
+   "ex": "17 / 5 = 3, (double) 17 / 5 = 3.4",
+   "units": [
+    "prac-c-basic",
+    "prac-java-basic"
+   ]
+  },
+  {
+   "id": "twos-complement",
+   "term": "2의 보수",
+   "en": "Two's Complement",
+   "hanja": "2의 補數",
+   "chars": [
+    [
+     "補",
+     "기울 보"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "모자란 것을 기워(補) 채우는 수(數)라는 말이다. 더하면 2의 거듭제곱이 되도록 채워 주는 수로 음수를 나타낸다는 뜻이다.",
+   "def": "모든 비트를 뒤집고 1을 더해 음수를 나타내는 방식이다. int는 2의 보수를 쓰므로 비트 NOT의 결과 ~x는 -(x+1)이다.",
+   "ex": "~12 = -13",
+   "units": [
+    "prac-c-basic",
+    "prac-java-basic"
+   ]
+  },
+  {
+   "id": "do-while",
+   "term": "do-while",
+   "en": "do-while Statement",
+   "def": "본문을 먼저 실행한 뒤 조건을 검사하는 반복문이다. 조건이 처음부터 거짓이어도 최소 1번은 실행된다.",
+   "units": [
+    "prac-c-basic"
+   ]
+  },
+  {
+   "id": "break-statement",
+   "term": "break",
+   "en": "break Statement",
+   "def": "자신을 감싼 가장 안쪽 반복문이나 switch를 끝내고 그다음 문장으로 가는 문장이다. 반복문 안의 switch에서 쓰면 switch만 빠져나오고 반복은 계속된다.",
+   "units": [
+    "prac-c-basic"
+   ],
+   "see": [
+    "continue-statement",
+    "fall-through"
+   ]
+  },
+  {
+   "id": "continue-statement",
+   "term": "continue",
+   "en": "continue Statement",
+   "def": "반복문 본문의 남은 문장을 건너뛰고 다음 반복으로 가는 문장이다. for는 증감식으로, while·do-while은 조건 검사로 가며, switch 안에서 써도 반복문에 적용된다.",
+   "units": [
+    "prac-c-basic"
+   ],
+   "see": [
+    "break-statement"
+   ]
+  },
+  {
+   "id": "compound-assignment",
+   "term": "복합 대입",
+   "en": "Compound Assignment",
+   "hanja": "複合 代入",
+   "chars": [
+    [
+     "複",
+     "겹칠 복"
+    ],
+    [
+     "合",
+     "합할 합"
+    ],
+    [
+     "代",
+     "대신할 대"
+    ],
+    [
+     "入",
+     "들 입"
+    ]
+   ],
+   "gloss": "연산과 대입 두 일을 겹쳐(複) 합하고(合), 변수 자리에 새 값을 대신(代) 넣는다(入)는 말이다. 계산한 결과를 같은 변수에 바로 다시 넣는다는 뜻이다.",
+   "def": "a += b처럼 연산과 대입을 한 번에 하는 연산이다. 오른쪽 식 전체를 먼저 계산하므로 a /= b + 1은 a = a / (b + 1)이다.",
+   "units": [
+    "prac-c-basic"
+   ]
+  },
+  {
+   "id": "bubble-sort",
+   "term": "버블 정렬",
+   "en": "Bubble Sort",
+   "hanja": "버블 整列",
+   "chars": [
+    [
+     "整",
+     "가지런할 정"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ]
+   ],
+   "gloss": "거품(버블)이 떠오르듯 가지런히(整) 벌여(列) 놓는다는 말이다. 한 회전마다 큰 값이 거품처럼 한 칸씩 뒤로 밀려가 끝에 자리 잡는다는 데서 나온 이름이다.",
+   "def": "이웃한 두 값을 비교해 순서가 틀리면 맞바꾸는 정렬이다. 한 회전마다 남은 값 중 가장 큰 값이 맨 뒤에 확정되며 O(n²)이다.",
+   "ex": "5 2 8 1 → 1회전 후 2 5 1 8",
+   "units": [
+    "prac-c-basic",
+    "prac-algorithm"
+   ],
+   "see": [
+    "selection-sort"
+   ]
+  },
+  {
+   "id": "selection-sort",
+   "term": "선택 정렬",
+   "en": "Selection Sort",
+   "hanja": "選擇 整列",
+   "chars": [
+    [
+     "選",
+     "가릴 선"
+    ],
+    [
+     "擇",
+     "가릴 택"
+    ],
+    [
+     "整",
+     "가지런할 정"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ]
+   ],
+   "gloss": "가리고(選) 골라(擇) 가지런히(整) 벌여(列) 놓는다는 말이다. 남은 값 가운데 가장 작은 값을 골라 앞자리부터 채운다는 뜻이다.",
+   "def": "남은 구간에서 최솟값을 찾아 그 구간의 맨 앞 값과 맞바꾸는 정렬이다. 한 회전에 교환은 최대 한 번이며 O(n²)이다.",
+   "units": [
+    "prac-c-basic",
+    "prac-algorithm"
+   ],
+   "see": [
+    "bubble-sort"
+   ]
+  },
+  {
+   "id": "euclidean-algorithm",
+   "term": "유클리드 호제법",
+   "en": "Euclidean Algorithm",
+   "hanja": "유클리드 互除法",
+   "chars": [
+    [
+     "互",
+     "서로 호"
+    ],
+    [
+     "除",
+     "덜 제"
+    ],
+    [
+     "法",
+     "법 법"
+    ]
+   ],
+   "gloss": "서로(互) 번갈아 덜어 내는(除) 방법(法)이라는 말이다. 두 수가 서로를 나눈 나머지로 바꿔 가며 덜어 내기를 되풀이한다는 뜻이다.",
+   "def": "(a, b) → (b, a % b)를 나머지가 0이 될 때까지 되풀이해 최대공약수를 구하는 방법이다. 최소공배수는 a × b ÷ 최대공약수다.",
+   "ex": "(84, 36) → (36, 12) → (12, 0) → 최대공약수 12",
+   "units": [
+    "prac-c-basic",
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "radix-conversion",
+   "term": "진법 변환",
+   "en": "Radix Conversion",
+   "hanja": "進法 變換",
+   "chars": [
+    [
+     "進",
+     "나아갈 진"
+    ],
+    [
+     "法",
+     "법 법"
+    ],
+    [
+     "變",
+     "변할 변"
+    ],
+    [
+     "換",
+     "바꿀 환"
+    ]
+   ],
+   "gloss": "몇이 차면 윗자리로 나아가는(進) 셈법(法)을 다른 것으로 바꾼다(變換)는 말이다. 10진수를 2진수·16진수처럼 자리 올림 기준이 다른 수로 고쳐 쓴다는 뜻이다.",
+   "def": "수를 다른 진법으로 바꾸는 것이다. 10진수를 b진수로 바꿀 때는 b로 나눈 나머지를 낮은 자리부터 모아 거꾸로 읽는다.",
+   "ex": "50 → 110010(2), 255 → FF(16)",
+   "units": [
+    "prac-c-basic",
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "ascii-code",
+   "term": "아스키 코드",
+   "en": "ASCII",
+   "def": "문자를 7비트 정수로 나타내는 표준 문자 코드다. '0'은 48, 'A'는 65, 'a'는 97이라 대문자와 소문자는 32 차이 난다.",
+   "ex": "'A' + 2 = 67 → %c로 C",
+   "units": [
+    "prac-c-basic"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "binary-search",
+   "units": [
+    "prac-c-pointer",
+    "prac-algorithm",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "data-type",
+   "units": [
+    "prac-c-pointer",
+    "prac-python",
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "local-variable",
+   "units": [
+    "prac-c-pointer",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "global-variable",
+   "units": [
+    "prac-c-pointer",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "pointer",
+   "units": [
+    "prac-c-pointer",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "pointer-array",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "array-pointer",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "double-pointer",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "struct",
+   "units": [
+    "prac-c-pointer",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "call-by-value",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "call-by-reference",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "recursive-function",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "linked-list",
+   "units": [
+    "prac-c-pointer"
+   ]
+  },
+  {
+   "id": "address-operator",
+   "term": "주소 연산자",
+   "en": "Address Operator",
+   "hanja": "住所 演算子",
+   "chars": [
+    [
+     "住",
+     "살 주"
+    ],
+    [
+     "所",
+     "바 소"
+    ],
+    [
+     "演",
+     "펼 연"
+    ],
+    [
+     "算",
+     "셈 산"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "사는(住) 곳(所), 곧 변수가 자리 잡은 메모리 위치를 셈해 내는(演算) 것(子)이라는 말이다. 변수가 놓인 주소를 구해 준다는 뜻이다.",
+   "def": "변수 앞에 붙여 그 변수의 메모리 주소를 구하는 연산자 &다. scanf(\"%d\", &x)의 &도 주소를 넘기려고 쓰며, 두 피연산자 사이의 &는 비트 AND다.",
+   "ex": "int *p = &x;",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "indirection",
+    "pointer"
+   ]
+  },
+  {
+   "id": "indirection",
+   "term": "간접 참조",
+   "aka": [
+    "역참조"
+   ],
+   "en": "Indirection",
+   "hanja": "間接 參照",
+   "chars": [
+    [
+     "間",
+     "사이 간"
+    ],
+    [
+     "接",
+     "이을 접"
+    ],
+    [
+     "參",
+     "참여할 참"
+    ],
+    [
+     "照",
+     "비칠 조"
+    ]
+   ],
+   "gloss": "사이(間)에 하나를 끼워 이어서(接) 참고해(參) 비춰 본다(照)는 말이다. 변수를 바로 보지 않고 포인터에 든 주소를 거쳐 값에 닿는다는 뜻이다.",
+   "def": "포인터 앞에 *를 붙여 포인터가 가리키는 곳의 값을 읽거나 바꾸는 것이다. 선언문의 *는 포인터 변수라는 표시이고, 실행문의 *가 간접 참조다.",
+   "ex": "int *p = &x; *p = 7; → x = 7",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "address-operator",
+    "pointer"
+   ]
+  },
+  {
+   "id": "function-pointer",
+   "term": "함수 포인터",
+   "en": "Function Pointer",
+   "hanja": "函數 포인터",
+   "chars": [
+    [
+     "函",
+     "함 함"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "상자(函)에 수(數)를 넣으면 값이 나오는 함수(函數)를 가리키는 포인터라는 말이다. 변수 대신 함수가 있는 곳을 담는다는 뜻이다.",
+   "def": "함수의 주소를 담아 그 함수를 부를 수 있게 하는 포인터다. int (*op)(int, int)처럼 이름을 괄호로 묶어 선언하며, 괄호를 빼면 int *를 돌려주는 함수 선언이 된다.",
+   "ex": "op = add; op(3, 4) → 7",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "pointer"
+   ]
+  },
+  {
+   "id": "struct-pointer",
+   "term": "구조체 포인터",
+   "en": "Struct Pointer",
+   "hanja": "構造體 포인터",
+   "chars": [
+    [
+     "構",
+     "얽을 구"
+    ],
+    [
+     "造",
+     "지을 조"
+    ],
+    [
+     "體",
+     "몸 체"
+    ]
+   ],
+   "gloss": "얽어(構) 지은(造) 몸(體)인 구조체를 가리키는 포인터라는 말이다. 여러 변수를 묶은 덩어리 하나의 주소를 담는다는 뜻이다.",
+   "def": "구조체를 가리키는 포인터다. 멤버는 p->멤버 또는 (*p).멤버로 접근하며, 1을 더하면 다음 구조체로 넘어간다.",
+   "ex": "p->qty와 (*p).qty는 같다. *p.qty는 *(p.qty)라 틀린다.",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "struct",
+    "linked-list"
+   ]
+  },
+  {
+   "id": "recursion-base-case",
+   "term": "종료 조건",
+   "aka": [
+    "base case"
+   ],
+   "en": "Base Case",
+   "hanja": "終了 條件",
+   "chars": [
+    [
+     "終",
+     "마칠 종"
+    ],
+    [
+     "了",
+     "마칠 료"
+    ],
+    [
+     "條",
+     "가지 조"
+    ],
+    [
+     "件",
+     "물건 건"
+    ]
+   ],
+   "gloss": "마치고(終) 끝낸다(了)는 종료와, 가지(條)처럼 나뉜 일의 건(件)인 조건을 합친 말이다. 재귀 호출을 그만두고 멈추는 경우라는 뜻이다.",
+   "def": "재귀 함수가 더 이상 자신을 부르지 않고 바로 값을 돌려주는 경우다. 종료 조건이 없거나 닿지 못하면 재귀가 끝나지 않는다.",
+   "ex": "power(b, 0) = 1",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "recursive-function"
+   ]
+  },
+  {
+   "id": "static-local-variable",
+   "term": "static 지역 변수",
+   "en": "Static Local Variable",
+   "hanja": "static 地域 變數",
+   "chars": [
+    [
+     "地",
+     "땅 지"
+    ],
+    [
+     "域",
+     "지경 역"
+    ],
+    [
+     "變",
+     "변할 변"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "일정한 땅(地)의 경계(域) 안에서만 쓰는, 변하는(變) 수(數)에 static을 붙였다는 말이다. 쓰는 구역은 함수 안으로 좁지만 값은 계속 남는다는 뜻이다.",
+   "def": "함수 안에서 static을 붙여 선언한 지역 변수다. 처음 한 번만 초기화되고 함수가 끝나도 값이 남아 다음 호출에서 이어 쓰며, 초기화하지 않으면 0이다.",
+   "units": [
+    "prac-c-pointer"
+   ],
+   "see": [
+    "local-variable",
+    "global-variable"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "instance",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop",
+    "prac-python",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "class",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop",
+    "prac-python",
+    "prac-se",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "constructor",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "this-keyword",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "static-member",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "inheritance-java",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "overloading-java",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "overriding-java",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "increment-operator",
+   "units": [
+    "prac-java-basic"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "equals-method",
+   "units": [
+    "prac-java-basic"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "compiler",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ]
+  },
+  {
+   "id": "class-variable",
+   "term": "클래스 변수",
+   "aka": [
+    "static 변수"
+   ],
+   "en": "Class Variable",
+   "hanja": "클래스 變數",
+   "chars": [
+    [
+     "變",
+     "변할 변"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "클래스에 딸린, 변하는(變) 수(數)라는 말이다. 객체 하나하나가 아니라 클래스 자체에 붙어 있는 변수라는 뜻이다.",
+   "def": "객체마다 생기지 않고 클래스에 하나만 있어 모든 객체가 함께 쓰는 변수다. Java는 static을 붙여 만들고, Python은 클래스 안 바로 아래에 쓴다.",
+   "units": [
+    "prac-java-basic",
+    "prac-python"
+   ],
+   "see": [
+    "instance-variable"
+   ]
+  },
+  {
+   "id": "instance-variable",
+   "term": "인스턴스 변수",
+   "en": "Instance Variable",
+   "hanja": "인스턴스 變數",
+   "chars": [
+    [
+     "變",
+     "변할 변"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "인스턴스(객체)에 딸린, 변하는(變) 수(數)라는 말이다. 객체 하나하나에 따로 붙는 변수라는 뜻이다.",
+   "def": "객체를 만들 때마다 객체마다 따로 생기는 변수다. Java는 static 없이 선언한 필드, Python은 self.이름으로 만든 속성이다.",
+   "units": [
+    "prac-java-basic",
+    "prac-python"
+   ],
+   "see": [
+    "class-variable"
+   ]
+  },
+  {
+   "id": "default-constructor",
+   "term": "기본 생성자",
+   "en": "Default Constructor",
+   "hanja": "基本 生成子",
+   "chars": [
+    [
+     "基",
+     "터 기"
+    ],
+    [
+     "本",
+     "근본 본"
+    ],
+    [
+     "生",
+     "날 생"
+    ],
+    [
+     "成",
+     "이룰 성"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "터(基)와 근본(本)이 되는 생성자(生成子)라는 말이다. 따로 쓰지 않아도 바탕으로 깔리는, 매개변수 없는 생성자라는 뜻이다.",
+   "def": "매개변수가 없는 생성자다. 생성자를 하나도 쓰지 않으면 컴파일러가 넣어 주지만, 매개변수 있는 생성자를 하나라도 만들면 자동으로 생기지 않는다.",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ],
+   "see": [
+    "constructor",
+    "compiler"
+   ]
+  },
+  {
+   "id": "static-block",
+   "term": "static 블록",
+   "en": "Static Initializer Block",
+   "def": "static { } 꼴로 쓰는 초기화 블록이다. 클래스가 처음 쓰여 로드될 때 딱 한 번 실행되며, 상속 관계면 부모 것부터 실행된다.",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ],
+   "see": [
+    "instance-initializer-block"
+   ]
+  },
+  {
+   "id": "instance-initializer-block",
+   "term": "인스턴스 초기화 블록",
+   "aka": [
+    "인스턴스 블록"
+   ],
+   "en": "Instance Initializer Block",
+   "hanja": "인스턴스 初期化 블록",
+   "chars": [
+    [
+     "初",
+     "처음 초"
+    ],
+    [
+     "期",
+     "기약할 기"
+    ],
+    [
+     "化",
+     "될 화"
+    ]
+   ],
+   "gloss": "처음(初)으로 기약한(期) 상태가 되게(化) 하는 블록이라는 말이다. 객체를 만들 때 필드를 첫 상태로 맞춰 둔다는 뜻이다.",
+   "def": "클래스 안에 이름 없이 { }만 써서 만든 초기화 블록이다. 객체를 만들 때마다 생성자 본문보다 먼저 실행된다.",
+   "units": [
+    "prac-java-basic",
+    "prac-java-oop"
+   ],
+   "see": [
+    "static-block"
+   ]
+  },
+  {
+   "id": "string-constant-pool",
+   "term": "문자열 상수 풀",
+   "en": "String Constant Pool",
+   "hanja": "文字列 常數 풀",
+   "chars": [
+    [
+     "文",
+     "글월 문"
+    ],
+    [
+     "字",
+     "글자 자"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ],
+    [
+     "常",
+     "떳떳할 상"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "글자(文字)를 벌여(列) 놓은 문자열 가운데, 늘(常) 같은 값(數)으로 남는 리터럴을 모아 둔 웅덩이(풀)라는 말이다. 바뀌지 않는 문자열을 한곳에 두고 함께 쓴다는 뜻이다.",
+   "def": "\"java\"처럼 리터럴로 만든 문자열을 하나만 저장해 공유하는 메모리 영역이다. 같은 리터럴을 담은 두 변수는 ==도 true이고, new String()은 풀 밖에 새 객체를 만든다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "equals-method",
+    "immutable-string"
+   ]
+  },
+  {
+   "id": "immutable-string",
+   "term": "불변",
+   "aka": [
+    "immutable"
+   ],
+   "en": "Immutable",
+   "hanja": "不變",
+   "chars": [
+    [
+     "不",
+     "아닐 불"
+    ],
+    [
+     "變",
+     "변할 변"
+    ]
+   ],
+   "gloss": "변하지(變) 않는다(不)는 말이다. 한번 만든 객체의 내용은 그대로 남는다는 뜻이다.",
+   "def": "만든 뒤 내용을 바꿀 수 없는 성질이다. Java String은 불변이라 toUpperCase()·concat()은 새 문자열을 돌려줄 뿐 원본은 그대로이므로 결과를 다시 대입해야 한다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "java-stringbuilder"
+   ]
+  },
+  {
+   "id": "java-stringbuilder",
+   "term": "StringBuilder",
+   "def": "내용을 바꿀 수 있는 Java 문자열 클래스다. append·insert·reverse가 객체 자체를 바꾸고 자기 자신을 돌려주어 sb.append(\"a\").reverse()처럼 이어 쓸 수 있다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "immutable-string"
+   ]
+  },
+  {
+   "id": "enhanced-for",
+   "term": "향상된 for",
+   "en": "Enhanced for Loop",
+   "hanja": "向上된 for",
+   "chars": [
+    [
+     "向",
+     "향할 향"
+    ],
+    [
+     "上",
+     "윗 상"
+    ]
+   ],
+   "gloss": "위(上)를 향해(向) 나아진 for라는 말이다. 인덱스 없이 원소를 차례로 꺼내도록 for를 간편하게 고쳤다는 뜻이다.",
+   "def": "for (타입 변수 : 배열) 꼴로 배열이나 컬렉션의 원소를 처음부터 하나씩 꺼내 반복하는 문법이다. 변수에는 원소 값의 복사본이 들어가 그 변수를 바꿔도 배열은 그대로다.",
+   "ex": "for (int[] row : a)",
+   "units": [
+    "prac-java-basic"
+   ]
+  },
+  {
+   "id": "reference-type",
+   "term": "참조형",
+   "en": "Reference Type",
+   "hanja": "參照型",
+   "chars": [
+    [
+     "參",
+     "참여할 참"
+    ],
+    [
+     "照",
+     "비칠 조"
+    ],
+    [
+     "型",
+     "모형 형"
+    ]
+   ],
+   "gloss": "참고해(參) 비춰 보는(照) 틀(型)이라는 말이다. 값 자체가 아니라 값이 있는 객체를 가리켜 찾아가게 하는 자료형이라는 뜻이다.",
+   "def": "값 대신 객체의 주소(참조)를 담는 자료형이다. 배열·String·클래스 객체가 여기에 들며, 메서드에 넘기면 주소가 복사되어 원본 객체를 바꿀 수 있다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "primitive-type"
+   ]
+  },
+  {
+   "id": "primitive-type",
+   "term": "기본형",
+   "en": "Primitive Type",
+   "hanja": "基本型",
+   "chars": [
+    [
+     "基",
+     "터 기"
+    ],
+    [
+     "本",
+     "근본 본"
+    ],
+    [
+     "型",
+     "모형 형"
+    ]
+   ],
+   "gloss": "터(基)와 근본(本)이 되는 틀(型)이라는 말이다. 다른 자료형의 바탕이 되는 가장 기초적인 값의 자료형이라는 뜻이다.",
+   "def": "int·double·char·boolean처럼 값 자체를 담는 자료형이다. 메서드에 넘기면 값만 복사되어 원본은 바뀌지 않는다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "reference-type"
+   ]
+  },
+  {
+   "id": "arithmetic-shift",
+   "term": "산술 시프트",
+   "en": "Arithmetic Shift",
+   "hanja": "算術 시프트",
+   "chars": [
+    [
+     "算",
+     "셈 산"
+    ],
+    [
+     "術",
+     "재주 술"
+    ]
+   ],
+   "gloss": "셈(算)하는 재주(術)처럼 미는 시프트라는 말이다. 부호를 지킨 채 2의 거듭제곱으로 나누는 셈과 같게 민다는 뜻이다.",
+   "def": ">>처럼 오른쪽으로 밀 때 빈자리를 부호 비트로 채우는 시프트다. 음수는 음수로 남아 -16 >> 2 = -4이다.",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "logical-shift"
+   ]
+  },
+  {
+   "id": "logical-shift",
+   "term": "논리 시프트",
+   "en": "Logical Shift",
+   "hanja": "論理 시프트",
+   "chars": [
+    [
+     "論",
+     "논할 론"
+    ],
+    [
+     "理",
+     "다스릴 리"
+    ]
+   ],
+   "gloss": "논하고(論) 다스리는(理) 이치, 곧 비트를 수가 아닌 0·1의 나열로만 보고 민다는 말이다. 부호를 따지지 않고 빈자리를 0으로 채운다는 뜻이다.",
+   "def": "Java의 >>>처럼 오른쪽으로 밀 때 빈자리를 부호와 관계없이 0으로 채우는 시프트다. 음수도 양수가 되며 C에는 없다.",
+   "ex": "-16 >>> 28 = 15",
+   "units": [
+    "prac-java-basic"
+   ],
+   "see": [
+    "arithmetic-shift"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "polymorphism",
+   "units": [
+    "prac-java-oop",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "super-keyword",
+   "units": [
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "constant",
+   "units": [
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "dynamic-binding",
+   "units": [
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "abstract-class-java",
+   "units": [
+    "prac-java-oop"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "interface-java",
+   "units": [
+    "prac-java-oop",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "exception",
+   "units": [
+    "prac-java-oop",
+    "prac-python",
+    "prac-security"
+   ]
+  },
+  {
+   "id": "upcasting",
+   "term": "업캐스팅",
+   "en": "Upcasting",
+   "def": "자식 객체를 부모 타입 변수에 담는 형변환으로, 자동으로 된다. 메서드는 실제 객체 것이 실행되지만 부모에 없는 메서드는 부를 수 없다.",
+   "ex": "Parent p = new Child();",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "downcasting",
+    "dynamic-binding"
+   ]
+  },
+  {
+   "id": "downcasting",
+   "term": "다운캐스팅",
+   "en": "Downcasting",
+   "def": "부모 타입 변수를 (자식타입)으로 바꿔 자식 타입으로 다루는 형변환이다. 실제 객체가 그 자식일 때만 되므로 instanceof로 먼저 확인한다.",
+   "ex": "((Book) item).pages()",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "upcasting",
+    "instanceof"
+   ]
+  },
+  {
+   "id": "static-binding",
+   "term": "정적 바인딩",
+   "aka": [
+    "Static Binding"
+   ],
+   "en": "Static Binding",
+   "hanja": "靜的 바인딩",
+   "chars": [
+    [
+     "靜",
+     "고요할 정"
+    ],
+    [
+     "的",
+     "과녁 적"
+    ]
+   ],
+   "gloss": "고요한(靜) 성질의(的) 바인딩이라는 말이다. 실행 중에 움직이지 않고 컴파일할 때 굳혀 정한다는 뜻이고, 동적(動的) 바인딩과 짝을 이룬다.",
+   "def": "호출할 대상이 실제 객체가 아니라 컴파일할 때 선언 타입으로 정해지는 것이다. 오버로딩 선택, static 메서드, 필드 접근이 여기에 속한다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "dynamic-binding",
+    "method-hiding"
+   ]
+  },
+  {
+   "id": "method-hiding",
+   "term": "hiding",
+   "en": "Method Hiding",
+   "def": "자식이 부모와 같은 static 메서드를 선언하면 재정의되지 않고 부모 것을 가리기만 하는 것이다. 어느 메서드가 불릴지는 참조 변수의 선언 타입으로 정해진다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "static-binding"
+   ]
+  },
+  {
+   "id": "finally-block",
+   "term": "finally",
+   "en": "finally Block",
+   "def": "try 뒤에 붙여 예외 발생·return·break와 관계없이 항상 실행되는 블록이다. try에서 return으로 정해진 기본형 반환값은 finally에서 변수를 바꿔도 달라지지 않는다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "exception"
+   ]
+  },
+  {
+   "id": "throw-statement",
+   "term": "throw",
+   "en": "throw Statement",
+   "def": "throw new 예외(…) 꼴로 예외 객체를 실제로 발생시키는 문장이다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "throws-keyword",
+    "custom-exception"
+   ]
+  },
+  {
+   "id": "throws-keyword",
+   "term": "throws",
+   "en": "throws Keyword",
+   "def": "메서드 선언부에 적어, 그 메서드에서 난 예외를 직접 잡지 않고 호출한 쪽으로 넘긴다고 밝히는 키워드다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "throw-statement"
+   ]
+  },
+  {
+   "id": "custom-exception",
+   "term": "사용자 정의 예외",
+   "en": "Custom Exception",
+   "hanja": "使用者 定義 例外",
+   "chars": [
+    [
+     "使",
+     "하여금 사"
+    ],
+    [
+     "用",
+     "쓸 용"
+    ],
+    [
+     "者",
+     "놈 자"
+    ],
+    [
+     "定",
+     "정할 정"
+    ],
+    [
+     "義",
+     "옳을 의"
+    ],
+    [
+     "例",
+     "법식 례"
+    ],
+    [
+     "外",
+     "바깥 외"
+    ]
+   ],
+   "gloss": "쓰는(使用) 사람(者)이 뜻(義)을 정해(定) 만든, 법식(例) 밖(外)의 일이라는 말이다. 개발자가 직접 이름과 뜻을 붙여 만든 예외라는 뜻이다.",
+   "def": "Exception(또는 그 자식)을 상속해 개발자가 직접 만든 예외 클래스다. 생성자에서 super(msg)로 넘긴 메시지를 getMessage()로 꺼낸다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "exception",
+    "throw-statement"
+   ]
+  },
+  {
+   "id": "generic",
+   "term": "제네릭",
+   "aka": [
+    "Generic"
+   ],
+   "en": "Generic",
+   "def": "클래스나 컬렉션에 담을 타입을 <String>처럼 매개변수로 정하는 문법이다. 기본형은 쓸 수 없어 Integer 같은 래퍼 클래스를 쓴다.",
+   "ex": "Box<String>, HashMap<String, Integer>",
+   "units": [
+    "prac-java-oop"
+   ]
+  },
+  {
+   "id": "implements",
+   "term": "implements",
+   "def": "클래스가 인터페이스를 구현한다고 밝히는 키워드다. 인터페이스는 여러 개 쓸 수 있고, extends와 함께 쓸 때는 extends를 앞에 쓴다.",
+   "ex": "class C extends B implements I1, I2",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "interface-java",
+    "inheritance-java"
+   ]
+  },
+  {
+   "id": "instanceof",
+   "term": "instanceof",
+   "def": "객체 instanceof 타입 꼴로, 객체가 그 타입(자식 포함)으로 다뤄질 수 있으면 true를 돌려주는 연산자다. 다운캐스팅 전에 확인할 때 쓴다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "downcasting"
+   ]
+  },
+  {
+   "id": "default-method",
+   "term": "default 메서드",
+   "en": "Default Method",
+   "def": "인터페이스 안에서 default를 붙여 몸체까지 쓴 메서드다. 구현 클래스가 재정의하지 않으면 그대로 물려받아 쓴다.",
+   "units": [
+    "prac-java-oop"
+   ],
+   "see": [
+    "interface-java"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "inheritance",
+   "units": [
+    "prac-python",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "overriding",
+   "units": [
+    "prac-python",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "stable-sort",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "py-list",
+   "units": [
+    "prac-python",
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "py-tuple",
+   "units": [
+    "prac-python",
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "py-dict",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "slicing",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "lambda",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "id": "py-init",
+   "term": "__init__",
+   "def": "Python 클래스의 생성자 메서드다. 객체를 만들 때 자동으로 불리며 첫 매개변수 self가 새 객체이고, 이름은 앞뒤에 밑줄을 두 개씩 붙인다.",
+   "ex": "def __init__(self, start): self.n = start",
+   "units": [
+    "prac-python"
+   ],
+   "see": [
+    "py-self"
+   ]
+  },
+  {
+   "id": "py-self",
+   "term": "self",
+   "def": "Python 메서드의 첫 매개변수로, 그 메서드를 부른 객체 자신을 가리킨다. self.이름으로 속성을 만들고, self.메서드()는 실제 객체의 클래스에서 먼저 찾는다.",
+   "units": [
+    "prac-python"
+   ],
+   "see": [
+    "py-init",
+    "instance-variable"
+   ]
+  },
+  {
+   "id": "shallow-copy",
+   "term": "얕은 복사",
+   "en": "Shallow Copy",
+   "hanja": "얕은 複寫",
+   "chars": [
+    [
+     "複",
+     "겹칠 복"
+    ],
+    [
+     "寫",
+     "베낄 사"
+    ]
+   ],
+   "gloss": "겹쳐(複) 베끼는(寫) 복사를 겉만 얕게 한다는 말이다. 바깥 껍데기만 새로 베끼고 안쪽 객체는 원본과 함께 쓴다는 뜻이다.",
+   "def": "바깥 객체만 새로 만들고 안에 든 객체는 원본과 같은 것을 가리키는 복사다. a[:]나 a.copy()로 만든 리스트에서 안쪽 리스트를 고치면 원본에도 보인다.",
+   "ex": "b = a[:]; b[0].append(9) → a[0]에도 9",
+   "units": [
+    "prac-python"
+   ],
+   "see": [
+    "py-list"
+   ]
+  },
+  {
+   "id": "python-set",
+   "term": "집합",
+   "en": "Set",
+   "hanja": "集合",
+   "chars": [
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "合",
+     "합할 합"
+    ]
+   ],
+   "gloss": "모아(集) 합친(合) 것이라는 말이다. 여러 값을 중복 없이 한데 모아 둔 자료형이라는 뜻이다.",
+   "def": "Python에서 { }나 set()으로 만드는, 중복 없이 값을 모은 자료형이다. 순서가 없고 |(합집합), &(교집합), -(차집합), ^(대칭차집합) 연산을 한다.",
+   "ex": "set('banana') → {'b', 'a', 'n'}",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "id": "py-comprehension",
+   "term": "컴프리헨션",
+   "en": "Comprehension",
+   "def": "[식 for 변수 in 반복 대상 if 조건] 꼴로 반복하며 원소를 모아 리스트를 만드는 문법이다. for가 두 번이면 앞의 for가 바깥 반복이고, {키: 값 for …}로 쓰면 딕셔너리 컴프리헨션이다.",
+   "ex": "[x * x for x in range(1, 8) if x % 2] → [1, 9, 25, 49]",
+   "units": [
+    "prac-python"
+   ],
+   "see": [
+    "py-list",
+    "py-dict"
+   ]
+  },
+  {
+   "id": "py-generator",
+   "term": "제너레이터",
+   "en": "Generator",
+   "def": "yield가 있는 함수가 돌려주는 객체로, 값을 하나 꺼낼 때마다 다음 yield까지만 실행한다. 한 번 다 꺼내면 비어 다시 쓸 수 없다.",
+   "units": [
+    "prac-python"
+   ]
+  },
+  {
+   "id": "negative-index",
+   "term": "음수 인덱스",
+   "en": "Negative Index",
+   "hanja": "陰數 인덱스",
+   "chars": [
+    [
+     "陰",
+     "그늘 음"
+    ],
+    [
+     "數",
+     "셈 수"
+    ]
+   ],
+   "gloss": "그늘(陰) 쪽 수(數), 곧 0보다 작은 수로 쓰는 인덱스라는 말이다. 앞이 아니라 뒤에서부터 센다는 뜻이다.",
+   "def": "Python에서 -1이 마지막 원소, -2가 그 앞 원소를 가리키는 인덱스다. 길이를 더하면 양수 인덱스가 된다.",
+   "ex": "길이 6인 리스트의 a[-2]는 a[4]",
+   "units": [
+    "prac-python"
+   ],
+   "see": [
+    "slicing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "time-complexity",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "quick-sort",
+   "units": [
+    "prac-algorithm",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "stack",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "postfix-notation",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "tree",
+   "units": [
+    "prac-algorithm",
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "binary-tree",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "tree-traversal",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "insertion-sort",
+   "term": "삽입 정렬",
+   "en": "Insertion Sort",
+   "hanja": "揷入 整列",
+   "chars": [
+    [
+     "揷",
+     "꽂을 삽"
+    ],
+    [
+     "入",
+     "들 입"
+    ],
+    [
+     "整",
+     "가지런할 정"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ]
+   ],
+   "gloss": "꽂아(揷) 넣어(入) 가지런히(整) 벌여(列) 놓는다는 말이다. 값을 하나씩 앞쪽 정렬된 구간의 알맞은 자리에 끼워 넣는다는 뜻이다.",
+   "def": "앞쪽의 정렬된 구간에 다음 원소를 알맞은 자리에 끼워 넣는 정렬이다. 평균·최악 O(n²)이고 이미 정렬된 입력이면 O(n)이다.",
+   "units": [
+    "prac-algorithm"
+   ],
+   "see": [
+    "bubble-sort",
+    "selection-sort"
+   ]
+  },
+  {
+   "id": "merge-sort",
+   "term": "병합 정렬",
+   "en": "Merge Sort",
+   "hanja": "倂合 整列",
+   "chars": [
+    [
+     "倂",
+     "아우를 병"
+    ],
+    [
+     "合",
+     "합할 합"
+    ],
+    [
+     "整",
+     "가지런할 정"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ]
+   ],
+   "gloss": "아울러(倂) 합쳐(合) 가지런히(整) 벌여(列) 놓는다는 말이다. 반씩 나눠 정렬한 두 부분을 하나로 합치며 정렬한다는 뜻이다.",
+   "def": "자료를 반씩 나눠 각각 정렬한 뒤, 정렬된 두 부분의 앞을 비교해 작은 쪽부터 붙여 합치는 정렬이다. 최선·최악 모두 O(n log n)이다.",
+   "units": [
+    "prac-algorithm"
+   ],
+   "see": [
+    "quick-sort"
+   ]
+  },
+  {
+   "id": "sequential-search",
+   "term": "순차 탐색",
+   "en": "Sequential Search",
+   "hanja": "順次 探索",
+   "chars": [
+    [
+     "順",
+     "순할 순"
+    ],
+    [
+     "次",
+     "버금 차"
+    ],
+    [
+     "探",
+     "찾을 탐"
+    ],
+    [
+     "索",
+     "찾을 색"
+    ]
+   ],
+   "gloss": "순서(順)대로 차례(次)차례 찾고(探) 또 찾는다(索)는 말이다. 처음부터 하나씩 차례로 비교해 나간다는 뜻이다.",
+   "def": "처음 원소부터 하나씩 차례로 비교해 값을 찾는 탐색이다. 정렬되어 있지 않아도 쓸 수 있으며 O(n)이다.",
+   "units": [
+    "prac-algorithm"
+   ],
+   "see": [
+    "binary-search"
+   ]
+  },
+  {
+   "id": "pivot",
+   "term": "피벗",
+   "en": "Pivot",
+   "def": "퀵 정렬에서 분할의 기준으로 고른 원소다. 피벗보다 작은 값은 왼쪽, 큰 값은 오른쪽으로 보낸 뒤 피벗을 그 사이에 놓는다.",
+   "units": [
+    "prac-algorithm"
+   ],
+   "see": [
+    "quick-sort"
+   ]
+  },
+  {
+   "id": "infix-notation",
+   "term": "중위식",
+   "en": "Infix Notation",
+   "hanja": "中位式",
+   "chars": [
+    [
+     "中",
+     "가운데 중"
+    ],
+    [
+     "位",
+     "자리 위"
+    ],
+    [
+     "式",
+     "법 식"
+    ]
+   ],
+   "gloss": "가운데(中) 자리(位)에 연산자를 두는 식(式)이라는 말이다. 두 피연산자 사이에 연산자를 쓰는 흔한 수식 꼴이라는 뜻이다.",
+   "def": "연산자를 두 피연산자 사이에 쓰는 보통 수식 표기다(A + B). 후위·전위식으로 바꿀 때는 우선순위대로 괄호를 모두 씌운 뒤 연산자를 자기 괄호 밖으로 옮긴다.",
+   "ex": "A * (B + C) / D + E → 후위 A B C + * D / E +",
+   "units": [
+    "prac-algorithm"
+   ],
+   "see": [
+    "postfix-notation"
+   ]
+  },
+  {
+   "id": "transpose-matrix",
+   "term": "전치 행렬",
+   "en": "Transpose Matrix",
+   "hanja": "轉置 行列",
+   "chars": [
+    [
+     "轉",
+     "구를 전"
+    ],
+    [
+     "置",
+     "둘 치"
+    ],
+    [
+     "行",
+     "다닐 행"
+    ],
+    [
+     "列",
+     "벌릴 렬"
+    ]
+   ],
+   "gloss": "굴려(轉) 자리를 바꿔 둔(置) 행렬(行列)이라는 말이다. 행과 열의 자리를 맞바꿔 놓은 행렬이라는 뜻이다.",
+   "def": "행렬의 i행 j열 원소를 j행 i열로 옮겨 행과 열을 바꾼 행렬이다. 코드로는 대각선 위쪽 칸(j > i)만 아래쪽과 맞바꾸며, 모든 칸을 바꾸면 두 번 바뀌어 원래대로 돌아온다.",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "prefix-sum",
+   "term": "누적 합",
+   "en": "Prefix Sum",
+   "hanja": "累積 合",
+   "chars": [
+    [
+     "累",
+     "여러 루"
+    ],
+    [
+     "積",
+     "쌓을 적"
+    ],
+    [
+     "合",
+     "합할 합"
+    ]
+   ],
+   "gloss": "여러(累) 번 쌓아(積) 올린 합(合)이라는 말이다. 앞에서부터 값을 차례로 더해 쌓아 둔 합이라는 뜻이다.",
+   "def": "s[i]에 a[0]부터 a[i-1]까지의 합을 미리 저장해 둔 것이다. 구간 a[l]~a[r]의 합을 s[r+1] - s[l]로 한 번에 구한다.",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "tower-of-hanoi",
+   "term": "하노이의 탑",
+   "en": "Tower of Hanoi",
+   "def": "원판 n개를 작은 것이 늘 위에 오도록 지키며 다른 기둥으로 옮기는 재귀 문제다. n-1개를 보조 기둥으로, 가장 큰 원판을 목표로, n-1개를 다시 목표로 옮기며 이동 횟수는 2ⁿ - 1이다.",
+   "ex": "n = 3 → 7번",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "josephus-problem",
+   "term": "요세푸스 문제",
+   "en": "Josephus Problem",
+   "def": "n명이 원을 이루어 k번째 사람마다 빼 나갈 때 마지막에 남는 사람을 찾는 문제다. 큐에서 앞의 k-1명을 꺼내 뒤로 보내고 k번째를 제거하며 푼다.",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "palindrome",
+   "term": "회문",
+   "en": "Palindrome",
+   "hanja": "回文",
+   "chars": [
+    [
+     "回",
+     "돌아올 회"
+    ],
+    [
+     "文",
+     "글월 문"
+    ]
+   ],
+   "gloss": "돌아와(回) 거꾸로 읽어도 같은 글(文)이라는 말이다. 뒤에서부터 읽어도 앞에서 읽은 것과 똑같다는 뜻이다.",
+   "def": "앞에서 읽으나 뒤에서 읽으나 같은 문자열이다. 양 끝 글자를 비교하며 가운데로 좁혀 판별한다.",
+   "ex": "level, racecar",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "id": "run-length-encoding",
+   "term": "런 길이 부호화",
+   "en": "Run-Length Encoding",
+   "hanja": "런 길이 符號化",
+   "chars": [
+    [
+     "符",
+     "부호 부"
+    ],
+    [
+     "號",
+     "이름 호"
+    ],
+    [
+     "化",
+     "될 화"
+    ]
+   ],
+   "gloss": "부호(符)와 이름(號)으로 바꾼다(化)는 말이다. 같은 글자가 이어지는 길이(런)를 '글자 + 개수'라는 짧은 부호로 바꿔 적는다는 뜻이다.",
+   "def": "같은 값이 연속되는 구간을 '값 + 반복 개수'로 줄여 나타내는 방식이다.",
+   "ex": "aaabccdddd → a3b1c2d4",
+   "units": [
+    "prac-algorithm"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "pl-sql",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "stored-procedure",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "user-defined-function",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "trigger",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "row-trigger",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "cursor",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "exception-handling",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "dml",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "dcl",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "with-grant-option",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "aggregate-function",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "window-function",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "ranking-function",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "partition-by",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "ddl",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "tcl",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "constraint",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "on-delete-cascade",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "truncate",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "transaction",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory",
+    "prac-se",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "savepoint",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "with-check-option",
+   "units": [
+    "prac-sql-write"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "index",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "inner-join",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "outer-join",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "subquery",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "correlated-subquery",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "primary-key",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "foreign-key",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ]
+  },
+  {
+   "id": "sql-alias",
+   "term": "별칭",
+   "en": "Alias",
+   "hanja": "別稱",
+   "chars": [
+    [
+     "別",
+     "다를 별"
+    ],
+    [
+     "稱",
+     "일컬을 칭"
+    ]
+   ],
+   "gloss": "달리(別) 일컫는다(稱)는 말이다. 원래 열·테이블 이름 대신 질의 안에서 잠깐 붙여 부르는 이름이라는 뜻이다.",
+   "def": "SELECT 문에서 열이나 테이블에 붙이는 다른 이름이다. 열은 AS 뒤에, 테이블은 FROM 학생 S처럼 이름 뒤에 쓰며, ORDER BY에서는 쓸 수 있지만 WHERE·GROUP BY에서는 쓸 수 없다.",
+   "ex": "SELECT COUNT(*) AS 인원 FROM 학생",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ],
+   "see": [
+    "self-join"
+   ]
+  },
+  {
+   "id": "cartesian-product",
+   "term": "카티션 프로덕트",
+   "aka": [
+    "카티션 곱"
+   ],
+   "en": "Cartesian Product",
+   "def": "두 릴레이션(테이블)의 모든 튜플(행)을 빠짐없이 짝지은 결과다. 결과의 차수는 두 차수의 합, 카디널리티는 두 카디널리티의 곱이며, SQL에서 조인 조건을 빠뜨리면 이 결과가 나온다.",
+   "units": [
+    "prac-sql-write",
+    "prac-db-theory"
+   ],
+   "see": [
+    "inner-join",
+    "degree",
+    "cardinality"
+   ]
+  },
+  {
+   "id": "sql-wildcard",
+   "term": "와일드카드",
+   "en": "Wildcard",
+   "def": "LIKE 패턴에서 아무 글자나 대신하는 기호다. %는 0글자 이상, _는 정확히 한 글자를 뜻한다.",
+   "ex": "'_수%'는 두 번째 글자가 '수'인 문자열",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "sql-like"
+   ]
+  },
+  {
+   "id": "sql-like",
+   "term": "LIKE",
+   "en": "LIKE",
+   "def": "문자열이 패턴과 맞는지 비교하는 조건이다. _는 정확히 한 글자, %는 0글자 이상을 대신하며, =로 비교하면 이 기호가 와일드카드로 동작하지 않는다.",
+   "ex": "WHERE 이름 LIKE '_수%'",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-wildcard"
+   ]
+  },
+  {
+   "id": "sql-between",
+   "term": "BETWEEN",
+   "en": "BETWEEN",
+   "def": "BETWEEN a AND b 꼴로 값이 a 이상 b 이하인지 검사하는 조건이다. 양 끝 값을 포함한다.",
+   "ex": "점수 BETWEEN 80 AND 90",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-is-null",
+   "term": "IS NULL",
+   "aka": [
+    "IS NOT NULL"
+   ],
+   "en": "IS NULL",
+   "def": "값이 NULL인지 검사하는 조건이다. NULL을 = NULL로 비교하면 결과가 UNKNOWN이 되어 어떤 행도 고르지 못하므로 IS NULL, IS NOT NULL로만 고른다.",
+   "ex": "WHERE 연락처 IS NULL",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-unknown"
+   ]
+  },
+  {
+   "id": "sql-distinct",
+   "term": "DISTINCT",
+   "en": "DISTINCT",
+   "def": "SELECT 바로 뒤에 써서 결과의 중복 행을 하나로 줄이는 키워드다. 열이 여러 개면 열 조합 전체가 같은 행만 줄이고, COUNT(DISTINCT 열)처럼 집계 함수 안에 쓰면 서로 다른 값만 센다.",
+   "ex": "SELECT DISTINCT 학과코드 FROM 학생",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-group-by",
+   "term": "GROUP BY",
+   "en": "GROUP BY",
+   "def": "지정한 열 값이 같은 행끼리 묶어 그룹마다 집계하는 절이다. 그룹 조건은 HAVING에 쓰고, SELECT에 쓴 집계 함수가 아닌 열은 GROUP BY에 있어야 한다.",
+   "ex": "GROUP BY 학과코드 HAVING AVG(점수) >= 80",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "aggregate-function"
+   ]
+  },
+  {
+   "id": "sql-exists",
+   "term": "EXISTS",
+   "aka": [
+    "NOT EXISTS"
+   ],
+   "en": "EXISTS",
+   "def": "서브쿼리가 한 행이라도 돌려주면 참이 되는 조건이다. NOT EXISTS는 한 행도 없을 때 참이며, 바깥 행의 열을 참조하는 상관 서브쿼리와 함께 쓴다.",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ],
+   "see": [
+    "correlated-subquery"
+   ]
+  },
+  {
+   "id": "sql-cascade",
+   "term": "CASCADE",
+   "en": "CASCADE",
+   "def": "DROP이나 REVOKE 뒤에 붙여, 삭제할 객체를 참조하는 객체나 다시 부여된 권한까지 연쇄로 지우는 옵션이다. 외래키의 ON DELETE CASCADE도 같은 연쇄 동작이다.",
+   "ex": "REVOKE UPDATE ON 학생 FROM kim CASCADE;",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "sql-restrict",
+    "on-delete-cascade"
+   ]
+  },
+  {
+   "id": "sql-restrict",
+   "term": "RESTRICT",
+   "en": "RESTRICT",
+   "def": "DROP이나 REVOKE 뒤에 붙여, 삭제·회수할 대상을 참조하는 객체나 권한이 있으면 명령 자체를 거부하는 옵션이다. 외래키의 ON DELETE에서는 부모 행 삭제를 막는 참조 동작으로 쓴다.",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "sql-cascade",
+    "referential-action"
+   ]
+  },
+  {
+   "id": "referential-action",
+   "term": "참조 동작",
+   "en": "Referential Action",
+   "hanja": "參照 動作",
+   "chars": [
+    [
+     "參",
+     "참여할 참"
+    ],
+    [
+     "照",
+     "비칠 조"
+    ],
+    [
+     "動",
+     "움직일 동"
+    ],
+    [
+     "作",
+     "지을 작"
+    ]
+   ],
+   "gloss": "견주어(參) 비추어 보는(照) 대상을 따라 움직여(動) 무엇을 짓는다(作)는 말이다. 외래키가 가리키는 부모 행이 바뀔 때 자식 행이 따라 하는 처리를 가리킨다.",
+   "def": "외래키가 참조하는 부모 행이 삭제·수정될 때 자식 행을 어떻게 처리할지 정한 규칙이다. CASCADE(함께 삭제), SET NULL(NULL로 변경), RESTRICT·NO ACTION(삭제 거부)이 있다.",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "on-delete-cascade",
+    "foreign-key"
+   ]
+  },
+  {
+   "id": "anonymous-block",
+   "term": "익명 블록",
+   "en": "Anonymous Block",
+   "hanja": "匿名 블록",
+   "chars": [
+    [
+     "匿",
+     "숨길 닉"
+    ],
+    [
+     "名",
+     "이름 명"
+    ]
+   ],
+   "gloss": "이름(名)을 숨겼다(匿)는 말이다. 프로시저·함수처럼 이름을 붙여 저장하지 않고 그 자리에서 한 번 실행하는 블록이라는 뜻이다.",
+   "def": "이름 없이 DECLARE로 시작해 BEGIN … END로 끝나는 PL/SQL 블록이다. DB에 저장되지 않아 다시 호출할 수 없고 작성한 자리에서 한 번 실행된다.",
+   "units": [
+    "prac-sql-write"
+   ],
+   "see": [
+    "pl-sql"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "cross-join",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "self-join",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "scalar-subquery",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-unknown",
+   "term": "UNKNOWN",
+   "en": "UNKNOWN",
+   "def": "NULL과 =, <>, >, < 같은 비교를 했을 때 나오는, 참도 거짓도 아닌 결과다. WHERE는 참인 행만 통과시키므로 UNKNOWN인 행은 빠진다.",
+   "ex": "수당이 NULL이면 수당 <> 50은 UNKNOWN",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-is-null"
+   ]
+  },
+  {
+   "id": "sql-union",
+   "term": "UNION",
+   "en": "UNION",
+   "def": "두 SELECT 결과를 합치는 집합 연산자(합집합)로, 합친 뒤 전체에서 중복 행을 없앤다. 양쪽 SELECT의 열 수와 자료형이 같아야 한다.",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-union-all"
+   ]
+  },
+  {
+   "id": "sql-union-all",
+   "term": "UNION ALL",
+   "en": "UNION ALL",
+   "def": "두 SELECT 결과를 중복을 없애지 않고 그대로 이어 붙이는 집합 연산자다. 결과 행 수는 양쪽 행 수의 합이다.",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-union"
+   ]
+  },
+  {
+   "id": "sql-intersect",
+   "term": "INTERSECT",
+   "en": "INTERSECT",
+   "def": "두 SELECT 결과에 모두 있는 행만 남기는 집합 연산자(교집합)다.",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-except",
+   "term": "EXCEPT",
+   "aka": [
+    "MINUS"
+   ],
+   "en": "EXCEPT",
+   "def": "앞 SELECT 결과에서 뒤 SELECT 결과에 있는 행을 뺀 차집합을 구하는 집합 연산자다. 앞뒤를 바꾸면 결과가 달라지며, 오라클은 MINUS로 쓴다.",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-case-expression",
+   "term": "CASE",
+   "en": "CASE Expression",
+   "def": "CASE WHEN 조건 THEN 값 … ELSE 값 END 꼴로 조건에 따라 다른 값을 돌려주는 SQL 식이다. 위의 WHEN부터 검사해 처음 참이 되는 THEN 값을 쓰고, 모두 거짓이면 ELSE 값을 쓴다.",
+   "ex": "CASE WHEN 급여 >= 400 THEN 'A' WHEN 급여 >= 350 THEN 'B' ELSE 'C' END",
+   "units": [
+    "prac-sql-result"
+   ]
+  },
+  {
+   "id": "sql-rank",
+   "term": "RANK",
+   "en": "RANK",
+   "def": "동점에 같은 순위를 주고 그다음 순위는 동점 수만큼 건너뛰는 순위 함수다. 예: 1, 2, 2, 4.",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-dense-rank",
+    "sql-row-number",
+    "window-function"
+   ]
+  },
+  {
+   "id": "sql-dense-rank",
+   "term": "DENSE_RANK",
+   "en": "DENSE_RANK",
+   "def": "동점에 같은 순위를 주되 다음 순위를 건너뛰지 않는 순위 함수다. 예: 1, 2, 2, 3.",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-rank",
+    "sql-row-number"
+   ]
+  },
+  {
+   "id": "sql-row-number",
+   "term": "ROW_NUMBER",
+   "en": "ROW_NUMBER",
+   "def": "동점이어도 서로 다른 일련번호를 붙이는 순위 함수다. 예: 1, 2, 3, 4. 동점끼리의 순서는 ORDER BY의 다음 정렬 키로 정한다.",
+   "units": [
+    "prac-sql-result"
+   ],
+   "see": [
+    "sql-rank",
+    "sql-dense-rank"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "acid",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "atomicity",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "consistency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "isolation",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "durability",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "partially-committed",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "data-dictionary",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "b-tree",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "bitmap-index",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "domain",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "degree",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "cardinality",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "super-key",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "candidate-key",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "alternate-key",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "entity-integrity",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "referential-integrity",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "relational-algebra",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "relational-calculus",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "system-catalog",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "data-independence",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "data-model",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "conceptual-data-model",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "conceptual-design",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "logical-design",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "er-model",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "entity",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "weak-entity",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "multivalued-attribute",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "identifying-relationship",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "non-identifying-relationship",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "anomaly",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "insertion-anomaly",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "deletion-anomaly",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "update-anomaly",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "functional-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "determinant",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "full-functional-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "partial-functional-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "transitive-functional-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "normalization",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "bcnf",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "multivalued-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "join-dependency",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "two-phase-commit",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "clustering",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "redo",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "undo",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "denormalization",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "etl",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "deadlock",
+   "units": [
+    "prac-db-theory",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "nosql",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "redis",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "nosql-base",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "data-warehouse",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "data-mart",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "olap",
+   "units": [
+    "prac-db-theory"
+   ]
+  },
+  {
+   "id": "relational-tuple",
+   "term": "튜플",
+   "en": "Tuple",
+   "def": "릴레이션(테이블)의 행 하나로, 각 속성의 값을 하나씩 모은 것이다. 튜플의 수가 카디널리티이며 표의 머리글 행은 튜플이 아니다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "relational-attribute",
+    "cardinality"
+   ]
+  },
+  {
+   "id": "relational-attribute",
+   "term": "속성",
+   "en": "Attribute",
+   "hanja": "屬性",
+   "chars": [
+    [
+     "屬",
+     "붙일 속"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "딸려 붙어(屬) 있는 성질(性)이라는 말이다. 개체나 릴레이션에 딸려 그 특징을 나타내는 항목, 곧 표의 열 하나를 가리킨다.",
+   "def": "릴레이션(테이블)의 열로, 개체의 특성을 나타내는 가장 작은 논리적 데이터 단위다. 속성의 수가 차수이고, 속성이 가질 수 있는 값의 범위가 도메인이다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "relational-tuple",
+    "degree",
+    "domain"
+   ]
+  },
+  {
+   "id": "dependent",
+   "term": "종속자",
+   "en": "Dependent",
+   "hanja": "從屬子",
+   "chars": [
+    [
+     "從",
+     "좇을 종"
+    ],
+    [
+     "屬",
+     "붙일 속"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "좇아(從) 붙어(屬) 있는 것(子)이라는 말이다. 함수적 종속에서 다른 속성의 값을 따라 값이 정해지는 쪽을 가리킨다.",
+   "def": "함수적 종속 X → Y에서 X의 값에 따라 값이 하나로 정해지는 쪽인 Y다. X는 결정자다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "determinant",
+    "functional-dependency"
+   ]
+  },
+  {
+   "id": "atomic-value",
+   "term": "원자값",
+   "en": "Atomic Value",
+   "hanja": "原子값",
+   "chars": [
+    [
+     "原",
+     "언덕 원"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "근원(原)이 되는 작은 알갱이(子), 곧 더 쪼갤 수 없는 물질의 단위인 원자(原子)에 빗댄 말이다. 여러 값으로 나눌 수 없는 하나의 값이라는 뜻이다.",
+   "def": "더 이상 나눌 수 없는 하나의 값이다. 모든 속성의 도메인이 원자값만 가지면 1NF(제1정규형)다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "domain",
+    "normalization"
+   ]
+  },
+  {
+   "id": "domain-integrity",
+   "term": "도메인 무결성",
+   "en": "Domain Integrity",
+   "hanja": "도메인 無缺性",
+   "chars": [
+    [
+     "無",
+     "없을 무"
+    ],
+    [
+     "缺",
+     "이지러질 결"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "이지러진(缺) 곳이 없는(無) 성질(性)이라는 말이다. 속성 값이 정해진 도메인을 벗어나 흠이 생기지 않아야 한다는 뜻이다.",
+   "def": "속성 값은 그 속성에 정의된 도메인(형식과 범위) 안의 값이어야 한다는 제약조건이다.",
+   "ex": "점수는 0~100 사이 정수만 허용(CHECK)",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "domain",
+    "entity-integrity",
+    "referential-integrity"
+   ]
+  },
+  {
+   "id": "pure-relational-operator",
+   "term": "순수 관계 연산자",
+   "en": "Pure Relational Operator",
+   "hanja": "純粹 關係 演算子",
+   "chars": [
+    [
+     "純",
+     "순수할 순"
+    ],
+    [
+     "粹",
+     "순수할 수"
+    ],
+    [
+     "關",
+     "관계할 관"
+    ],
+    [
+     "係",
+     "맬 계"
+    ],
+    [
+     "演",
+     "펼 연"
+    ],
+    [
+     "算",
+     "셈 산"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "순수하게(純粹) 관계(關係)만을 위한 연산(演算)을 하는 것(子)이라는 말이다. 수학의 집합 연산을 빌려 온 일반 집합 연산자와 달리 릴레이션 전용으로 만든 연산자라는 점을 가리킨다.",
+   "def": "관계대수에서 릴레이션 전용으로 정의한 연산자로 셀렉트(σ), 프로젝트(π), 조인(⋈), 디비전(÷)이 있다. 합집합(∪)·교집합(∩)·차집합(−)·카티션 프로덕트(×)는 일반 집합 연산자다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "relational-algebra",
+    "division-operator",
+    "cartesian-product"
+   ]
+  },
+  {
+   "id": "division-operator",
+   "term": "디비전",
+   "aka": [
+    "Division"
+   ],
+   "en": "Division",
+   "def": "관계대수에서 R ÷ S로 쓰며, S의 모든 값과 짝을 이루는 R의 튜플을 골라 S의 속성을 뺀 나머지 속성만 남기는 연산이다.",
+   "ex": "수강 ÷ 필수과목 → 필수과목을 모두 이수한 학번",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "pure-relational-operator"
+   ]
+  },
+  {
+   "id": "natural-join",
+   "term": "자연 조인",
+   "en": "Natural Join",
+   "hanja": "自然 조인",
+   "chars": [
+    [
+     "自",
+     "스스로 자"
+    ],
+    [
+     "然",
+     "그럴 연"
+    ]
+   ],
+   "gloss": "스스로(自) 그러하다(然), 곧 따로 시키지 않아도 저절로 된다는 말이다. 조인 조건을 적지 않아도 이름이 같은 공통 속성끼리 저절로 맞춰 합친다는 점을 가리킨다.",
+   "def": "공통 속성 값이 같은 튜플끼리 합치고 결과에 공통 속성을 한 번만 남기는 조인이다. 동등 조인에서 중복 속성을 없앤 것과 같다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "outer-join"
+   ]
+  },
+  {
+   "id": "universal-quantifier",
+   "term": "전칭 정량자",
+   "en": "Universal Quantifier",
+   "hanja": "全稱 定量子",
+   "chars": [
+    [
+     "全",
+     "온전 전"
+    ],
+    [
+     "稱",
+     "일컬을 칭"
+    ],
+    [
+     "定",
+     "정할 정"
+    ],
+    [
+     "量",
+     "헤아릴 량"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "전부(全)를 일컬어(稱) 양(量)을 정하는(定) 것(子)이라는 말이다. 조건이 '모든 것'에 대해 성립해야 한다고 범위를 정하는 기호라는 뜻이다.",
+   "def": "관계해석에서 '모든 것에 대하여(For All)'를 뜻하는 기호 ∀다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "existential-quantifier",
+    "relational-calculus"
+   ]
+  },
+  {
+   "id": "existential-quantifier",
+   "term": "존재 정량자",
+   "en": "Existential Quantifier",
+   "hanja": "存在 定量子",
+   "chars": [
+    [
+     "存",
+     "있을 존"
+    ],
+    [
+     "在",
+     "있을 재"
+    ],
+    [
+     "定",
+     "정할 정"
+    ],
+    [
+     "量",
+     "헤아릴 량"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "있음(存在)을 들어 양(量)을 정하는(定) 것(子)이라는 말이다. 조건을 만족하는 것이 하나라도 있으면 된다고 범위를 정하는 기호라는 뜻이다.",
+   "def": "관계해석에서 '어떤 것이 존재한다(There Exists)'를 뜻하는 기호 ∃다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "universal-quantifier",
+    "relational-calculus"
+   ]
+  },
+  {
+   "id": "three-level-schema",
+   "term": "3단계 스키마",
+   "en": "Three-Level Schema",
+   "hanja": "3段階 스키마",
+   "chars": [
+    [
+     "段",
+     "층계 단"
+    ],
+    [
+     "階",
+     "섬돌 계"
+    ]
+   ],
+   "gloss": "층계(段)와 섬돌(階)처럼 차례로 놓인 층이라는 말이다. 데이터베이스 구조를 보는 관점을 세 층으로 나눈다는 뜻이다.",
+   "def": "데이터베이스 구조를 외부 스키마(사용자 관점, 여러 개), 개념 스키마(조직 전체 관점, 하나), 내부 스키마(저장 장치 관점, 하나)로 나눈 것이다. 외부·개념 사이는 논리적 데이터 독립성, 개념·내부 사이는 물리적 데이터 독립성이다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "data-independence"
+   ]
+  },
+  {
+   "id": "concurrency-control",
+   "term": "병행 제어",
+   "en": "Concurrency Control",
+   "hanja": "竝行 制御",
+   "chars": [
+    [
+     "竝",
+     "나란히 병"
+    ],
+    [
+     "行",
+     "다닐 행"
+    ],
+    [
+     "制",
+     "절제할 제"
+    ],
+    [
+     "御",
+     "거느릴 어"
+    ]
+   ],
+   "gloss": "나란히(竝) 가는(行) 것들을 억누르고(制) 거느린다(御)는 말이다. 동시에 실행되는 여러 트랜잭션이 서로 엉키지 않게 다스린다는 뜻이다.",
+   "def": "여러 트랜잭션을 동시에 실행해도 하나씩 차례로 실행한 것과 같은 결과(직렬 가능성)가 나오도록 실행 순서를 조정하는 기법이다. 로킹, 2단계 로킹, 타임스탬프 순서, 낙관적 검증, 다중 버전 기법이 있다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "two-phase-locking",
+    "isolation"
+   ]
+  },
+  {
+   "id": "two-phase-locking",
+   "term": "2단계 로킹",
+   "aka": [
+    "2PL"
+   ],
+   "en": "Two-Phase Locking",
+   "hanja": "2段階 로킹",
+   "chars": [
+    [
+     "段",
+     "층계 단"
+    ],
+    [
+     "階",
+     "섬돌 계"
+    ]
+   ],
+   "gloss": "두 층계(段階)로 나눈다는 말이다. 잠금을 거는 단계와 푸는 단계를 나눠 서로 섞지 않는다는 뜻이다.",
+   "def": "트랜잭션이 lock만 하는 확장 단계와 unlock만 하는 축소 단계로 나눠 로킹하는 규약이다. 직렬 가능성을 보장하지만 교착상태는 생길 수 있다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "concurrency-control",
+    "deadlock"
+   ]
+  },
+  {
+   "id": "immediate-update",
+   "term": "즉시 갱신",
+   "en": "Immediate Update",
+   "hanja": "卽時 更新",
+   "chars": [
+    [
+     "卽",
+     "곧 즉"
+    ],
+    [
+     "時",
+     "때 시"
+    ],
+    [
+     "更",
+     "다시 갱"
+    ],
+    [
+     "新",
+     "새 신"
+    ]
+   ],
+   "gloss": "곧(卽) 그때(時) 다시(更) 새롭게(新) 고친다는 말이다. 트랜잭션이 끝나기를 기다리지 않고 변경을 바로 DB에 써 넣는다는 뜻이다.",
+   "def": "트랜잭션이 실행되는 동안 변경 내용을 바로 데이터베이스에 반영하는 회복 기법이다. 장애가 나면 COMMIT된 트랜잭션은 REDO, COMMIT되지 않은 트랜잭션은 UNDO하므로 둘 다 필요하다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "deferred-update",
+    "redo",
+    "undo"
+   ]
+  },
+  {
+   "id": "deferred-update",
+   "term": "지연 갱신",
+   "en": "Deferred Update",
+   "hanja": "遲延 更新",
+   "chars": [
+    [
+     "遲",
+     "더딜 지"
+    ],
+    [
+     "延",
+     "늘일 연"
+    ],
+    [
+     "更",
+     "다시 갱"
+    ],
+    [
+     "新",
+     "새 신"
+    ]
+   ],
+   "gloss": "더디게(遲) 늘여(延) 미뤄 두었다가 다시(更) 새롭게(新) 고친다는 말이다. 변경을 바로 DB에 쓰지 않고 COMMIT할 때까지 미룬다는 뜻이다.",
+   "def": "트랜잭션이 부분 완료될 때까지 변경을 로그에만 기록하고, COMMIT한 뒤에 데이터베이스에 반영하는 회복 기법이다. 장애 때 DB에 쓴 것이 없으므로 REDO만 하고 UNDO는 필요 없다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "immediate-update",
+    "redo",
+    "partially-committed"
+   ]
+  },
+  {
+   "id": "checkpoint",
+   "term": "검사점",
+   "aka": [
+    "체크포인트"
+   ],
+   "en": "Checkpoint",
+   "hanja": "檢査點",
+   "chars": [
+    [
+     "檢",
+     "검사할 검"
+    ],
+    [
+     "査",
+     "조사할 사"
+    ],
+    [
+     "點",
+     "점 점"
+    ]
+   ],
+   "gloss": "검사하고(檢) 조사하는(査) 지점(點)이라는 말이다. 회복할 때 여기서부터만 살피면 되도록 정해 두는 시점을 가리킨다.",
+   "def": "실행 중에 주기적으로 그때까지의 변경을 디스크에 반영하고 로그에 기록해 두는 시점이다. 장애 때 검사점 이후 로그만 확인하면 되어 회복 시간이 줄어든다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "redo",
+    "undo"
+   ]
+  },
+  {
+   "id": "shadow-paging",
+   "term": "그림자 페이징",
+   "en": "Shadow Paging",
+   "def": "트랜잭션을 시작할 때 페이지 테이블의 복사본(그림자 페이지 테이블)을 두었다가 장애가 나면 그것으로 되돌리는 회복 기법이다. 로그를 쓰지 않으며 UNDO도 필요 없다.",
+   "units": [
+    "prac-db-theory"
+   ],
+   "see": [
+    "undo"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "functional-requirement",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "non-functional-requirement",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "formal-specification",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "uml",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "use-case",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "use-case-diagram",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "aggregation",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "composition",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "dependency",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "realization",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "class-diagram",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "sequence-diagram",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "stereotype",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "agile",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "scrum",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "product-owner",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "scrum-master",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "product-backlog",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "sprint",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "burndown-chart",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "xp",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "pair-programming",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "tdd",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "abstraction",
+   "units": [
+    "prac-se",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "information-hiding",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "architecture-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "mvc",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "reuse",
+   "units": [
+    "prac-se",
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "reengineering",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "reverse-engineering",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "cohesion",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "content-coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "common-coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "control-coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "stamp-coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "data-coupling",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "communicational-cohesion",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "coincidental-cohesion",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "fan-in",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "fan-out",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "object-oriented",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "encapsulation",
+   "units": [
+    "prac-se",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "overloading",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "solid",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "srp",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ocp",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "lsp",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "isp",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "dip",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "design-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "singleton-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "factory-method-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "abstract-factory-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "builder-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "adapter-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "bridge-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "composite-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "decorator-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "facade-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "proxy-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "observer-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "strategy-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "state-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "template-method-pattern",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "walkthrough",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "inspection",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "middleware",
+   "units": [
+    "prac-se",
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "mom",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "tp-monitor",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "orb",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "was",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "cmmi",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "spice",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "man-month",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "cocomo",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "function-point",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "iso-iec-9126",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "iso-iec-25010",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "continuous-integration",
+   "units": [
+    "prac-se",
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "refactoring",
+   "units": [
+    "prac-se",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "module",
+   "units": [
+    "prac-se",
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "operating-system",
+   "units": [
+    "prac-se",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "osi-reference-model",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "tomcat",
+   "units": [
+    "prac-se"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "availability",
+   "units": [
+    "prac-se",
+    "prac-security"
+   ]
+  },
+  {
+   "id": "external-coupling",
+   "term": "외부 결합도",
+   "en": "External Coupling",
+   "hanja": "外部 結合度",
+   "chars": [
+    [
+     "外",
+     "바깥 외"
+    ],
+    [
+     "部",
+     "떼 부"
+    ],
+    [
+     "結",
+     "맺을 결"
+    ],
+    [
+     "合",
+     "합할 합"
+    ],
+    [
+     "度",
+     "법도 도"
+    ]
+   ],
+   "gloss": "모듈 바깥(外部)에 있는 것을 함께 붙잡아 맺어진 결합이라는 말이다. 모듈끼리 직접 주고받지 않아도 밖에서 정한 형식에 함께 묶여 있다는 뜻이다.",
+   "def": "여러 모듈이 외부에서 선언한 데이터나 통신 프로토콜, 장치 형식 같은 외부 요소를 함께 참조하는 결합도다. 제어 결합도보다 강하고 공통 결합도보다 약하다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "coupling",
+    "common-coupling",
+    "control-coupling"
+   ]
+  },
+  {
+   "id": "sequential-cohesion",
+   "term": "순차적 응집도",
+   "en": "Sequential Cohesion",
+   "hanja": "順次的 凝集度",
+   "chars": [
+    [
+     "順",
+     "순할 순"
+    ],
+    [
+     "次",
+     "버금 차"
+    ],
+    [
+     "的",
+     "과녁 적"
+    ],
+    [
+     "凝",
+     "엉길 응"
+    ],
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "度",
+     "법도 도"
+    ]
+   ],
+   "gloss": "차례(順次)대로 이어져 모인 응집이라는 말이다. 앞 기능의 결과가 차례로 다음 기능에 넘어간다는 점을 가리킨다.",
+   "def": "한 기능의 출력이 다음 기능의 입력으로 쓰이는 요소들이 한 모듈에 모인 응집도다. 기능적 응집도 다음으로 강하다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "cohesion",
+    "communicational-cohesion",
+    "procedural-cohesion"
+   ]
+  },
+  {
+   "id": "procedural-cohesion",
+   "term": "절차적 응집도",
+   "en": "Procedural Cohesion",
+   "hanja": "節次的 凝集度",
+   "chars": [
+    [
+     "節",
+     "마디 절"
+    ],
+    [
+     "次",
+     "버금 차"
+    ],
+    [
+     "的",
+     "과녁 적"
+    ],
+    [
+     "凝",
+     "엉길 응"
+    ],
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "度",
+     "법도 도"
+    ]
+   ],
+   "gloss": "일의 마디(節)와 차례(次), 곧 절차를 따라 모인 응집이라는 말이다. 자료를 주고받지 않아도 정해진 순서 때문에 함께 묶였다는 뜻이다.",
+   "def": "모듈 안의 요소들이 서로 관련된 기능을 정해진 순서대로 실행하도록 모인 응집도다. 교환적 응집도보다 약하고 시간적 응집도보다 강하다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "cohesion",
+    "sequential-cohesion",
+    "temporal-cohesion"
+   ]
+  },
+  {
+   "id": "temporal-cohesion",
+   "term": "시간적 응집도",
+   "en": "Temporal Cohesion",
+   "hanja": "時間的 凝集度",
+   "chars": [
+    [
+     "時",
+     "때 시"
+    ],
+    [
+     "間",
+     "사이 간"
+    ],
+    [
+     "的",
+     "과녁 적"
+    ],
+    [
+     "凝",
+     "엉길 응"
+    ],
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "度",
+     "법도 도"
+    ]
+   ],
+   "gloss": "같은 때(時間)에 실행된다는 이유로 모인 응집이라는 말이다. 기능끼리 관련은 적고 실행 시점만 같다는 점을 가리킨다.",
+   "def": "초기화·종료 처리처럼 같은 시점에 실행되어야 하는 기능들을 한 모듈에 모은 응집도다. 절차적 응집도보다 약하고 논리적 응집도보다 강하다.",
+   "ex": "프로그램 시작 시 변수 초기화, 파일 열기, 화면 초기화를 한 모듈에 모음",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "cohesion",
+    "procedural-cohesion",
+    "logical-cohesion"
+   ]
+  },
+  {
+   "id": "logical-cohesion",
+   "term": "논리적 응집도",
+   "en": "Logical Cohesion",
+   "hanja": "論理的 凝集度",
+   "chars": [
+    [
+     "論",
+     "논할 론"
+    ],
+    [
+     "理",
+     "다스릴 리"
+    ],
+    [
+     "的",
+     "과녁 적"
+    ],
+    [
+     "凝",
+     "엉길 응"
+    ],
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "度",
+     "법도 도"
+    ]
+   ],
+   "gloss": "이치(論理)로 따져 비슷한 부류라서 모인 응집이라는 말이다. 하는 일은 다르지만 종류가 비슷해 한데 묶였다는 뜻이다.",
+   "def": "유사한 성격의 처리들을 한 모듈에 모아 두고 그중 하나를 골라 실행하는 응집도다. 시간적 응집도보다 약하고 우연적 응집도보다 강하다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "cohesion",
+    "temporal-cohesion",
+    "coincidental-cohesion"
+   ]
+  },
+  {
+   "id": "association-relationship",
+   "term": "연관 관계",
+   "aka": [
+    "Association"
+   ],
+   "en": "Association",
+   "hanja": "聯關 關係",
+   "chars": [
+    [
+     "聯",
+     "잇닿을 련"
+    ],
+    [
+     "關",
+     "관계할 관"
+    ],
+    [
+     "係",
+     "맬 계"
+    ]
+   ],
+   "gloss": "서로 잇닿아(聯) 관계(關)를 맺은 사이라는 말이다. 전체-부분이나 상속 같은 특별한 뜻 없이 서로 알고 지낸다는 점을 가리킨다.",
+   "def": "두 사물이 서로 참조하며 의미 있게 연결된 UML 관계다. 실선으로 그리고 양 끝에 다중도를 적을 수 있다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "aggregation",
+    "composition",
+    "dependency"
+   ]
+  },
+  {
+   "id": "generalization-relationship",
+   "term": "일반화 관계",
+   "aka": [
+    "Generalization"
+   ],
+   "en": "Generalization",
+   "hanja": "一般化 關係",
+   "chars": [
+    [
+     "一",
+     "한 일"
+    ],
+    [
+     "般",
+     "가지 반"
+    ],
+    [
+     "化",
+     "될 화"
+    ],
+    [
+     "關",
+     "관계할 관"
+    ],
+    [
+     "係",
+     "맬 계"
+    ]
+   ],
+   "gloss": "여러 가지를 한 가지(一般)로 묶어 공통된 것이 되게(化) 하는 관계라는 말이다. 하위 사물들의 공통점을 상위 사물로 올려 묶는다는 뜻이다.",
+   "def": "상위 사물이 일반적 개념이고 하위 사물이 그 구체적 개념인 is-a 관계로, 클래스의 상속을 나타낸다. 실선에 빈 삼각형을 상위(부모) 쪽에 붙인다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "inheritance",
+    "realization"
+   ]
+  },
+  {
+   "id": "flyweight-pattern",
+   "term": "플라이웨이트 패턴",
+   "aka": [
+    "플라이웨이트",
+    "Flyweight"
+   ],
+   "en": "Flyweight Pattern",
+   "def": "같은 내용을 가진 작은 객체를 여러 곳에서 공유해 객체 수와 메모리 사용을 줄이는 구조 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "proxy-pattern",
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "command-pattern",
+   "term": "커맨드 패턴",
+   "aka": [
+    "커맨드",
+    "Command"
+   ],
+   "en": "Command Pattern",
+   "def": "요청(명령)을 객체로 캡슐화해 매개변수로 넘기거나 큐에 저장하고, 실행 취소(undo)도 할 수 있게 하는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "memento-pattern",
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "memento-pattern",
+   "term": "메멘토 패턴",
+   "aka": [
+    "메멘토",
+    "Memento"
+   ],
+   "en": "Memento Pattern",
+   "def": "캡슐화를 깨지 않고 객체의 내부 상태를 저장해 두었다가 나중에 그 상태로 되돌릴 수 있게 하는 행위 패턴이다. 실행 취소(undo) 기능에 쓴다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "command-pattern",
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "mediator-pattern",
+   "term": "중재자 패턴",
+   "aka": [
+    "중재자",
+    "Mediator"
+   ],
+   "en": "Mediator Pattern",
+   "hanja": "仲裁者 패턴",
+   "chars": [
+    [
+     "仲",
+     "버금 중"
+    ],
+    [
+     "裁",
+     "마를 재"
+    ],
+    [
+     "者",
+     "놈 자"
+    ]
+   ],
+   "gloss": "가운데(仲)에 서서 시비를 가려 주는(裁) 사람(者)이라는 말이다. 객체들이 서로 직접 말하지 않고 가운데 객체를 거쳐 조정받는다는 뜻이다.",
+   "def": "객체들이 서로 직접 참조하지 않고 중재자 객체를 거쳐 상호작용하게 해 객체 사이 결합도를 낮추는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "observer-pattern",
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "chain-of-responsibility-pattern",
+   "term": "책임 연쇄 패턴",
+   "aka": [
+    "책임 연쇄",
+    "Chain of Responsibility"
+   ],
+   "en": "Chain of Responsibility Pattern",
+   "hanja": "責任 連鎖 패턴",
+   "chars": [
+    [
+     "責",
+     "꾸짖을 책"
+    ],
+    [
+     "任",
+     "맡길 임"
+    ],
+    [
+     "連",
+     "이을 련"
+    ],
+    [
+     "鎖",
+     "쇠사슬 쇄"
+    ]
+   ],
+   "gloss": "맡은 일(責任)이 쇠사슬(鎖)처럼 이어져(連) 있다는 말이다. 요청이 처리 객체의 사슬을 따라 차례로 넘어간다는 점을 가리킨다.",
+   "def": "요청을 처리할 수 있는 객체들을 사슬처럼 연결해 두고, 처리할 객체가 나올 때까지 요청을 다음 객체로 넘기는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "iterator-pattern",
+   "term": "반복자 패턴",
+   "aka": [
+    "반복자",
+    "Iterator"
+   ],
+   "en": "Iterator Pattern",
+   "hanja": "反復子 패턴",
+   "chars": [
+    [
+     "反",
+     "돌이킬 반"
+    ],
+    [
+     "復",
+     "회복할 복"
+    ],
+    [
+     "子",
+     "아들 자"
+    ]
+   ],
+   "gloss": "되풀이(反復)해 다음 것을 꺼내 주는 것(子)이라는 말이다. 같은 동작을 거듭하며 요소를 하나씩 차례로 건넨다는 뜻이다.",
+   "def": "컬렉션의 내부 구조를 드러내지 않고 그 안의 요소에 차례로 접근하는 방법을 제공하는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "visitor-pattern",
+   "term": "방문자 패턴",
+   "aka": [
+    "방문자",
+    "Visitor"
+   ],
+   "en": "Visitor Pattern",
+   "hanja": "訪問者 패턴",
+   "chars": [
+    [
+     "訪",
+     "찾을 방"
+    ],
+    [
+     "問",
+     "물을 문"
+    ],
+    [
+     "者",
+     "놈 자"
+    ]
+   ],
+   "gloss": "찾아가(訪) 묻는(問) 사람(者)이라는 말이다. 연산을 맡은 객체가 구조의 요소들을 하나씩 찾아다니며 처리한다는 뜻이다.",
+   "def": "객체 구조는 그대로 두고, 그 요소들에 적용할 연산을 별도의 방문자 클래스로 분리해 새 연산을 쉽게 추가하는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "design-pattern"
+   ]
+  },
+  {
+   "id": "interpreter-pattern",
+   "term": "인터프리터 패턴",
+   "aka": [
+    "Interpreter"
+   ],
+   "en": "Interpreter Pattern",
+   "def": "간단한 언어의 문법을 클래스로 표현하고, 그 문법에 맞는 문장을 해석하는 행위 패턴이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "design-pattern",
+    "composite-pattern"
+   ]
+  },
+  {
+   "id": "pipe-filter-pattern",
+   "term": "파이프-필터",
+   "aka": [
+    "Pipe-Filter"
+   ],
+   "en": "Pipe-Filter",
+   "def": "데이터 스트림을 처리하는 각 단계를 필터로 캡슐화하고 파이프로 이어, 데이터가 필터를 차례로 거치며 처리되게 하는 아키텍처 패턴이다.",
+   "ex": "유닉스 셸의 파이프(|)",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "architecture-pattern"
+   ]
+  },
+  {
+   "id": "rpc",
+   "term": "RPC",
+   "aka": [
+    "Remote Procedure Call"
+   ],
+   "en": "Remote Procedure Call",
+   "def": "네트워크로 떨어진 다른 시스템의 프로시저(함수)를 로컬 함수처럼 호출하게 해 주는 미들웨어다. 보통 응답을 기다리는 동기 방식이다.",
+   "units": [
+    "prac-se"
+   ],
+   "see": [
+    "middleware",
+    "mom"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-driver",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-stub",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "pesticide-paradox",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "black-box-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "cyclomatic-complexity",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-coverage",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "equivalence-partitioning",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "boundary-value-analysis",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "v-model",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "beta-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-case",
+   "units": [
+    "prac-testing",
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-scenario",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-oracle",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "integration-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "top-down-integration",
+   "units": [
+    "prac-testing"
+   ],
+   "also": [
+    "하향식"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "regression-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-automation",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "data-driven-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "keyword-driven-test",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "test-harness",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "mock-object",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "defect-management",
+   "units": [
+    "prac-testing",
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "static-analysis",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "dynamic-analysis",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "clean-code",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "spaghetti-code",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "alien-code",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "graph",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "thread",
+   "units": [
+    "prac-testing"
+   ]
+  },
+  {
+   "id": "cause-effect-graph",
+   "term": "원인-결과 그래프",
+   "aka": [
+    "Cause-Effect Graph"
+   ],
+   "en": "Cause-Effect Graph",
+   "hanja": "原因-結果 그래프",
+   "chars": [
+    [
+     "原",
+     "언덕 원"
+    ],
+    [
+     "因",
+     "인할 인"
+    ],
+    [
+     "結",
+     "맺을 결"
+    ],
+    [
+     "果",
+     "실과 과"
+    ]
+   ],
+   "gloss": "까닭(原因)과 그 끝에 맺힌 열매(結果)를 이은 그래프라는 말이다. 입력 조건을 원인으로, 출력을 결과로 보고 둘 사이 관계를 그린다는 뜻이다.",
+   "def": "입력 조건(원인)과 출력(결과)의 관계를 그래프로 분석한 뒤, 이를 결정 테이블로 바꿔 효용성 높은 테스트 케이스를 고르는 블랙박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "decision-table",
+    "black-box-test"
+   ]
+  },
+  {
+   "id": "error-guessing",
+   "term": "오류 예측",
+   "aka": [
+    "Error Guessing"
+   ],
+   "en": "Error Guessing",
+   "hanja": "誤謬 豫測",
+   "chars": [
+    [
+     "誤",
+     "그르칠 오"
+    ],
+    [
+     "謬",
+     "그르칠 류"
+    ],
+    [
+     "豫",
+     "미리 예"
+    ],
+    [
+     "測",
+     "헤아릴 측"
+    ]
+   ],
+   "gloss": "그릇된 것(誤謬)이 어디서 날지 미리(豫) 헤아린다(測)는 말이다. 정해진 규칙보다 테스터가 짐작으로 결함 위치를 짚는다는 점을 가리킨다.",
+   "def": "테스터의 경험과 감각으로 오류가 날 만한 곳을 짐작해 테스트하는 블랙박스 기법이다. 다른 기법이 놓친 부분을 보완한다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "black-box-test"
+   ]
+  },
+  {
+   "id": "comparison-testing",
+   "term": "비교 검사",
+   "aka": [
+    "Comparison Testing"
+   ],
+   "en": "Comparison Testing",
+   "hanja": "比較 檢査",
+   "chars": [
+    [
+     "比",
+     "견줄 비"
+    ],
+    [
+     "較",
+     "견줄 교"
+    ],
+    [
+     "檢",
+     "검사할 검"
+    ],
+    [
+     "査",
+     "조사할 사"
+    ]
+   ],
+   "gloss": "견주고(比) 또 견주어(較) 살핀다(檢査)는 말이다. 결과를 서로 맞대어 보는 것이 이 기법의 핵심이라는 뜻이다.",
+   "def": "같은 요구로 만든 여러 버전의 프로그램에 같은 입력을 넣고 결과를 비교하는 블랙박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "black-box-test"
+   ]
+  },
+  {
+   "id": "decision-table",
+   "term": "결정 테이블",
+   "aka": [
+    "Decision Table"
+   ],
+   "en": "Decision Table",
+   "hanja": "決定 테이블",
+   "chars": [
+    [
+     "決",
+     "결단할 결"
+    ],
+    [
+     "定",
+     "정할 정"
+    ]
+   ],
+   "gloss": "어떻게 할지 결단해(決) 정한(定) 것을 적은 표라는 말이다. 조건의 조합마다 어떤 동작을 할지 정해 둔다는 뜻이다.",
+   "def": "입력 조건들의 조합과 그에 따른 동작(결과)을 표로 정리해 조합마다 테스트 케이스를 만드는 블랙박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "cause-effect-graph"
+   ]
+  },
+  {
+   "id": "state-transition-testing",
+   "term": "상태 전이",
+   "aka": [
+    "State Transition"
+   ],
+   "en": "State Transition Testing",
+   "hanja": "狀態 轉移",
+   "chars": [
+    [
+     "狀",
+     "형상 상"
+    ],
+    [
+     "態",
+     "모습 태"
+    ],
+    [
+     "轉",
+     "구를 전"
+    ],
+    [
+     "移",
+     "옮길 이"
+    ]
+   ],
+   "gloss": "모양(狀態)이 굴러(轉) 다른 것으로 옮겨 간다(移)는 말이다. 시스템이 이벤트를 받아 한 상태에서 다른 상태로 바뀌는 흐름을 가리킨다.",
+   "def": "시스템의 상태와 상태를 바꾸는 이벤트를 상태 전이도로 나타내고, 그 전이를 따라 테스트 케이스를 만드는 블랙박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "decision-table"
+   ]
+  },
+  {
+   "id": "pairwise-testing",
+   "term": "페어와이즈",
+   "aka": [
+    "Pairwise"
+   ],
+   "en": "Pairwise Testing",
+   "def": "테스트할 요소들 가운데 두 요소씩의 값 조합만은 빠짐없이 덮도록 케이스를 골라, 전체 조합보다 훨씬 적은 수로 테스트하는 블랙박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "decision-table"
+   ]
+  },
+  {
+   "id": "basis-path-testing",
+   "term": "기초 경로 검사",
+   "aka": [
+    "Basis Path"
+   ],
+   "en": "Basis Path Testing",
+   "hanja": "基礎 經路 檢査",
+   "chars": [
+    [
+     "基",
+     "터 기"
+    ],
+    [
+     "礎",
+     "주춧돌 초"
+    ],
+    [
+     "經",
+     "지날 경"
+    ],
+    [
+     "路",
+     "길 로"
+    ],
+    [
+     "檢",
+     "검사할 검"
+    ],
+    [
+     "査",
+     "조사할 사"
+    ]
+   ],
+   "gloss": "터(基)와 주춧돌(礎)이 되는 지나는 길(經路)을 살핀다(檢査)는 말이다. 모든 경로의 바탕이 되는 독립 경로들을 골라 시험한다는 뜻이다.",
+   "def": "맥케이브의 순환 복잡도로 독립 경로 수를 구하고, 그 경로들을 모두 한 번 이상 실행하도록 테스트 케이스를 만드는 화이트박스 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "cyclomatic-complexity",
+    "data-flow-testing"
+   ]
+  },
+  {
+   "id": "data-flow-testing",
+   "term": "데이터 흐름 검사",
+   "aka": [
+    "Data Flow Testing"
+   ],
+   "en": "Data Flow Testing",
+   "hanja": "데이터 흐름 檢査",
+   "chars": [
+    [
+     "檢",
+     "검사할 검"
+    ],
+    [
+     "査",
+     "조사할 사"
+    ]
+   ],
+   "gloss": "데이터가 흘러가는 길을 따라 살핀다(檢査)는 말이다. 변수 값이 만들어지고 쓰이는 길을 쫓아간다는 점을 가리킨다.",
+   "def": "프로그램에서 변수가 정의된 위치와 사용된 위치 사이의 경로를 따라 테스트 케이스를 만드는 화이트박스(제어 구조 검사) 기법이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "basis-path-testing"
+   ]
+  },
+  {
+   "id": "statement-coverage",
+   "term": "구문 커버리지",
+   "aka": [
+    "Statement Coverage"
+   ],
+   "en": "Statement Coverage",
+   "hanja": "構文 커버리지",
+   "chars": [
+    [
+     "構",
+     "얽을 구"
+    ],
+    [
+     "文",
+     "글월 문"
+    ]
+   ],
+   "gloss": "코드를 얽어 이룬 글월(構文), 곧 문장 하나하나를 덮는다는 말이다. 문장 단위로 실행 여부만 따진다는 뜻이다.",
+   "def": "프로그램의 모든 문장을 한 번 이상 실행하도록 하는 커버리지다. 가장 약한 커버리지 기준이다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "test-coverage",
+    "decision-coverage"
+   ]
+  },
+  {
+   "id": "decision-coverage",
+   "term": "결정 커버리지",
+   "aka": [
+    "Decision Coverage",
+    "분기 커버리지"
+   ],
+   "en": "Decision Coverage",
+   "hanja": "決定 커버리지",
+   "chars": [
+    [
+     "決",
+     "결단할 결"
+    ],
+    [
+     "定",
+     "정할 정"
+    ]
+   ],
+   "gloss": "갈 길을 결단해(決) 정하는(定) 곳, 곧 분기의 결과를 덮는다는 말이다. if 같은 판단문 전체가 참·거짓으로 갈리는 것을 본다는 뜻이다.",
+   "def": "각 결정문(분기)의 전체 결과가 참과 거짓을 한 번 이상씩 갖도록 하는 커버리지다. 분기 커버리지라고도 한다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "test-coverage",
+    "condition-coverage",
+    "statement-coverage"
+   ]
+  },
+  {
+   "id": "condition-coverage",
+   "term": "조건 커버리지",
+   "aka": [
+    "Condition Coverage"
+   ],
+   "en": "Condition Coverage",
+   "hanja": "條件 커버리지",
+   "chars": [
+    [
+     "條",
+     "가지 조"
+    ],
+    [
+     "件",
+     "물건 건"
+    ]
+   ],
+   "gloss": "결정문을 이루는 낱낱의 가지(條)와 건(件), 곧 개별 조건을 덮는다는 말이다. 전체 결과가 아니라 각 조건식만 따진다는 뜻이다.",
+   "def": "결정문 안의 각 개별 조건식이 참과 거짓을 한 번 이상씩 갖도록 하는 커버리지다. 만족해도 결정 커버리지를 보장하지 않는다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "decision-coverage",
+    "condition-decision-coverage"
+   ]
+  },
+  {
+   "id": "condition-decision-coverage",
+   "term": "조건/결정 커버리지",
+   "aka": [
+    "Condition/Decision"
+   ],
+   "en": "Condition/Decision Coverage",
+   "hanja": "條件/決定 커버리지",
+   "chars": [
+    [
+     "條",
+     "가지 조"
+    ],
+    [
+     "件",
+     "물건 건"
+    ],
+    [
+     "決",
+     "결단할 결"
+    ],
+    [
+     "定",
+     "정할 정"
+    ]
+   ],
+   "gloss": "개별 조건(條件)과 전체 결정(決定)을 함께 덮는다는 말이다. 두 기준을 겹쳐 서로의 빈틈을 메운다는 뜻이다.",
+   "def": "개별 조건식의 참·거짓과 결정문 전체 결과의 참·거짓을 모두 한 번 이상씩 갖도록 하는 커버리지다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "condition-coverage",
+    "decision-coverage",
+    "mc-dc-coverage"
+   ]
+  },
+  {
+   "id": "mc-dc-coverage",
+   "term": "MC/DC",
+   "aka": [
+    "변경 조건/결정"
+   ],
+   "en": "Modified Condition/Decision Coverage",
+   "def": "각 개별 조건이 다른 조건과 관계없이 독립적으로 결정문 전체 결과를 바꿀 수 있음을 보이도록 하는 커버리지다. 변경 조건/결정 커버리지라고 한다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "condition-decision-coverage",
+    "multiple-condition-coverage"
+   ]
+  },
+  {
+   "id": "multiple-condition-coverage",
+   "term": "다중 조건 커버리지",
+   "aka": [
+    "Multiple Condition"
+   ],
+   "en": "Multiple Condition Coverage",
+   "hanja": "多重 條件 커버리지",
+   "chars": [
+    [
+     "多",
+     "많을 다"
+    ],
+    [
+     "重",
+     "무거울 중"
+    ],
+    [
+     "條",
+     "가지 조"
+    ],
+    [
+     "件",
+     "물건 건"
+    ]
+   ],
+   "gloss": "여러(多) 겹(重)으로 얽힌 조건(條件)을 모두 덮는다는 말이다. 조건들이 만들 수 있는 모든 겹침, 곧 모든 조합을 따진다는 뜻이다.",
+   "def": "결정문 안 개별 조건의 참·거짓 모든 조합을 테스트하는 커버리지다. 조건이 n개면 2ⁿ개의 조합이 필요하다.",
+   "ex": "조건 3개 → 2³ = 8개",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "mc-dc-coverage",
+    "test-coverage"
+   ]
+  },
+  {
+   "id": "defect-clustering",
+   "term": "결함 집중",
+   "aka": [
+    "Defect Clustering"
+   ],
+   "en": "Defect Clustering",
+   "hanja": "缺陷 集中",
+   "chars": [
+    [
+     "缺",
+     "이지러질 결"
+    ],
+    [
+     "陷",
+     "빠질 함"
+    ],
+    [
+     "集",
+     "모을 집"
+    ],
+    [
+     "中",
+     "가운데 중"
+    ]
+   ],
+   "gloss": "이지러지고(缺) 움푹 빠진(陷) 곳, 곧 결함이 한가운데(中)로 모인다(集)는 말이다. 결함이 고르게 퍼지지 않고 일부에 몰린다는 뜻이다.",
+   "def": "결함의 대부분이 소수의 모듈에 몰려 있다는 테스트 원리다. 파레토 법칙(80/20)이 근거가 된다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "pesticide-paradox",
+    "absence-of-errors-fallacy"
+   ]
+  },
+  {
+   "id": "absence-of-errors-fallacy",
+   "term": "오류-부재의 궤변",
+   "aka": [
+    "오류 부재의 궤변"
+   ],
+   "en": "Absence-of-errors Fallacy",
+   "hanja": "誤謬-不在의 詭辯",
+   "chars": [
+    [
+     "誤",
+     "그르칠 오"
+    ],
+    [
+     "謬",
+     "그르칠 류"
+    ],
+    [
+     "不",
+     "아닐 부"
+    ],
+    [
+     "在",
+     "있을 재"
+    ],
+    [
+     "詭",
+     "속일 궤"
+    ],
+    [
+     "辯",
+     "말씀 변"
+    ]
+   ],
+   "gloss": "그릇됨(誤謬)이 있지 않으니(不在) 좋다고 하는 속이는(詭) 말(辯)이라는 뜻이다. 결함이 없다는 것만으로 품질이 좋다고 보는 생각이 틀렸다는 점을 가리킨다.",
+   "def": "결함을 모두 찾아 고쳐도 사용자의 요구사항을 만족하지 못하면 품질이 높다고 할 수 없다는 테스트 원리다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "defect-clustering",
+    "pesticide-paradox"
+   ]
+  },
+  {
+   "id": "acceptance-test",
+   "term": "인수 테스트",
+   "aka": [
+    "Acceptance"
+   ],
+   "en": "Acceptance Test",
+   "hanja": "引受 테스트",
+   "chars": [
+    [
+     "引",
+     "끌 인"
+    ],
+    [
+     "受",
+     "받을 수"
+    ]
+   ],
+   "gloss": "물건을 끌어당겨(引) 넘겨받는다(受)는 말이다. 사용자가 만든 시스템을 넘겨받을지 정하려고 하는 테스트라는 뜻이다.",
+   "def": "사용자가 요구사항대로 만들어졌는지 확인해 시스템을 받아들일지 결정하는 마지막 테스트 레벨이다. 알파 테스트와 베타 테스트가 여기에 속한다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "beta-test",
+    "v-model"
+   ]
+  },
+  {
+   "id": "test-suite",
+   "term": "테스트 슈트",
+   "aka": [
+    "Test Suite"
+   ],
+   "en": "Test Suite",
+   "def": "실행 순서와 관계없이 테스트 케이스를 용도별로 묶어 놓은 집합이다. 테스트 하네스의 구성 요소다.",
+   "units": [
+    "prac-testing"
+   ],
+   "see": [
+    "test-case",
+    "test-scenario",
+    "test-harness"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "user-interface",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "nui",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "oui",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ux",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "heuristic-evaluation",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "storyboard",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "wireframe",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "mockup",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "prototype",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "eai",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "esb",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "web-service",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "soap",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "wsdl",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "uddi",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "scm",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "baseline",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "configuration-identification",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "configuration-control",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ccb",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "configuration-audit",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "configuration-status-accounting",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "app-packaging",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "release-note",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "apm",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "drm",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "packager",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "clearing-house",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "git",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "commit",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "json",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ajax",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "interface-spec",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ipsec",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ssl-tls",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "s-http",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "interface-integration-test",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "xunit",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "staf",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "fitnesse",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "ntaf",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "selenium",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "interface-definition",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "framework",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "api",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "open-api",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "rest",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "http-method",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "secure-coding",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "library",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "web-server",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "dependency",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "soa",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "metadata",
+   "units": [
+    "prac-interface"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "des",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "aes",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "seed",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "aria",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "rsa",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ecc",
+   "units": [
+    "prac-interface",
+    "prac-security"
+   ]
+  },
+  {
+   "id": "eai-point-to-point",
+   "term": "Point-to-Point",
+   "en": "Point-to-Point",
+   "def": "미들웨어 없이 애플리케이션끼리 1:1로 직접 연결하는 EAI 구축 유형이다. 단순하지만 연결 수가 많아 변경과 재사용이 어렵다.",
+   "ex": "애플리케이션 n개 → 연결 n(n − 1) ÷ 2개",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "eai",
+    "eai-hub-and-spoke"
+   ]
+  },
+  {
+   "id": "eai-hub-and-spoke",
+   "term": "Hub & Spoke",
+   "en": "Hub & Spoke",
+   "def": "가운데 허브 시스템을 두고 모든 애플리케이션이 허브를 거쳐 연결되는 별 모양의 EAI 구축 유형이다. 관리가 쉽지만 허브에 장애가 나면 전체가 멈춘다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "eai",
+    "eai-point-to-point",
+    "eai-message-bus"
+   ]
+  },
+  {
+   "id": "eai-message-bus",
+   "term": "Message Bus",
+   "aka": [
+    "ESB 방식"
+   ],
+   "en": "Message Bus",
+   "def": "애플리케이션 사이에 버스 형태의 미들웨어를 두어 연결하는 EAI 구축 유형이다. 확장성이 뛰어나 대용량 처리에 알맞으며 ESB 방식이라고도 한다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "eai",
+    "esb",
+    "eai-hub-and-spoke"
+   ]
+  },
+  {
+   "id": "direct-integration",
+   "term": "직접 연계",
+   "en": "Direct Integration",
+   "hanja": "直接 連繫",
+   "chars": [
+    [
+     "直",
+     "곧을 직"
+    ],
+    [
+     "接",
+     "이을 접"
+    ],
+    [
+     "連",
+     "이을 련"
+    ],
+    [
+     "繫",
+     "맬 계"
+    ]
+   ],
+   "gloss": "중간을 거치지 않고 곧바로(直) 이어(接) 맨다(連繫)는 말이다. 송신 시스템과 수신 시스템이 사이에 낀 솔루션 없이 맞닿는다는 뜻이다.",
+   "def": "중간 연계 솔루션 없이 송신 시스템과 수신 시스템을 바로 연결하는 연계 방식이다. 단순하고 빠르지만 시스템 사이 결합이 강하다.",
+   "ex": "DB 링크, DB 연결, API/Open API, JDBC, 화면 링크",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "indirect-integration"
+   ]
+  },
+  {
+   "id": "indirect-integration",
+   "term": "간접 연계",
+   "en": "Indirect Integration",
+   "hanja": "間接 連繫",
+   "chars": [
+    [
+     "間",
+     "사이 간"
+    ],
+    [
+     "接",
+     "이을 접"
+    ],
+    [
+     "連",
+     "이을 련"
+    ],
+    [
+     "繫",
+     "맬 계"
+    ]
+   ],
+   "gloss": "사이(間)에 무엇을 두고 이어(接) 맨다(連繫)는 말이다. 두 시스템 사이에 연계 솔루션이 끼어 중개한다는 뜻이다.",
+   "def": "EAI·ESB 같은 연계 솔루션을 중간에 두고 시스템을 연결하는 연계 방식이다. 서로 다른 시스템을 유연하게 잇지만 구성이 복잡하다.",
+   "ex": "EAI, ESB, 웹 서비스, 소켓",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "direct-integration",
+    "eai",
+    "esb"
+   ]
+  },
+  {
+   "id": "xml",
+   "term": "XML",
+   "aka": [
+    "eXtensible Markup Language"
+   ],
+   "en": "eXtensible Markup Language",
+   "def": "사용자가 정의한 여는 태그와 닫는 태그로 데이터의 구조를 표현하는 마크업 언어다. SOAP 메시지와 WSDL 문서의 형식으로 쓴다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "json",
+    "yaml",
+    "soap"
+   ]
+  },
+  {
+   "id": "yaml",
+   "term": "YAML",
+   "en": "YAML Ain't Markup Language",
+   "def": "괄호 없이 '키: 값'과 들여쓰기, 하이픈(-) 목록으로 데이터 구조를 나타내는 형식이다. 사람이 읽기 쉬워 설정 파일에 많이 쓴다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "json",
+    "xml"
+   ]
+  },
+  {
+   "id": "watir",
+   "term": "watir",
+   "aka": [
+    "Web Application Testing in Ruby"
+   ],
+   "en": "Web Application Testing in Ruby",
+   "def": "Ruby 언어를 기반으로 하는 웹 애플리케이션 테스트 프레임워크다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "selenium"
+   ]
+  },
+  {
+   "id": "ui-intuitiveness",
+   "term": "직관성",
+   "en": "Intuitiveness",
+   "hanja": "直觀性",
+   "chars": [
+    [
+     "直",
+     "곧을 직"
+    ],
+    [
+     "觀",
+     "볼 관"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "곧바로(直) 보아(觀) 알아차리는 성질(性)이라는 말이다. 설명을 듣지 않고 보기만 해도 쓰는 법을 안다는 뜻이다.",
+   "def": "누구나 쉽게 이해하고 사용할 수 있어야 한다는 UI 설계 원칙이다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "ui-effectiveness",
+    "ui-learnability",
+    "ui-flexibility"
+   ]
+  },
+  {
+   "id": "ui-effectiveness",
+   "term": "유효성",
+   "en": "Efficiency",
+   "hanja": "有效性",
+   "chars": [
+    [
+     "有",
+     "있을 유"
+    ],
+    [
+     "效",
+     "본받을 효"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "보람, 곧 효과(效)가 있는(有) 성질(性)이라는 말이다. 效는 대표 훈이 ‘본받을’이지만 여기서는 ‘효과’의 뜻이며, 사용자가 바라는 결과를 실제로 얻는다는 점을 가리킨다.",
+   "def": "사용자의 목적을 정확하고 완벽하게 달성할 수 있어야 한다는 UI 설계 원칙이다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "ui-intuitiveness",
+    "ui-learnability",
+    "ui-flexibility"
+   ]
+  },
+  {
+   "id": "ui-learnability",
+   "term": "학습성",
+   "en": "Learnability",
+   "hanja": "學習性",
+   "chars": [
+    [
+     "學",
+     "배울 학"
+    ],
+    [
+     "習",
+     "익힐 습"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "배우고(學) 익히기(習) 쉬운 성질(性)이라는 말이다. 처음 쓰는 사람도 금방 쓰는 법을 익힌다는 뜻이다.",
+   "def": "누구나 쉽게 배우고 익힐 수 있어야 한다는 UI 설계 원칙이다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "ui-intuitiveness",
+    "ui-effectiveness",
+    "ui-flexibility"
+   ]
+  },
+  {
+   "id": "ui-flexibility",
+   "term": "유연성",
+   "en": "Flexibility",
+   "hanja": "柔軟性",
+   "chars": [
+    [
+     "柔",
+     "부드러울 유"
+    ],
+    [
+     "軟",
+     "연할 연"
+    ],
+    [
+     "性",
+     "성품 성"
+    ]
+   ],
+   "gloss": "부드럽고(柔) 연한(軟) 성질(性)이라는 말이다. 딱딱하게 굴지 않고 사용자의 여러 요구와 실수를 너그럽게 받아 준다는 뜻이다.",
+   "def": "사용자의 요구사항을 최대한 수용하고 실수를 최소화해야 한다는 UI 설계 원칙이다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "ui-intuitiveness",
+    "ui-effectiveness",
+    "ui-learnability"
+   ]
+  },
+  {
+   "id": "drm-controller",
+   "term": "DRM 컨트롤러",
+   "aka": [
+    "DRM Controller"
+   ],
+   "en": "DRM Controller",
+   "def": "배포된 콘텐츠의 이용 권한을 사용자 쪽에서 통제하는 DRM 구성 요소다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "drm",
+    "clearing-house",
+    "security-container"
+   ]
+  },
+  {
+   "id": "security-container",
+   "term": "보안 컨테이너",
+   "aka": [
+    "Security Container"
+   ],
+   "en": "Security Container",
+   "hanja": "保安 컨테이너",
+   "chars": [
+    [
+     "保",
+     "지킬 보"
+    ],
+    [
+     "安",
+     "편안 안"
+    ]
+   ],
+   "gloss": "편안하게(安) 지켜(保) 주는 그릇이라는 말이다. 콘텐츠를 안에 담아 밖으로 새거나 바뀌지 않게 감싼다는 뜻이다.",
+   "def": "콘텐츠 원본을 안전하게 유통하기 위한 전자적 보안 장치로, DRM 구성 요소의 하나다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "drm",
+    "packager",
+    "drm-controller"
+   ]
+  },
+  {
+   "id": "interface-full-integration-test",
+   "term": "연계 통합 테스트",
+   "en": "Interface Integration Test",
+   "hanja": "連繫 統合 테스트",
+   "chars": [
+    [
+     "連",
+     "이을 련"
+    ],
+    [
+     "繫",
+     "맬 계"
+    ],
+    [
+     "統",
+     "거느릴 통"
+    ],
+    [
+     "合",
+     "합할 합"
+    ]
+   ],
+   "gloss": "여러 연계 구간을 거느려(統) 하나로 합쳐(合) 이어 맨(連繫) 상태로 하는 테스트라는 말이다. 구간을 따로따로가 아니라 처음부터 끝까지 한꺼번에 본다는 뜻이다.",
+   "def": "연계 단위 테스트 뒤에 송신 시스템에서 수신 측 운영 DB 반영까지 전체 연계 흐름이 정상인지 확인하는 테스트다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "interface-integration-test"
+   ]
+  },
+  {
+   "id": "apache-ant",
+   "term": "Ant",
+   "aka": [
+    "Apache Ant"
+   ],
+   "en": "Apache Ant",
+   "def": "Apache 재단의 Java 빌드 도구로, XML 파일(build.xml)에 빌드 절차를 적는다. 정해진 규칙이 적어 자유롭지만 스크립트가 복잡해지기 쉽다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "maven",
+    "gradle"
+   ]
+  },
+  {
+   "id": "maven",
+   "term": "Maven",
+   "en": "Apache Maven",
+   "def": "Apache 재단의 Java 빌드 도구로, pom.xml에 프로젝트 정보를 적으면 필요한 의존성(라이브러리)을 자동으로 내려받아 관리하고 정해진 생명주기에 따라 빌드한다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "apache-ant",
+    "gradle",
+    "dependency"
+   ]
+  },
+  {
+   "id": "gradle",
+   "term": "Gradle",
+   "en": "Gradle",
+   "def": "Groovy나 Kotlin 스크립트로 빌드를 정의하는 빌드 자동화 도구다. 안드로이드 공식 빌드 도구다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "maven",
+    "apache-ant"
+   ]
+  },
+  {
+   "id": "jenkins",
+   "term": "Jenkins",
+   "en": "Jenkins",
+   "def": "Java 기반의 지속적 통합(CI) 서버로, 웹 화면에서 작업을 설정해 다른 빌드 도구를 불러 빌드·테스트를 자동으로 실행한다.",
+   "units": [
+    "prac-interface"
+   ],
+   "see": [
+    "continuous-integration",
+    "gradle"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "prepared-statement",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "os-command-injection",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "toctou",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "exception-handling",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "lan",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "dns",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "mac-address",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "icmp",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "arp",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "tcp",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "udp",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "three-way-handshake",
+   "units": [
+    "prac-security",
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "confidentiality",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "integrity",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "non-repudiation",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "multi-factor-authentication",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "dac",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "mandatory-access-control",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "rbac",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "aaa",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "session-fixation",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "sql-injection",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "xss",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "csrf",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ssrf",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "path-traversal",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "buffer-overflow",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "null-pointer-dereference",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "use-after-free",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "block-cipher",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "stream-cipher",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "diffie-hellman",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "hash-function",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "salt",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "key-stretching",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "message-authentication-code",
+   "units": [
+    "prac-security"
+   ],
+   "skip": [
+    "MAC"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "digital-signature",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "pki",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "dos",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ddos",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "syn-flooding",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "land-attack",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "teardrop",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ping-of-death",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "botnet",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "sniffing",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "arp-spoofing",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "session-hijacking",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ransomware",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "rootkit",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "pharming",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "apt",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "otp",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "sso",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "kerberos",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "oauth",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "fido",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "bell-lapadula",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "clark-wilson",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "acl",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "firewall",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ids",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ips",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "waf",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "nac",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "siem",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "utm",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "vpn",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "ipsec",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "honeypot",
+   "units": [
+    "prac-security"
+   ]
+  },
+  {
+   "id": "udp-flooding",
+   "term": "UDP Flooding",
+   "aka": [
+    "UDP 플러딩"
+   ],
+   "en": "UDP Flooding",
+   "def": "대량의 UDP 패킷을 대상 시스템의 여러 포트로 보내, 닫힌 포트에 대한 ICMP 응답까지 만들게 해 자원을 고갈시키는 서비스 거부 공격이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "dos",
+    "syn-flooding",
+    "udp"
+   ]
+  },
+  {
+   "id": "bonk-boink",
+   "term": "Bonk·Boink",
+   "aka": [
+    "Bonk · Boink"
+   ],
+   "en": "Bonk / Boink",
+   "def": "IP 조각의 순서 번호를 반복하거나 조작해 보내, 대상 시스템이 조각을 재조립하는 과정에서 부하가 걸리거나 멈추게 하는 서비스 거부 공격이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "teardrop",
+    "dos"
+   ]
+  },
+  {
+   "id": "spoofing",
+   "term": "스푸핑",
+   "aka": [
+    "Spoofing"
+   ],
+   "en": "Spoofing",
+   "def": "IP 주소, MAC 주소, DNS 응답 같은 주소·식별 정보를 위조해 상대를 속이는 능동적 공격이다. 무엇을 속이느냐에 따라 IP 스푸핑, ARP 스푸핑, DNS 스푸핑으로 나뉜다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "arp-spoofing",
+    "sniffing"
+   ]
+  },
+  {
+   "id": "backdoor",
+   "term": "백도어",
+   "aka": [
+    "Backdoor"
+   ],
+   "en": "Backdoor",
+   "def": "정상적인 인증 절차를 거치지 않고 시스템에 들어올 수 있도록 몰래 만들어 둔 비밀 통로다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "rootkit"
+   ]
+  },
+  {
+   "id": "smishing",
+   "term": "스미싱",
+   "aka": [
+    "Smishing"
+   ],
+   "en": "Smishing",
+   "def": "문자 메시지(SMS)와 피싱을 합친 말로, 문자에 악성 링크를 넣어 누르게 한 뒤 악성 앱을 설치하거나 정보를 빼내는 공격이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "pharming"
+   ]
+  },
+  {
+   "id": "zero-day-attack",
+   "term": "제로데이 공격",
+   "aka": [
+    "제로데이",
+    "Zero-day"
+   ],
+   "en": "Zero-day Attack",
+   "hanja": "제로데이 攻擊",
+   "chars": [
+    [
+     "攻",
+     "칠 공"
+    ],
+    [
+     "擊",
+     "칠 격"
+    ]
+   ],
+   "gloss": "취약점이 알려진 날부터 하루도 지나지 않은 때 친다(攻擊)는 말이다. 대응책이 나오기 전의 빈틈을 노린다는 점을 가리킨다.",
+   "def": "보안 취약점이 알려진 뒤 그 취약점을 고치는 패치가 나오기 전에 이를 악용하는 공격이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "apt",
+    "watering-hole"
+   ]
+  },
+  {
+   "id": "watering-hole",
+   "term": "워터링 홀",
+   "aka": [
+    "Watering Hole"
+   ],
+   "en": "Watering Hole",
+   "def": "표적 집단이 자주 방문하는 웹 사이트를 미리 감염시켜 두고, 표적이 방문하면 악성코드에 감염되게 하는 공격이다. 사자가 물웅덩이에서 먹잇감을 기다리는 데서 온 이름이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "apt",
+    "zero-day-attack"
+   ]
+  },
+  {
+   "id": "side-channel-attack",
+   "term": "사이드 채널 공격",
+   "aka": [
+    "사이드 채널"
+   ],
+   "en": "Side Channel Attack",
+   "hanja": "사이드 채널 攻擊",
+   "chars": [
+    [
+     "攻",
+     "칠 공"
+    ],
+    [
+     "擊",
+     "칠 격"
+    ]
+   ],
+   "gloss": "정문이 아닌 옆길(사이드 채널)로 친다(攻擊)는 말이다. 암호 알고리즘 자체를 깨지 않고 곁으로 새어 나오는 정보를 노린다는 뜻이다.",
+   "def": "암호 장치가 동작할 때 나오는 전력 소비, 전자기파, 처리 시간 같은 물리적 부가 정보를 분석해 비밀키를 알아내는 공격이다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "block-cipher"
+   ]
+  },
+  {
+   "id": "sc-input-validation",
+   "term": "입력데이터 검증 및 표현",
+   "aka": [
+    "입력 데이터 검증 및 표현"
+   ],
+   "en": "Input Data Validation and Representation",
+   "hanja": "入力데이터 檢證 및 表現",
+   "chars": [
+    [
+     "入",
+     "들 입"
+    ],
+    [
+     "力",
+     "힘 력"
+    ],
+    [
+     "檢",
+     "검사할 검"
+    ],
+    [
+     "證",
+     "증거 증"
+    ],
+    [
+     "表",
+     "겉 표"
+    ],
+    [
+     "現",
+     "나타날 현"
+    ]
+   ],
+   "gloss": "들어온(入力) 데이터를 검사해 증명하고(檢證) 겉으로 나타내는(表現) 일이라는 말이다. 외부 입력을 믿지 말고 확인한 뒤에 쓰고 출력하라는 뜻이다.",
+   "def": "외부 입력값을 검증하지 않아 입력이 명령·질의·구조로 해석되면서 생기는 보안 약점을 묶은 시큐어 코딩 분류다. 7개 분류 중 약점 수가 가장 많다.",
+   "ex": "SQL 삽입, XSS, 경로 조작, 운영체제 명령어 삽입, 버퍼 오버플로",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "sql-injection",
+    "xss"
+   ]
+  },
+  {
+   "id": "sc-security-feature",
+   "term": "보안 기능",
+   "en": "Security Features",
+   "hanja": "保安 機能",
+   "chars": [
+    [
+     "保",
+     "지킬 보"
+    ],
+    [
+     "安",
+     "편안 안"
+    ],
+    [
+     "機",
+     "틀 기"
+    ],
+    [
+     "能",
+     "능할 능"
+    ]
+   ],
+   "gloss": "편안하게(安) 지켜 주는(保) 틀(機)과 능력(能)이라는 말이다. 인증·인가·암호처럼 보안을 맡은 기능 자체를 잘못 만든 약점을 가리킨다.",
+   "def": "인증, 접근 제어, 암호화, 권한 관리 같은 보안 기능을 부적절하게 구현해 생기는 보안 약점을 묶은 시큐어 코딩 분류다.",
+   "ex": "부적절한 인가, 하드코드된 비밀번호, 취약한 암호 알고리즘, 솔트 없는 해시",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "salt"
+   ]
+  },
+  {
+   "id": "sc-time-and-state",
+   "term": "시간 및 상태",
+   "en": "Time and State",
+   "hanja": "時間 및 狀態",
+   "chars": [
+    [
+     "時",
+     "때 시"
+    ],
+    [
+     "間",
+     "사이 간"
+    ],
+    [
+     "狀",
+     "형상 상"
+    ],
+    [
+     "態",
+     "모습 태"
+    ]
+   ],
+   "gloss": "때(時間)와 형편(狀態)에 따라 생기는 문제라는 말이다. 여러 실행 흐름이 같은 자원을 다루는 시점과 그 상태가 어긋나는 약점을 가리킨다.",
+   "def": "동시에 실행되는 프로세스나 스레드가 자원을 다루는 시점과 상태를 잘못 관리해 생기는 보안 약점을 묶은 시큐어 코딩 분류다.",
+   "ex": "TOCTOU 경쟁 조건, 종료되지 않는 반복문·재귀",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "toctou"
+   ]
+  },
+  {
+   "id": "sc-error-handling",
+   "term": "에러 처리",
+   "en": "Error Handling",
+   "hanja": "에러 處理",
+   "chars": [
+    [
+     "處",
+     "곳 처"
+    ],
+    [
+     "理",
+     "다스릴 리"
+    ]
+   ],
+   "gloss": "에러를 알맞은 곳(處)에 두고 다스린다(理)는 말이다. 오류가 났을 때 뒷수습을 어떻게 하느냐의 문제를 가리킨다.",
+   "def": "오류나 예외를 처리하지 않거나 잘못 처리해 중요한 정보가 노출되는 등의 보안 약점을 묶은 시큐어 코딩 분류다.",
+   "ex": "오류 메시지 정보 노출, 오류 상황 대응 부재, 부적절한 예외 처리",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "exception-handling"
+   ]
+  },
+  {
+   "id": "sc-code-error",
+   "term": "코드 오류",
+   "en": "Code Error",
+   "hanja": "코드 誤謬",
+   "chars": [
+    [
+     "誤",
+     "그르칠 오"
+    ],
+    [
+     "謬",
+     "그르칠 류"
+    ]
+   ],
+   "gloss": "코드를 그르친(誤謬) 것이라는 말이다. 설계가 아니라 프로그래머가 코드를 쓰다 저지른 실수를 가리킨다.",
+   "def": "타입 변환, 자원 해제, 널 처리 같은 코딩 실수로 생기는 보안 약점을 묶은 시큐어 코딩 분류다.",
+   "ex": "널 포인터 역참조, 부적절한 자원 해제, 해제된 자원 사용, 초기화 안 된 변수",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "null-pointer-dereference",
+    "use-after-free"
+   ]
+  },
+  {
+   "id": "sc-api-misuse",
+   "term": "API 오용",
+   "en": "API Misuse",
+   "hanja": "API 誤用",
+   "chars": [
+    [
+     "誤",
+     "그르칠 오"
+    ],
+    [
+     "用",
+     "쓸 용"
+    ]
+   ],
+   "gloss": "API를 그르치게(誤) 쓴다(用)는 말이다. API를 원래 뜻과 다르게 쓰거나 위험한 것을 골라 쓰는 잘못을 가리킨다.",
+   "def": "API를 의도와 다르게 사용하거나 보안에 취약한 API를 사용해 생기는 보안 약점을 묶은 시큐어 코딩 분류다.",
+   "ex": "DNS lookup에 의존한 보안 결정, 취약한 API 사용",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "secure-coding",
+    "api"
+   ]
+  },
+  {
+   "id": "authentication",
+   "term": "인증",
+   "aka": [
+    "Authentication"
+   ],
+   "en": "Authentication",
+   "hanja": "認證",
+   "chars": [
+    [
+     "認",
+     "알 인"
+    ],
+    [
+     "證",
+     "증거 증"
+    ]
+   ],
+   "gloss": "증거(證)를 보고 그 사람임을 알아본다(認)는 말이다. 내세운 신원이 진짜인지 확인한다는 뜻이다.",
+   "def": "접근하려는 사용자가 주장하는 그 사람이 맞는지 확인하는 과정이다. AAA의 첫 단계로, 지식·소유·생체·행위 같은 인증 요소를 쓴다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "aaa",
+    "authorization",
+    "multi-factor-authentication"
+   ]
+  },
+  {
+   "id": "authorization",
+   "term": "인가",
+   "aka": [
+    "Authorization"
+   ],
+   "en": "Authorization",
+   "hanja": "認可",
+   "chars": [
+    [
+     "認",
+     "알 인"
+    ],
+    [
+     "可",
+     "옳을 가"
+    ]
+   ],
+   "gloss": "옳다(可)고 인정해(認) 허락한다는 말이다. 인증된 사용자에게 무엇을 해도 되는지 허락한다는 뜻이다.",
+   "def": "인증된 사용자에게 어떤 자원에 무엇을 할 수 있는지 권한을 부여하는 과정이다. AAA의 두 번째 단계다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "aaa",
+    "authentication",
+    "accounting"
+   ]
+  },
+  {
+   "id": "accounting",
+   "term": "계정 관리",
+   "aka": [
+    "Accounting"
+   ],
+   "en": "Accounting",
+   "hanja": "計定 管理",
+   "chars": [
+    [
+     "計",
+     "셀 계"
+    ],
+    [
+     "定",
+     "정할 정"
+    ],
+    [
+     "管",
+     "대롱 관"
+    ],
+    [
+     "理",
+     "다스릴 리"
+    ]
+   ],
+   "gloss": "셈(計)을 정해(定) 두고 맡아 다스린다(管理)는 말이다. 누가 무엇을 얼마나 썼는지 셈하여 기록해 둔다는 뜻이다.",
+   "def": "사용자가 자원을 사용한 시간, 정보, 활동을 기록해 과금·감사·보고에 쓰는 과정이다. AAA의 세 번째 단계다.",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "aaa",
+    "authorization"
+   ]
+  },
+  {
+   "id": "symmetric-key-cryptography",
+   "term": "대칭키",
+   "aka": [
+    "대칭 키"
+   ],
+   "en": "Symmetric Key",
+   "hanja": "對稱키",
+   "chars": [
+    [
+     "對",
+     "대할 대"
+    ],
+    [
+     "稱",
+     "일컬을 칭"
+    ]
+   ],
+   "gloss": "양쪽이 마주 대하여(對) 똑같이 맞먹는다(稱)는 말이다. 암호화하는 쪽과 복호화하는 쪽이 같은 키를 쓴다는 뜻이다.",
+   "def": "암호화와 복호화에 같은 비밀키를 쓰는 암호 방식이다. 빠르지만 키를 안전하게 나눠 주기 어렵고, n명이 서로 통신하려면 n(n − 1) ÷ 2개의 키가 필요하다.",
+   "ex": "DES, AES, SEED, ARIA, IDEA, RC4",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "asymmetric-key-cryptography",
+    "block-cipher",
+    "stream-cipher"
+   ]
+  },
+  {
+   "id": "asymmetric-key-cryptography",
+   "term": "비대칭키",
+   "aka": [
+    "비대칭 키"
+   ],
+   "en": "Asymmetric Key",
+   "hanja": "非對稱키",
+   "chars": [
+    [
+     "非",
+     "아닐 비"
+    ],
+    [
+     "對",
+     "대할 대"
+    ],
+    [
+     "稱",
+     "일컬을 칭"
+    ]
+   ],
+   "gloss": "양쪽이 맞먹지(對稱) 않는다(非)는 말이다. 암호화하는 키와 복호화하는 키가 서로 다르다는 뜻이다.",
+   "def": "공개키와 개인키 한 쌍을 써서 한 키로 암호화한 것을 다른 키로 복호화하는 암호 방식이다. 공개키 암호라고도 하며, n명에게 2n개의 키가 필요하다.",
+   "ex": "RSA, ECC, ElGamal",
+   "units": [
+    "prac-security"
+   ],
+   "see": [
+    "symmetric-key-cryptography",
+    "rsa",
+    "digital-signature"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "multiprogramming",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "chmod",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "first-fit",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "best-fit",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "worst-fit",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "page-fault",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "lru",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "belady-anomaly",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "locality",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "working-set",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "thrashing",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "process",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "pcb",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "dispatch",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "context-switching",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "sjf",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "hrn",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "round-robin",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "starvation",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "aging",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "semaphore",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "bankers-algorithm",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "smtp",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "imap",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "pdu",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "router",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "ipv4",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "ipv6",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "cidr",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "private-ip",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "nat",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "rarp",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "rip",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "ospf",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "l4-switch",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "l7-switch",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "vlan",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "id": "page-replacement-fifo",
+   "term": "FIFO",
+   "en": "First In First Out",
+   "def": "주기억장치에 가장 먼저 들어온 페이지를 먼저 내보내는 페이지 교체 알고리즘이다. 적중해도 순서가 바뀌지 않으며, 프레임 수를 늘려도 부재가 늘어나는 벨레이디의 모순이 생길 수 있다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "belady-anomaly",
+    "lru",
+    "page-fault"
+   ]
+  },
+  {
+   "id": "page-replacement-opt",
+   "term": "OPT",
+   "en": "Optimal Replacement",
+   "def": "앞으로 가장 오랫동안 쓰지 않을 페이지를 내보내는 페이지 교체 알고리즘이다. 부재가 가장 적지만 미래 참조를 알아야 해서 실제로는 구현할 수 없고 비교 기준으로 쓴다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "page-replacement-fifo",
+    "lru"
+   ]
+  },
+  {
+   "id": "page-replacement-lfu",
+   "term": "LFU",
+   "en": "Least Frequently Used",
+   "def": "참조 횟수가 가장 적은 페이지를 내보내는 페이지 교체 알고리즘이다. 적중할 때마다 참조 횟수를 늘리며, 횟수가 같을 때의 처리 규칙은 지문을 따른다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "lru"
+   ]
+  },
+  {
+   "id": "fcfs",
+   "term": "FCFS",
+   "en": "First Come First Served",
+   "def": "준비 큐에 도착한 순서대로 CPU를 주는 비선점 스케줄링이다. 먼저 온 긴 작업 때문에 뒤의 짧은 작업이 오래 기다릴 수 있다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "non-preemptive",
+    "sjf"
+   ]
+  },
+  {
+   "id": "srt",
+   "term": "SRT",
+   "en": "Shortest Remaining Time",
+   "def": "남은 실행 시간이 가장 짧은 프로세스에 CPU를 주는 선점 스케줄링이다. 실행 중이라도 남은 시간이 더 짧은 프로세스가 도착하면 CPU를 넘기며, SJF의 선점형이다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "sjf",
+    "non-preemptive"
+   ]
+  },
+  {
+   "id": "non-preemptive",
+   "term": "비선점",
+   "en": "Non-preemptive",
+   "hanja": "非先占",
+   "chars": [
+    [
+     "非",
+     "아닐 비"
+    ],
+    [
+     "先",
+     "먼저 선"
+    ],
+    [
+     "占",
+     "점령할 점"
+    ]
+   ],
+   "gloss": "먼저(先) 차지하지(占) 않는다(非)는 말이다. 다른 프로세스가 쓰고 있는 자원을 중간에 빼앗아 차지하지 않는다는 뜻이다.",
+   "def": "프로세스가 CPU 같은 자원을 얻으면 스스로 내놓을 때까지 빼앗지 않는 방식이다. 스케줄링에서는 FCFS·SJF·HRN이 비선점, SRT·RR이 선점이며, 교착상태 필요조건의 하나이기도 하다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "fcfs",
+    "srt",
+    "deadlock"
+   ]
+  },
+  {
+   "id": "turnaround-time",
+   "term": "반환 시간",
+   "en": "Turnaround Time",
+   "hanja": "返還 時間",
+   "chars": [
+    [
+     "返",
+     "돌이킬 반"
+    ],
+    [
+     "還",
+     "돌아올 환"
+    ],
+    [
+     "時",
+     "때 시"
+    ],
+    [
+     "間",
+     "사이 간"
+    ]
+   ],
+   "gloss": "되돌아(返) 돌아오기(還)까지 걸린 시간(時間)이라는 말이다. 작업을 맡긴 뒤 결과가 돌아올 때까지의 전체 시간을 가리킨다.",
+   "def": "프로세스가 도착한 때부터 실행을 마칠 때까지 걸린 시간이다. 반환 시간 = 종료 시각 − 도착 시각이고, 대기 시간 = 반환 시간 − 실행 시간이다.",
+   "units": [
+    "prac-os-network"
+   ]
+  },
+  {
+   "id": "mutual-exclusion",
+   "term": "상호 배제",
+   "en": "Mutual Exclusion",
+   "hanja": "相互 排除",
+   "chars": [
+    [
+     "相",
+     "서로 상"
+    ],
+    [
+     "互",
+     "서로 호"
+    ],
+    [
+     "排",
+     "밀칠 배"
+    ],
+    [
+     "除",
+     "덜 제"
+    ]
+   ],
+   "gloss": "서로(相互) 밀쳐(排) 덜어 낸다(除)는 말이다. 한쪽이 자원을 쓰는 동안 다른 쪽을 밀어내 함께 쓰지 못하게 한다는 뜻이다.",
+   "def": "한 자원을 한 번에 한 프로세스만 쓸 수 있게 하는 성질이다. 교착상태 필요조건 네 가지(상호 배제, 점유와 대기, 비선점, 환형 대기) 중 하나다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "deadlock",
+    "circular-wait",
+    "semaphore"
+   ]
+  },
+  {
+   "id": "circular-wait",
+   "term": "환형 대기",
+   "en": "Circular Wait",
+   "hanja": "環形 待機",
+   "chars": [
+    [
+     "環",
+     "고리 환"
+    ],
+    [
+     "形",
+     "모양 형"
+    ],
+    [
+     "待",
+     "기다릴 대"
+    ],
+    [
+     "機",
+     "틀 기"
+    ]
+   ],
+   "gloss": "고리(環) 모양(形)으로 때(機)를 기다린다(待)는 말이다. 프로세스들이 원을 이루어 서로 앞 프로세스의 자원을 기다린다는 뜻이다.",
+   "def": "프로세스들이 원형으로 꼬리를 물고 서로 다음 프로세스가 가진 자원을 기다리는 상태다. 교착상태 필요조건 네 가지 중 하나다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "deadlock",
+    "mutual-exclusion"
+   ]
+  },
+  {
+   "id": "network-address",
+   "term": "네트워크 주소",
+   "en": "Network Address",
+   "hanja": "네트워크 住所",
+   "chars": [
+    [
+     "住",
+     "살 주"
+    ],
+    [
+     "所",
+     "바 소"
+    ]
+   ],
+   "gloss": "머물러 사는(住) 곳(所)이라는 말이다. 통신에서는 데이터가 찾아갈 곳을 가리키는 번호를 뜻하며, 여기서는 서브넷 자체를 나타내는 첫 번호다.",
+   "def": "서브넷을 대표하는 주소로, 호스트 부분 비트가 모두 0인 첫 주소다. IP 주소와 서브넷 마스크를 AND 해서 구하며 호스트에 줄 수 없다.",
+   "ex": "192.168.5.70/26의 네트워크 주소는 192.168.5.64",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "broadcast-address",
+    "cidr"
+   ]
+  },
+  {
+   "id": "broadcast-address",
+   "term": "브로드캐스트 주소",
+   "en": "Broadcast Address",
+   "hanja": "브로드캐스트 住所",
+   "chars": [
+    [
+     "住",
+     "살 주"
+    ],
+    [
+     "所",
+     "바 소"
+    ]
+   ],
+   "gloss": "머물러 사는(住) 곳(所)이라는 말이다. 통신에서는 데이터가 찾아갈 곳을 가리키는 번호를 뜻하며, 여기서는 서브넷 안 모든 호스트에게 한꺼번에 보내는 번호다.",
+   "def": "서브넷 안의 모든 호스트에게 한꺼번에 보낼 때 쓰는 주소로, 호스트 부분 비트가 모두 1인 마지막 주소다. 다음 서브넷 시작 주소 − 1이며 호스트에 줄 수 없다.",
+   "ex": "192.168.5.70/26의 브로드캐스트 주소는 192.168.5.127",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "network-address"
+   ]
+  },
+  {
+   "id": "anycast",
+   "term": "애니캐스트",
+   "en": "Anycast",
+   "def": "같은 주소를 가진 여러 장비 가운데 가장 가까운 하나에게 전달하는 IPv6 전송 방식이다. IPv6 주소 유형은 유니캐스트·멀티캐스트·애니캐스트이고 브로드캐스트는 없다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "ipv6"
+   ]
+  },
+  {
+   "id": "umask",
+   "term": "umask",
+   "en": "User File-creation Mode Mask",
+   "def": "새로 만드는 파일·디렉터리에서 빼 둘 권한을 정하는 값이다. 파일은 666, 디렉터리는 777에서 umask의 비트를 지워 기본 권한이 정해진다.",
+   "ex": "umask 022 → 파일 644, 디렉터리 755",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "chmod"
+   ]
+  },
+  {
+   "id": "vlsm",
+   "term": "VLSM",
+   "en": "Variable Length Subnet Mask",
+   "def": "서브넷마다 필요한 호스트 수에 맞춰 길이가 다른 서브넷 마스크를 쓰는 방식이다. 블록 경계가 맞도록 큰 서브넷부터 배정한다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "cidr"
+   ]
+  },
+  {
+   "id": "sstf",
+   "term": "SSTF",
+   "en": "Shortest Seek Time First",
+   "def": "현재 헤드 위치에서 가장 가까운 요청부터 처리하는 디스크 스케줄링이다. 이동 거리는 짧지만 먼 요청이 계속 밀리는 기아 현상이 생길 수 있다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "disk-scan",
+    "starvation"
+   ]
+  },
+  {
+   "id": "disk-scan",
+   "term": "SCAN",
+   "en": "SCAN",
+   "def": "헤드가 한 방향으로 끝까지 가며 요청을 처리한 뒤 방향을 바꿔 돌아오며 처리하는 디스크 스케줄링이다. 끝까지 가지 않고 마지막 요청에서 꺾으면 LOOK, 한 방향으로만 처리하고 반대쪽 끝으로 돌아가면 C-SCAN이다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "sstf"
+   ]
+  },
+  {
+   "id": "dhcp",
+   "term": "DHCP",
+   "en": "Dynamic Host Configuration Protocol",
+   "def": "네트워크에 접속한 호스트에 IP 주소 같은 설정을 자동으로 나눠 주는 프로토콜이다. UDP 67(서버)·68(클라이언트)을 쓰며 Discover → Offer → Request → Ack 순서로 주소를 받는다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "rarp",
+    "udp"
+   ]
+  },
+  {
+   "id": "bgp",
+   "term": "BGP",
+   "en": "Border Gateway Protocol",
+   "def": "서로 다른 AS(자율 시스템) 사이에서 경로 정보를 주고받는 외부(EGP) 라우팅 프로토콜이다. AS 안에서 쓰는 RIP·OSPF는 내부(IGP) 라우팅 프로토콜이다.",
+   "units": [
+    "prac-os-network"
+   ],
+   "see": [
+    "rip",
+    "ospf"
+   ]
+  },
+  {
+   "from": "db",
+   "id": "having-clause",
+   "units": [
+    "prac-sql-write",
+    "prac-sql-result"
+   ],
+   "also": [
+    "HAVING"
+   ]
+  },
+  {
+   "from": "lang",
+   "id": "queue",
+   "units": [
+    "prac-algorithm"
+   ],
+   "also": [
+    "Queue"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "white-box-test",
+   "units": [
+    "prac-testing"
+   ],
+   "also": [
+    "화이트박스"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "bottom-up-integration",
+   "units": [
+    "prac-testing"
+   ],
+   "also": [
+    "상향식"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "big-bang-integration",
+   "units": [
+    "prac-testing"
+   ],
+   "also": [
+    "빅뱅"
+   ]
+  },
+  {
+   "from": "dev",
+   "id": "sandwich-integration",
+   "units": [
+    "prac-testing"
+   ],
+   "also": [
+    "샌드위치"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "smurf",
+   "units": [
+    "prac-security"
+   ],
+   "also": [
+    "Smurf"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "biba",
+   "units": [
+    "prac-security"
+   ],
+   "also": [
+    "비바"
+   ]
+  },
+  {
+   "from": "mgmt",
+   "id": "chinese-wall",
+   "units": [
+    "prac-security"
+   ],
+   "also": [
+    "만리장성"
+   ]
+  }
+ ]
+}

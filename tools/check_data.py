@@ -278,7 +278,11 @@ listed = {g["file"] for g in cat.get("glossaries", [])}
 for g in cat.get("glossaries", []):
     if not (ROOT / g["file"]).exists():
         err(f"catalog glossaries: 파일 없음 {g['file']}")
-for f in sorted(TERM_DIR.glob("*.json")):
+PRAC_ID = "prac"
+GLS = {}  # 과목 → {용어 id: 용어} (실기 사전이 빌려 오는 필기 용어 확인용)
+prac_stat = None
+# 실기 사전(prac.json)은 필기 사전을 빌려 오므로 맨 나중에
+for f in sorted(TERM_DIR.glob("*.json"), key=lambda f: (f.stem == PRAC_ID, f.stem)):
     rel = f.relative_to(ROOT).as_posix()
     if rel not in listed:
         err(f"{rel}: catalog.json의 glossaries에 등록되지 않음")
@@ -286,7 +290,7 @@ for f in sorted(TERM_DIR.glob("*.json")):
     if gl is None:
         continue
     sj = gl.get("subject")
-    if sj not in subjects or rel != f"data/terms/{sj}.json":
+    if (sj not in subjects and not (sj == PRAC_ID and cat.get("practical"))) or rel != f"data/terms/{sj}.json":
         err(f"{rel}: subject가 파일 위치(data/terms/과목.json)와 다름")
     my_units = [m for m in cat["units"] if m["subject"] == sj]
     texts = {}
@@ -294,24 +298,65 @@ for f in sorted(TERM_DIR.glob("*.json")):
         u = load(m["file"])
         texts[m["id"]] = unit_texts(u) if u else []
     all_text = [t for ts in texts.values() for t in ts]
-    ids, surfaces = set(), {}
+    ids, surfaces, lent_keys = set(), {}, set()
+    # 표기는 사전 안에서 하나의 용어만 가리켜야 함. 실기 사전은 단원마다 따로(단원마다 다른 과목 용어를 빌릴 수 있어서)
+    def surf_keys(t, n):
+        return [(u, n) for u in t.get("units", [])] if sj == PRAC_ID else [n]
     terms = gl.get("terms", [])
+    GLS[sj] = {t.get("id"): t for t in terms if "from" not in t}
+    lent = 0
     for t in terms:
         tid = t.get("id")
+        if "from" in t:
+            # 빌린 용어 {"from": 필기 과목, "id": 그 사전의 id, "units": [실기 단원]}: 뜻·한자 풀이는 원래 사전 것을 쓴다
+            where = f"{rel} {t['from']}:{tid}"
+            src = GLS.get(t["from"], {}).get(tid) if sj == PRAC_ID and t["from"] != PRAC_ID else None
+            if not {"from", "id", "units"} <= set(t) <= {"from", "id", "units", "also", "skip"}:
+                err(f"{where}: 빌린 용어는 from·id·units(·also·skip)만 씀")
+            if not src:
+                err(f"{where}: 빌려 올 필기 용어가 없음 (실기 사전에서만 from을 쓸 수 있음)")
+                continue
+            if (t["from"], tid) in lent_keys:
+                err(f"빌린 용어 중복: {where}")
+            lent_keys.add((t["from"], tid))
+            ids.add(tid)
+            lent += 1
+            if set(t.get("skip", [])) - set(src.get("aka", [])):
+                err(f"{where}: skip은 원래 용어의 aka 가운데서만")
+            names = [src["term"]] + [a for a in src.get("aka", []) if a not in t.get("skip", [])] + t.get("also", [])
+            for n in names:
+                if len(n) < 2:
+                    err(f"{where}: 용어는 두 글자 이상 ({n!r})")
+                for k in surf_keys(t, n):
+                    if k in surfaces:
+                        err(f"{where}: '{n}'이(가) {surfaces[k]}와 겹침")
+                    surfaces[k] = tid
+            if not t.get("units"):
+                err(f"{where}: units(실기 단원)가 비어 있음")
+            for uid in t.get("units", []):
+                if uid not in texts:
+                    err(f"{where}: 실기 단원이 아님 {uid}")
+            scope = [x for uid in t.get("units", []) for x in texts.get(uid, [])]
+            if not any(n in x for n in names for x in scope):
+                err(f"{where}: '{src['term']}'(또는 aka)가 units 단원 본문·표·풀이에 안 나옴")
+            continue
         where = f"{rel} {tid}"
         check_link_id("용어", tid)
-        if tid in ids:
-            err(f"용어 id 중복: {where}")
+        if tid in ids or tid in {x.get("id") for x in terms if "from" in x}:
+            err(f"용어 id 중복(빌린 용어 id와도 달라야 함): {where}")
         ids.add(tid)
+        if sj == PRAC_ID and not t.get("units"):
+            err(f"{where}: 실기 용어는 units(실기 단원)를 적어야 함")
         if not t.get("def"):
             err(f"{where}: 뜻(def) 없음")
         names = [t.get("term", "")] + t.get("aka", [])
         for n in names:
             if len(n) < 2:
                 err(f"{where}: 용어는 두 글자 이상 ({n!r})")
-            if n in surfaces:
-                err(f"{where}: '{n}'이(가) {surfaces[n]}와 겹침")
-            surfaces[n] = tid
+            for k in surf_keys(t, n):
+                if k in surfaces:
+                    err(f"{where}: '{n}'이(가) {surfaces[k]}와 겹침")
+                surfaces[k] = tid
         for uid in t.get("units", []):
             if uid not in texts:
                 err(f"{where}: 이 과목에 없는 단원 {uid}")
@@ -326,6 +371,11 @@ for f in sorted(TERM_DIR.glob("*.json")):
         for s in t.get("see", []):
             if s not in ids:
                 err(f"{rel} {t.get('id')}: see에 없는 용어 {s}")
+    if sj == PRAC_ID:
+        own = [t for t in terms if "from" not in t]
+        prac_stat = (len(own), lent, sum(1 for t in terms if (GLS.get(t.get("from"), {}).get(t.get("id")) or t).get("hanja")))
+        GLS[sj] = {t.get("id"): t for t in own}
+        continue
     term_total += len(terms)
     hanja_total += sum(1 for t in terms if t.get("hanja"))
 
@@ -359,4 +409,6 @@ if P:
     areas = {a for m in cat["units"] if m["subject"] == "prac" for a in m.get("areas", [])}
     pu = [m for m in cat["units"] if m["subject"] == "prac"]
     print(f"실기 {P['exam']['subject']}: 단원 {len(pu)}개, 주요항목 {len(areas & {x['no'] for x in P['majors']})}/{len(P['majors'])}")
+if prac_stat:
+    print(f"실기 용어 사전: 새 용어 {prac_stat[0]}개 + 필기에서 빌린 용어 {prac_stat[1]}개 (한자 풀이 {prac_stat[2]}개)")
 print(f"OK: 단원 {len(unit_ids)}개, 문제 {q_total}개, 그림 {len(used_figs)}개, 용어 {term_total}개(한자 풀이 {hanja_total}개)")

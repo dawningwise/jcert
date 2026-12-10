@@ -1486,6 +1486,10 @@
   {
    "subject": "mgmt",
    "file": "data/terms/mgmt.json"
+  },
+  {
+   "subject": "prac",
+   "file": "data/terms/prac.json"
   }
  ],
  "practical": {
