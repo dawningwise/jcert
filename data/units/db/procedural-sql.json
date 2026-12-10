@@ -475,6 +475,247 @@
         "trigger"
       ],
       "explain": "트리거는 데이터 변경 이벤트가 계기가 되어 자동으로 실행된다. 직접 호출하는 것은 저장 프로시저, 시간이 계기인 것은 이벤트다."
+    },
+    {
+      "id": "q16",
+      "type": "choice",
+      "q": "절차형 SQL의 특징으로 옳지 않은 것은?",
+      "choices": [
+        "여러 SQL 문을 DB 서버에서 한 번에 실행하므로 응용 프로그램과 DB 사이의 통신이 줄어든다.",
+        "업무 규칙을 DB 안에 모아 두고 여러 응용 프로그램이 재사용할 수 있다.",
+        "문법이 표준으로 통일되어 있어 DBMS를 바꿔도 코드를 고치지 않고 그대로 쓸 수 있다.",
+        "로직이 DB 안에 있어 디버깅과 버전 관리가 어려울 수 있다."
+      ],
+      "answer": 3,
+      "explain": "절차형 SQL은 Oracle PL/SQL, SQL Server T-SQL, MySQL(SQL/PSM 계열)처럼 **DBMS마다 문법이 달라 이식성이 낮다**. 통신 부담 감소와 재사용은 장점, 디버깅·버전 관리의 어려움은 단점으로 맞는 설명이다."
+    },
+    {
+      "id": "q17",
+      "type": "choice",
+      "q": "DBMS와 그 DBMS의 절차형 SQL 언어를 바르게 짝지은 것은?",
+      "choices": [
+        "Oracle – PL/SQL",
+        "SQL Server – PL/SQL",
+        "Oracle – T-SQL",
+        "MySQL – T-SQL"
+      ],
+      "answer": 1,
+      "explain": "Oracle은 PL/SQL(Procedural Language extension to SQL), SQL Server는 T-SQL(Transact-SQL)을 쓴다. MySQL은 표준 SQL/PSM(Persistent Stored Modules)에 가까운 문법을 쓰며 T-SQL이 아니다."
+    },
+    {
+      "id": "q18",
+      "type": "choice",
+      "q": "아래 사원 테이블에 대해 다음 PL/SQL 블록을 실행했을 때 출력되는 값은?",
+      "table": {
+        "head": [
+          "사번",
+          "부서",
+          "급여"
+        ],
+        "rows": [
+          [
+            "1",
+            "영업",
+            "300"
+          ],
+          [
+            "2",
+            "개발",
+            "400"
+          ],
+          [
+            "3",
+            "개발",
+            "340"
+          ],
+          [
+            "4",
+            "인사",
+            "280"
+          ],
+          [
+            "5",
+            "개발",
+            "360"
+          ]
+        ]
+      },
+      "code": {
+        "lang": "sql",
+        "src": "BEGIN\n  UPDATE 사원\n     SET 급여 = 급여 + 10\n   WHERE 부서 = '개발' AND 급여 >= 350;\n  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT);\nEND;"
+      },
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "UPDATE를 실행하면 DBMS가 묵시적 커서(SQL)를 쓰고, **SQL%ROWCOUNT**에 영향받은 행 수가 담긴다. 개발 부서이면서 급여 350 이상인 행은 사번 2(400), 5(360)의 2행이다. 3은 개발 부서 전체 수, 5는 테이블 전체 행 수를 센 경우다."
+    },
+    {
+      "id": "q19",
+      "type": "choice",
+      "q": "다음 PL/SQL 블록을 실행했을 때 출력되는 값은?",
+      "code": {
+        "lang": "sql",
+        "src": "DECLARE\n  v_n   NUMBER := 1;\n  v_cnt NUMBER := 0;\nBEGIN\n  LOOP\n    v_n   := v_n * 2;\n    v_cnt := v_cnt + 1;\n    EXIT WHEN v_n > 50;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v_cnt);\nEND;"
+      },
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "64"
+      ],
+      "answer": 2,
+      "explain": "v_n은 2, 4, 8, 16, 32, 64로 바뀌고 그때마다 v_cnt가 1씩 는다. 64가 되어 50을 넘는 6번째 반복에서 EXIT WHEN으로 빠져나오므로 출력은 6이다. 32에서 멈춘다고 보면 5, 64는 v_n 값이다. LOOP는 조건 검사가 본문 뒤에 있어 최소 한 번은 실행된다."
+    },
+    {
+      "id": "q20",
+      "type": "choice",
+      "q": "트리거에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "BEFORE 행 트리거에서는 :NEW 값을 바꿔 실제로 저장될 값을 고칠 수 있다.",
+        "INSTEAD OF 트리거는 뷰에 대한 INSERT·UPDATE·DELETE를 대신 처리할 때 쓴다.",
+        "AFTER 트리거는 데이터가 바뀌기 전에 실행되어 잘못된 값이 들어오는 것을 미리 막는다.",
+        "트리거 본문에서 다른 테이블에 INSERT나 UPDATE를 할 수 있다."
+      ],
+      "answer": 3,
+      "explain": "AFTER 트리거는 데이터 변경이 **끝난 뒤** 실행된다. 저장 전에 값을 검사하거나 고치려면 BEFORE 트리거를 쓴다(BEFORE 행 트리거에서 :NEW 값을 바꾸면 바뀐 값이 저장된다). INSTEAD OF 트리거, 다른 테이블 갱신 설명은 맞다."
+    },
+    {
+      "id": "q21",
+      "type": "choice",
+      "q": "아래 사원 테이블과 트리거가 있다. 다음 UPDATE 문을 실행한 뒤 급여이력 테이블의 행 수와 이전급여 합계는?",
+      "table": {
+        "head": [
+          "사번",
+          "부서",
+          "급여"
+        ],
+        "rows": [
+          [
+            "1",
+            "영업",
+            "300"
+          ],
+          [
+            "2",
+            "개발",
+            "400"
+          ],
+          [
+            "3",
+            "개발",
+            "340"
+          ],
+          [
+            "4",
+            "인사",
+            "280"
+          ]
+        ]
+      },
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TRIGGER trg_급여이력\nAFTER UPDATE ON 사원\nFOR EACH ROW\nBEGIN\n  INSERT INTO 급여이력 (사번, 이전급여, 새급여)\n  VALUES (:OLD.사번, :OLD.급여, :NEW.급여);\nEND;\n\nUPDATE 사원 SET 급여 = 급여 + 50 WHERE 급여 >= 340;"
+      },
+      "choices": [
+        "2행, 740",
+        "2행, 840",
+        "4행, 1320",
+        "1행, 400"
+      ],
+      "answer": 1,
+      "explain": "급여 340 이상인 사번 2(400), 3(340)의 2행이 바뀌고, 행 트리거라 행마다 한 번씩 2행이 기록된다. **:OLD는 바뀌기 전 값**이므로 이전급여 합계는 400 + 340 = 740이다. 840은 :NEW 값(450 + 390)을 더한 경우, 4행은 조건과 관계없이 모든 행에 실행된다고 본 경우다."
+    },
+    {
+      "id": "q22",
+      "type": "choice",
+      "q": "Oracle PL/SQL에서 기본키가 사번인 사원 테이블에 이미 있는 사번으로 INSERT를 실행했을 때 발생하는 예외는?",
+      "choices": [
+        "NO_DATA_FOUND",
+        "DUP_VAL_ON_INDEX",
+        "ZERO_DIVIDE",
+        "TOO_MANY_ROWS"
+      ],
+      "answer": 2,
+      "explain": "기본키나 UNIQUE 인덱스가 걸린 열에 중복 값을 넣으면 DUP_VAL_ON_INDEX가 발생한다. NO_DATA_FOUND와 TOO_MANY_ROWS는 SELECT INTO 결과가 0행·2행 이상일 때, ZERO_DIVIDE는 0으로 나눌 때다."
+    },
+    {
+      "id": "q23",
+      "type": "choice",
+      "q": "아래 사용자 정의 함수와 학생 테이블이 있다. 다음 SELECT 문의 결과는?",
+      "table": {
+        "head": [
+          "이름",
+          "점수"
+        ],
+        "rows": [
+          [
+            "김",
+            "95"
+          ],
+          [
+            "이",
+            "88"
+          ],
+          [
+            "박",
+            "90"
+          ],
+          [
+            "최",
+            "72"
+          ],
+          [
+            "정",
+            "89"
+          ]
+        ]
+      },
+      "code": {
+        "lang": "sql",
+        "src": "CREATE OR REPLACE FUNCTION 등급 (p_점수 IN NUMBER)\nRETURN VARCHAR2\nIS\nBEGIN\n  IF p_점수 >= 90 THEN\n    RETURN 'A';\n  ELSIF p_점수 >= 80 THEN\n    RETURN 'B';\n  ELSE\n    RETURN 'C';\n  END IF;\nEND;\n\nSELECT COUNT(*) FROM 학생 WHERE 등급(점수) = 'B';"
+      },
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "사용자 정의 함수는 내장 함수처럼 WHERE 절 안에서 호출할 수 있다. 점수가 80 이상 90 미만인 이(88), 정(89)만 'B'이므로 2다. 박(90)은 첫 조건 p_점수 >= 90에서 'A'가 된다. 박까지 B로 세면 3이다."
+    },
+    {
+      "id": "q24",
+      "type": "choice",
+      "q": "다음 프로시저를 만든 뒤 아래 블록을 실행했을 때 출력되는 값은?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE OR REPLACE PROCEDURE 계산 (\n  p_x IN OUT NUMBER,\n  p_y IN     NUMBER\n)\nIS\nBEGIN\n  p_x := p_x * 2 + p_y;\nEND;\n\nDECLARE\n  v NUMBER := 5;\nBEGIN\n  계산(v, 3);\n  DBMS_OUTPUT.PUT_LINE(v);\nEND;"
+      },
+      "choices": [
+        "5",
+        "10",
+        "13",
+        "16"
+      ],
+      "answer": 3,
+      "explain": "p_x는 **IN OUT** 매개변수라 호출한 쪽의 v 값 5를 받아 5 × 2 + 3 = 13으로 바꾼 뒤 그 값을 v에 돌려준다. 그래서 13이 출력된다. 바뀐 값이 호출한 쪽에 돌아오지 않는다고 보면 5, p_y를 빼면 10, (5 + 3) × 2로 계산 순서를 잘못 보면 16이다. (IN 모드 매개변수는 안에서 값을 대입할 수 없다.)"
+    },
+    {
+      "id": "q25",
+      "type": "choice",
+      "q": "정보처리기사 교재에서 나누는 프로시저 구성 요소 중, 수행한 데이터 변경을 DB에 확정(COMMIT)하거나 취소(ROLLBACK)하는 부분은?",
+      "choices": [
+        "CONTROL",
+        "EXCEPTION",
+        "TRANSACTION",
+        "DECLARE"
+      ],
+      "answer": 3,
+      "explain": "TRANSACTION 부분에서 COMMIT·ROLLBACK으로 변경의 확정·취소를 정한다. CONTROL은 조건문·반복문으로 흐름을 제어하고, EXCEPTION은 오류를 처리하며, DECLARE는 변수·커서 같은 이름과 형을 선언한다."
     }
   ]
 }

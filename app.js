@@ -12,7 +12,9 @@ const store = {
 };
 const cache = new Map();
 const load = p => {
-  if (!cache.has(p)) cache.set(p, fetch(p).then(r => { if (!r.ok) throw new Error(p + ' (' + r.status + ')'); return r.json(); }));
+  // 실패한 요청은 기억하지 않는다: 잠깐 끊겼다가 다시 열면 새로 받아 오게
+  if (!cache.has(p)) cache.set(p, fetch(p).then(r => { if (!r.ok) throw new Error(p + ' (' + r.status + ')'); return r.json(); })
+    .catch(e => { cache.delete(p); throw e; }));
   return cache.get(p);
 };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -108,7 +110,8 @@ function codeBlock(c) {
 // 그림 파일은 우리가 직접 그린 SVG만 둔다(교과서·외부 이미지 복제 금지). 색은 style.css의 .fig 클래스를 쓴다.
 const figCache = new Map();
 const loadFig = name => {
-  if (!figCache.has(name)) figCache.set(name, fetch('data/figs/' + name + '.svg').then(r => { if (!r.ok) throw new Error(name); return r.text(); }));
+  if (!figCache.has(name)) figCache.set(name, fetch('data/figs/' + name + '.svg').then(r => { if (!r.ok) throw new Error(name); return r.text(); })
+    .catch(e => { figCache.delete(name); throw e; }));
   return figCache.get(name);
 };
 const figs = f => [].concat(f || []).map(n => `<figure class="fig" data-fig="${esc(n)}"></figure>`).join('');

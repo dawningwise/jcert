@@ -770,6 +770,156 @@
    ],
    "answer": 1,
    "explain": "키:값 쌍으로 저장하는 것은 dict다. list는 순서가 있고 원소를 바꿀 수 있는 자료형이다. tuple은 변경 불가, set은 중복 없음, Python의 int는 메모리가 허락하는 만큼 큰 정수를 다룬다."
+  },
+  {
+   "id": "q18",
+   "type": "choice",
+   "q": "모든 단어의 첫 글자를 대문자로 써서 TotalCount, StudentInfo처럼 이름을 짓고, Java에서 주로 클래스 이름에 쓰는 명명 표기법은?",
+   "choices": [
+    "카멜 표기법",
+    "파스칼 표기법",
+    "스네이크 표기법",
+    "헝가리안 표기법"
+   ],
+   "answer": 2,
+   "explain": "모든 단어의 첫 글자가 대문자면 **파스칼 표기법**이다. 카멜 표기법은 첫 단어만 소문자로 시작한다(totalCount). 스네이크 표기법은 total_count처럼 밑줄로 잇고, 헝가리안 표기법은 iCount처럼 자료형 접두어를 붙인다."
+  },
+  {
+   "id": "q19",
+   "type": "choice",
+   "q": "형 변환에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "C에서 int와 double을 함께 연산하면 int 값이 double로 바뀐 뒤 계산된다.",
+    "(int)3.7처럼 실수를 정수로 명시적 형 변환하면 소수점 아래를 반올림해 4가 된다.",
+    "(double)a처럼 괄호 안에 타입을 적어 프로그래머가 직접 바꾸는 것을 명시적 형 변환(캐스팅)이라 한다.",
+    "Python 3에서 7 / 2처럼 정수끼리 / 로 나누어도 결과는 실수 3.5이다."
+   ],
+   "answer": 2,
+   "explain": "실수를 정수로 바꾸면 반올림하지 않고 **소수점 아래를 버린다**. (int)3.7은 3, (int)-3.7은 -3이다. 다른 타입끼리 연산하면 표현 범위가 넓은 쪽(double)으로 맞추는 묵시적 형 변환이 일어나고, Python 3의 / 는 항상 실수 나눗셈이다."
+  },
+  {
+   "id": "q20",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    unsigned char u = 250;\n    char c = 'A' + 5;\n    u = u + 10;\n    printf(\"%d %c %d\\n\", u, c, c + 32);\n    return 0;\n}"
+   },
+   "choices": [
+    "260 F 102",
+    "4 F 102",
+    "4 F f",
+    "4 E 101"
+   ],
+   "answer": 2,
+   "explain": "unsigned char는 0~255라 250 + 10 = 260이 범위를 넘어 0부터 다시 돌아 **260 - 256 = 4**가 된다. 'A'(65) + 5 = 70은 %c로 F다. c + 32는 정수 102이고 %d로 출력하므로 문자 f가 아니라 **102**가 나온다."
+  },
+  {
+   "id": "q21",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint g = 10;\n\nint f(int x) {\n    static int s = 1;\n    int g = x;\n    s = s * 2;\n    return s + g;\n}\n\nint main(void) {\n    int a = f(1);\n    int b = f(2);\n    printf(\"%d %d %d\\n\", a, b, g);\n    return 0;\n}"
+   },
+   "choices": [
+    "3 4 10",
+    "12 14 10",
+    "3 6 10",
+    "3 6 2"
+   ],
+   "answer": 3,
+   "explain": "static 지역 변수 s는 처음 한 번만 1로 초기화되고 값이 유지된다. f(1): s = 2, 지역 변수 g = 1이므로 3. f(2): s = 4, g = 2이므로 6. 함수 안의 g는 **지역 변수**라 이름이 같은 전역 g(10)를 가리고, 전역 g는 바뀌지 않아 10이다. s가 매번 1로 돌아간다고 보면 3 4, 전역 g를 더했다고 보면 12 14가 된다."
+  },
+  {
+   "id": "q22",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int a = 9, b = 5;\n    a = a ^ b;\n    b = a ^ b;\n    a = a ^ b;\n    printf(\"%d %d %d %d\\n\", a, b, ~a, b << 3);\n    return 0;\n}"
+   },
+   "choices": [
+    "9 5 -10 40",
+    "5 9 -5 72",
+    "5 9 -6 27",
+    "5 9 -6 72"
+   ],
+   "answer": 4,
+   "explain": "XOR을 세 번 하면 두 변수의 값이 맞바뀐다(a ^ b ^ b = a). 그래서 a = 5, b = 9. ~a는 모든 비트를 뒤집어 **-a - 1 = -6**이고, b << 3은 9 × 2³ = 72다. ~5를 -5로 보거나, << 3을 3을 곱하는 것으로 착각하지 않는다."
+  },
+  {
+   "id": "q23",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int x = 6, y = 3;\n    int r1 = x & 1 == 0;\n    int r2 = (x & 1) == 0;\n    int r3 = x > y && y > 5 || x == 6;\n    printf(\"%d %d %d %d\\n\", r1, r2, r3, !x + ~y);\n    return 0;\n}"
+   },
+   "choices": [
+    "1 1 1 -4",
+    "0 1 0 -4",
+    "0 1 1 -3",
+    "0 1 1 -4"
+   ],
+   "answer": 4,
+   "explain": "== 가 & 보다 먼저라 r1은 x & (1 == 0) = 6 & 0 = **0**이다. 괄호를 친 r2는 (6 & 1) = 0이 0과 같으므로 1. r3은 && 가 || 보다 먼저라 (1 && 0) || 1 = 1. !x는 x가 0이 아니므로 0, ~y는 -3 - 1 = -4라 합은 -4다."
+  },
+  {
+   "id": "q24",
+   "type": "choice",
+   "q": "다음 Java 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "java",
+    "src": "public class Main {\n    public static void main(String[] args) {\n        int a = 10, b = 4;\n        char c = 'A';\n        System.out.println(a / b + \" \" + a % b + \" \"\n            + (c + 1) + \" \" + (char)(c + 2) + \" \"\n            + (double)a / b);\n    }\n}"
+   },
+   "choices": [
+    "2 2 66 C 2.5",
+    "2.5 2 B C 2.5",
+    "2 2 66 67 2.5",
+    "2 2 66 C 2.0"
+   ],
+   "answer": 1,
+   "explain": "정수끼리 나누면 몫만 남아 10 / 4 = 2, 나머지는 2다. char와 int를 더하면 int가 되어 c + 1은 **66**이고, (char)로 바꾼 c + 2는 문자 C다. (double)a / b는 형 변환이 / 보다 먼저라 10.0 / 4 = 2.5다. (double)(a / b)였다면 2.0이 된다."
+  },
+  {
+   "id": "q25",
+   "type": "choice",
+   "q": "Java에서 한 번 값을 넣은 뒤 바꿀 수 없는 상수를 선언할 때 변수 앞에 붙이는 키워드는?",
+   "choices": [
+    "const",
+    "static",
+    "final",
+    "#define"
+   ],
+   "answer": 3,
+   "explain": "Java의 상수는 **final**로 만든다(final int MAX = 10;). const와 #define은 C에서 상수를 만드는 방법이고(Java에서 const는 예약어지만 쓰지 않는다), static은 클래스에 하나만 두는 공유 변수를 만들 뿐 값 변경을 막지 않는다."
+  },
+  {
+   "id": "q26",
+   "type": "choice",
+   "q": "Python 연산자에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "논리 연산자는 and, or, not으로 쓴다.",
+    "C의 조건 연산자 대신 a if 조건 else b 꼴을 쓴다.",
+    "변수를 1 늘릴 때 C처럼 i++ 증감 연산자를 쓸 수 있다.",
+    "// 는 나눗셈의 몫을 아래로 내림해 구한다."
+   ],
+   "answer": 3,
+   "explain": "Python에는 **++·-- 증감 연산자가 없다**. 1을 늘리려면 i += 1을 쓴다. Python은 논리 연산자를 영어 낱말(and·or·not)로 쓰고, ?: 대신 a if 조건 else b를 쓰며, // 는 몫을 내림한다(-7 // 2 = -4)."
+  },
+  {
+   "id": "q27",
+   "type": "choice",
+   "q": "C 연산자 중 결합 방향이 오른쪽에서 왼쪽(오 → 왼)인 연산자끼리 묶은 것은?",
+   "choices": [
+    "대입 연산자(=)와 조건 연산자(? :)",
+    "곱셈 연산자(*)와 관계 연산자(<)",
+    "비트 AND(&)와 논리 AND(&&)",
+    "시프트 연산자(<<)와 콤마 연산자(,)"
+   ],
+   "answer": 1,
+   "explain": "오른쪽부터 묶는 것은 **단항·조건·대입** 연산자다. 그래서 a = b = 5는 b = 5를 먼저 하고 그 값을 a에 넣는다. 산술·관계·비트·논리·시프트·콤마 연산자는 모두 왼쪽부터 계산한다."
   }
  ]
 }

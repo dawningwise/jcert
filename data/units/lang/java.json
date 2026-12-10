@@ -629,6 +629,156 @@
       ],
       "answer": 1,
       "explain": "Kotlin은 JVM 위에서 동작하며 Java와 호환되고, null 안전성 같은 간결한 문법을 갖췄다. C#은 마이크로소프트 .NET 언어, Smalltalk는 초기 순수 객체지향 언어, Prolog는 논리형 언어다."
+    },
+    {
+      "id": "q18",
+      "type": "choice",
+      "q": "부모 클래스에 있는 메서드를 자식 클래스에서 이름·매개변수·반환형을 똑같이 하여 다시 정의하는 것은?",
+      "choices": [
+        "오버로딩(Overloading)",
+        "오버라이딩(Overriding)",
+        "캡슐화(Encapsulation)",
+        "추상화(Abstraction)"
+      ],
+      "answer": 2,
+      "explain": "상속받은 메서드를 자식이 같은 모양으로 다시 정의하는 것은 **오버라이딩**이다. 오버로딩은 한 클래스 안에 이름은 같고 매개변수의 개수·타입이 다른 메서드를 여러 개 두는 것이라 헷갈리기 쉽다."
+    },
+    {
+      "id": "q19",
+      "type": "choice",
+      "q": "Java 접근 제어자를 접근할 수 있는 범위가 넓은 것부터 바르게 나열한 것은?",
+      "choices": [
+        "public → protected → default → private",
+        "public → default → protected → private",
+        "protected → public → default → private",
+        "public → private → protected → default"
+      ],
+      "answer": 1,
+      "explain": "**public**(어디서나) → **protected**(같은 패키지 + 다른 패키지의 자식 클래스) → **default**(아무것도 안 씀, 같은 패키지만) → **private**(같은 클래스만) 순이다. protected는 default보다 자식 클래스만큼 더 넓다."
+    },
+    {
+      "id": "q20",
+      "type": "choice",
+      "q": "다음 중 클래스의 다중 상속을 허용하는 객체지향 언어는?",
+      "choices": [
+        "Java",
+        "C#",
+        "C++",
+        "Kotlin"
+      ],
+      "answer": 3,
+      "explain": "**C++**은 한 클래스가 여러 부모 클래스를 상속할 수 있다. Java·C#·Kotlin은 클래스를 하나만 상속(단일 상속)하고, 여러 기능은 인터페이스를 여러 개 구현해 얻는다."
+    },
+    {
+      "id": "q21",
+      "type": "choice",
+      "q": "Java의 final에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "final 변수는 한 번 값을 넣으면 바꿀 수 없다.",
+        "final 클래스는 다른 클래스가 상속할 수 없다.",
+        "static final int MAX = 10;처럼 모든 객체가 함께 쓰는 상수를 선언할 수 있다.",
+        "final 메서드는 자식 클래스에서 오버라이딩해 동작을 바꿀 수 있다."
+      ],
+      "answer": 4,
+      "explain": "final 메서드는 자식 클래스에서 **오버라이딩할 수 없다**. final은 '더 바꿀 수 없음'을 뜻해 변수는 값을, 메서드는 재정의를, 클래스는 상속을 막는다. String이 대표적인 final 클래스다."
+    },
+    {
+      "id": "q22",
+      "type": "choice",
+      "q": "Java의 생성자에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "생성자의 이름은 클래스 이름과 같다.",
+        "생성자는 반환값이 없으므로 앞에 void를 적어야 한다.",
+        "생성자를 하나도 만들지 않으면 컴파일러가 매개변수 없는 기본 생성자를 넣어 준다.",
+        "this()와 super()는 생성자의 첫 줄에만 쓸 수 있다."
+      ],
+      "answer": 2,
+      "explain": "생성자는 **반환형을 아예 쓰지 않는다**. void를 붙이면 생성자가 아니라 이름만 같은 일반 메서드가 되어 new 할 때 실행되지 않는다. 생성자를 하나라도 직접 만들면 기본 생성자는 자동으로 들어가지 않는다는 점도 함께 기억한다."
+    },
+    {
+      "id": "q23",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "public class Main {\n    public static void main(String[] args) {\n        System.out.print(1 + 2 + \"A\" + 1 + 2 + \" \");\n        System.out.println('A' + 1 + \"B\" + 'A');\n    }\n}"
+      },
+      "choices": [
+        "12A12 66BA",
+        "3A3 66BA",
+        "3A12 BBA",
+        "3A12 66BA"
+      ],
+      "answer": 4,
+      "explain": "+ 는 왼쪽부터 계산한다. 1 + 2는 정수 덧셈 3, 문자열 \"A\"를 만난 뒤부터는 이어 붙이기라 \"3A\" + 1 + 2 = **3A12**다. 'A' + 1은 문자와 정수의 덧셈이라 65 + 1 = 66이고, 그 뒤 \"B\"와 'A'가 이어 붙어 **66BA**가 된다."
+    },
+    {
+      "id": "q24",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "class A {\n    int v = 1;\n    int get() { return v; }\n    int twice() { return get() * 2; }\n}\nclass B extends A {\n    int v = 5;\n    int get() { return v + 1; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        A a = new B();\n        System.out.println(a.twice() + \" \" + a.v + \" \" + ((B) a).v);\n    }\n}"
+      },
+      "choices": [
+        "2 1 5",
+        "12 1 5",
+        "12 5 5",
+        "4 1 5"
+      ],
+      "answer": 2,
+      "explain": "twice()는 A에만 있지만, 그 안에서 부르는 get()은 B가 오버라이딩했으므로 실제 객체인 **B의 get()**이 실행된다(동적 바인딩). B의 v는 5라 get()은 6, twice()는 12다. 필드는 참조 변수 타입 기준이라 a.v는 A의 1, B로 형 변환한 ((B) a).v는 5다."
+    },
+    {
+      "id": "q25",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "class Box {\n    int n;\n}\npublic class Main {\n    static void inc(Box b, int k) {\n        b.n++;\n        k++;\n    }\n    public static void main(String[] args) {\n        Box a = new Box();\n        Box b = a;\n        Box c = new Box();\n        int k = 0;\n        inc(a, k);\n        inc(b, k);\n        inc(c, k);\n        System.out.println(a.n + \" \" + c.n + \" \" + k);\n    }\n}"
+      },
+      "choices": [
+        "1 1 0",
+        "2 1 3",
+        "2 1 0",
+        "2 2 0"
+      ],
+      "answer": 3,
+      "explain": "Box b = a;는 객체를 복사하지 않고 **같은 객체를 함께 가리킨다**. 그래서 inc(a)와 inc(b)가 같은 객체의 n을 두 번 늘려 a.n은 2, 따로 만든 c.n은 1이다. int k는 값이 복사되어 넘어가므로 메서드 안에서 늘려도 main의 k는 0 그대로다."
+    },
+    {
+      "id": "q26",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "class Point {\n    int x, y;\n    Point() { this(1); }\n    Point(int x) { this(x, x * 2); }\n    Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Point p = new Point();\n        Point q = new Point(3);\n        System.out.println(p.x + p.y + \" \" + q.x + q.y);\n    }\n}"
+      },
+      "choices": [
+        "3 9",
+        "12 36",
+        "0 36",
+        "3 36"
+      ],
+      "answer": 4,
+      "explain": "new Point()는 this(1) → this(1, 2)로 이어져 p는 (1, 2), new Point(3)은 this(3, 6)으로 q는 (3, 6)이다. 출력식은 왼쪽부터 계산하므로 p.x + p.y는 정수 덧셈 **3**, \" \"를 만난 뒤 q.x와 q.y는 문자열로 이어 붙어 **36**이 된다. 그래서 3 36이다."
+    },
+    {
+      "id": "q27",
+      "type": "choice",
+      "q": "다음 Java 프로그램의 실행 결과는?",
+      "code": {
+        "lang": "java",
+        "src": "interface Greeter {\n    String hello();\n}\nclass Ko implements Greeter {\n    public String hello() { return \"안녕\"; }\n}\nclass En implements Greeter {\n    public String hello() { return \"Hi\"; }\n}\nclass Loud extends En {\n    public String hello() { return super.hello() + \"!\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Greeter[] gs = { new Ko(), new Loud(), new En() };\n        String r = \"\";\n        for (Greeter g : gs)\n            r += g.hello();\n        System.out.println(r);\n    }\n}"
+      },
+      "choices": [
+        "안녕Hi!Hi",
+        "안녕HiHi",
+        "안녕Hi!Hi!",
+        "안녕!Hi!Hi"
+      ],
+      "answer": 1,
+      "explain": "인터페이스 타입 배열에 담겨 있어도 각 원소는 **실제 객체의 hello()**가 불린다. Ko는 안녕, Loud는 부모 En의 Hi에 !를 붙인 Hi!, En은 Hi를 돌려준다. Loud의 오버라이딩은 Loud 객체에만 적용되므로 마지막 En은 그대로 Hi다."
     }
   ]
 }

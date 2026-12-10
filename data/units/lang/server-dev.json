@@ -624,6 +624,136 @@
         "crontab"
       ],
       "explain": "cron은 crontab 파일에 적힌 일정에 따라 명령을 실행한다. Quartz와 스프링 배치는 Java 기반 스케줄러·배치 프레임워크다."
+    },
+    {
+      "id": "q16",
+      "type": "choice",
+      "q": "클라이언트의 요청에 따라 프로그램을 실행해 동적 콘텐츠를 만들고, 업무 로직 처리와 DB 조회를 맡는 서버는?",
+      "choices": [
+        "웹 서버",
+        "WAS(Web Application Server)",
+        "DB 서버",
+        "파일 서버"
+      ],
+      "answer": 2,
+      "explain": "프로그램을 실행해 **동적 콘텐츠**를 만드는 것은 **WAS**다. 웹 서버는 HTML·이미지 같은 정적 콘텐츠를 돌려주고, DB 서버는 DBMS로 데이터를 저장·관리하며, 파일 서버는 첨부 파일 같은 파일을 보관한다."
+    },
+    {
+      "id": "q17",
+      "type": "choice",
+      "q": "배치 프로그램의 필수 요소 중, 문제가 생겼을 때 무엇이 언제 어디서 잘못됐는지 추적할 수 있어야 한다는 것은?",
+      "choices": [
+        "견고성",
+        "자동화",
+        "안정성(신뢰성)",
+        "성능"
+      ],
+      "answer": 3,
+      "explain": "오류를 **추적할 수 있어야** 한다는 것은 **안정성(신뢰성)**이다. 견고성은 잘못된 데이터나 중복 데이터가 있어도 처리를 멈추지 않는 것, 자동화는 사람이 손대지 않아도 스스로 실행되는 것, 성능은 다른 업무를 방해하지 않고 정해진 시간 안에 끝내는 것이다."
+    },
+    {
+      "id": "q18",
+      "type": "choice",
+      "q": "서버 개발 프레임워크에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "뼈대와 공통 기능을 미리 만들어 둔 반제품 형태의 소프트웨어이다.",
+        "검증된 공통 컴포넌트를 재사용해 개발 생산성과 품질을 높인다.",
+        "미리 열어 둔 확장 지점에 기능을 덧붙여 필요한 방향으로 넓힐 수 있다.",
+        "개발자 코드가 필요할 때 프레임워크를 불러 쓰므로 실행 흐름의 주도권은 개발자 코드에 있다."
+      ],
+      "answer": 4,
+      "explain": "개발자 코드가 필요할 때 불러 쓰고 흐름의 주도권이 개발자에게 있는 것은 **라이브러리**다. 프레임워크는 전체 흐름을 쥐고 있다가 개발자 코드를 알맞은 때에 불러 준다. 이것이 **제어의 역전**(IoC)이다."
+    },
+    {
+      "id": "q19",
+      "type": "choice",
+      "q": "Java 기반으로 IoC 컨테이너, DI(의존성 주입), AOP(관점 지향 프로그래밍)를 지원하며 한국 전자정부 표준프레임워크의 기반이 된 프레임워크는?",
+      "choices": [
+        "Django",
+        "Spring",
+        "Express",
+        "Ruby on Rails"
+      ],
+      "answer": 2,
+      "explain": "**Spring**은 Java 프레임워크로 DI·AOP를 지원하고 전자정부 표준프레임워크의 기반이다. Django는 Python(MTV 구조), Express는 Node.js 위의 JavaScript 웹 프레임워크, Ruby on Rails는 Ruby 프레임워크다."
+    },
+    {
+      "id": "q20",
+      "type": "choice",
+      "q": "서버 프로그램의 구성 요소와 역할을 짝지은 것으로 옳지 않은 것은?",
+      "choices": [
+        "DTO - 계층 사이에 데이터를 담아 나르는 객체",
+        "VO - 값 자체를 나타내는 읽기 전용(불변) 객체",
+        "DAO - DB에 접근해 SQL을 실행하는 객체",
+        "Service - 클라이언트 요청을 가장 먼저 받아 알맞은 Controller를 호출하는 객체"
+      ],
+      "answer": 4,
+      "explain": "클라이언트 요청을 먼저 받는 것은 **Controller**이고, Controller가 Service를 호출한다. Service는 업무 로직을 처리하고 여러 DAO 호출을 하나의 트랜잭션으로 묶는다. 요청 흐름은 Controller → Service → DAO → DB 순이다."
+    },
+    {
+      "id": "q21",
+      "type": "choice",
+      "q": "서버 프로그램의 업무 프로세스를 아래 계층부터 쌓아 구현할 때, 구현 순서로 옳은 것은?",
+      "choices": [
+        "DTO/VO → SQL → DAO → Service → Controller → 화면",
+        "Controller → Service → DAO → SQL → DTO/VO → 화면",
+        "SQL → DAO → DTO/VO → Controller → Service → 화면",
+        "DTO/VO → DAO → SQL → Controller → Service → 화면"
+      ],
+      "answer": 1,
+      "explain": "데이터를 담을 **DTO/VO**를 먼저 만들고, 실행할 **SQL**, 그 SQL을 부르는 **DAO**, 업무 로직의 **Service**, 요청을 받는 **Controller**, 마지막으로 **화면** 순으로 쌓는다. 요청이 흐르는 방향(Controller → Service → DAO)과는 거꾸로다."
+    },
+    {
+      "id": "q22",
+      "type": "choice",
+      "q": "같은 요청을 여러 번 보내면 보낼 때마다 새 자원이 생길 수 있어 멱등성(Idempotent)이 없는 HTTP 메서드는?",
+      "choices": [
+        "GET",
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "answer": 4,
+      "explain": "**POST**는 새 자원을 생성하므로 두 번 보내면 자원이 두 개 생길 수 있다. GET(조회)은 자원을 바꾸지 않고, PUT(전체 교체)과 DELETE(삭제)는 여러 번 보내도 결과가 같아 멱등이다."
+    },
+    {
+      "id": "q23",
+      "type": "choice",
+      "q": "브라우저가 캐시해 둔 이미지가 바뀌었는지 서버에 확인 요청을 보냈더니, 서버가 바뀐 것이 없으니 캐시를 그대로 쓰라고 본문 없이 응답했다. 이때의 HTTP 상태 코드는?",
+      "choices": [
+        "204 No Content",
+        "301 Moved Permanently",
+        "304 Not Modified",
+        "404 Not Found"
+      ],
+      "answer": 3,
+      "explain": "**304 Not Modified**는 자원이 바뀌지 않았으니 캐시를 쓰라는 3xx(리다이렉션) 응답이다. 204는 요청은 성공했지만 돌려줄 본문이 없다는 2xx 응답, 301은 자원이 다른 주소로 영구 이동했다는 뜻, 404는 자원이 없다는 클라이언트 오류다."
+    },
+    {
+      "id": "q24",
+      "type": "choice",
+      "q": "Quartz 스케줄러에 cron 표현식 '0 30 2 * * ?'를 등록했다. 작업이 실행되는 시점은?",
+      "choices": [
+        "매일 2시 30분 0초",
+        "매일 0시 30분 2초",
+        "매월 2일 0시 30분",
+        "매시 30분마다 2초 간격"
+      ],
+      "answer": 1,
+      "explain": "Quartz·스프링 cron은 리눅스 cron과 달리 맨 앞에 **초**가 붙어 '초 분 시 일 월 요일' 순서다. 초 0, 분 30, 시 2, 일·월은 *(매일·매월), 요일은 ?(지정 안 함)이므로 **매일 02:30:00**이다. 리눅스 cron(분 시 일 월 요일)처럼 읽으면 틀린다."
+    },
+    {
+      "id": "q25",
+      "type": "choice",
+      "q": "스프링 배치(Spring Batch)에서 하나의 Step이 데이터를 처리하는 구성 요소를 처리 순서대로 바르게 나열한 것은?",
+      "choices": [
+        "ItemReader → ItemProcessor → ItemWriter",
+        "ItemProcessor → ItemReader → ItemWriter",
+        "Job → Trigger → Step",
+        "ItemWriter → ItemProcessor → ItemReader"
+      ],
+      "answer": 1,
+      "explain": "스프링 배치는 작업 단위 Job을 여러 Step으로 나누고, Step은 **ItemReader**(읽기) → **ItemProcessor**(가공) → **ItemWriter**(쓰기)로 처리한다. Job과 Trigger로 작업과 실행 시점을 나눠 정의하는 것은 Quartz다."
     }
   ]
 }

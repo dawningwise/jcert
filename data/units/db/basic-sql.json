@@ -553,6 +553,172 @@
         "세이브포인트"
       ],
       "explain": "SAVEPOINT 이름으로 저장점을 만들고 ROLLBACK TO 이름으로 그 이후 변경만 취소한다."
+    },
+    {
+      "id": "q16",
+      "type": "choice",
+      "q": "열(속성)이 5개, 행(튜플)이 10개인 테이블의 차수와 카디널리티는?",
+      "choices": [
+        "차수 5, 카디널리티 10",
+        "차수 10, 카디널리티 5",
+        "차수 5, 카디널리티 5",
+        "차수 50, 카디널리티 10"
+      ],
+      "answer": 1,
+      "explain": "**차수**(Degree)는 열(속성)의 개수, **카디널리티**(Cardinality)는 행(튜플)의 개수다. 그래서 차수 5, 카디널리티 10이다. 둘을 바꿔 외우기 쉽다."
+    },
+    {
+      "id": "q17",
+      "type": "choice",
+      "q": "관계형 데이터 모델에서 테이블(릴레이션)의 특징으로 옳지 않은 것은?",
+      "choices": [
+        "똑같은 행(튜플)이 두 번 들어갈 수 없다.",
+        "각 칸에는 더 쪼갤 수 없는 원자값 하나만 들어간다.",
+        "행의 순서가 바뀌면 서로 다른 테이블로 본다.",
+        "열(속성)의 순서는 의미가 없다."
+      ],
+      "answer": 3,
+      "explain": "릴레이션에서 행의 순서와 열의 순서는 **모두 의미가 없다**. 순서만 바뀐 것은 같은 릴레이션이다. 중복 행 없음, 원자값은 맞는 특징이다."
+    },
+    {
+      "id": "q18",
+      "type": "choice",
+      "q": "빈 학생 테이블에 다음 INSERT 문을 하나씩 따로 실행했다(실패한 문장은 무시하고 다음을 실행). 마지막에 SELECT COUNT(*), SUM(학년) FROM 학생; 의 결과는?",
+      "code": {
+        "lang": "sql",
+        "src": "CREATE TABLE 학생 (\n  학번 CHAR(5)     PRIMARY KEY,\n  이름 VARCHAR(20) NOT NULL,\n  학년 INT DEFAULT 1 CHECK (학년 BETWEEN 1 AND 4)\n);\n\nINSERT INTO 학생 VALUES ('S1', '김', 2);\nINSERT INTO 학생 (학번, 이름) VALUES ('S2', '이');\nINSERT INTO 학생 VALUES ('S3', '박', 5);\nINSERT INTO 학생 (학번, 학년) VALUES ('S4', 3);\nINSERT INTO 학생 VALUES ('S1', '최', 3);"
+      },
+      "choices": [
+        "2, 3",
+        "2, 2",
+        "3, 8",
+        "5, 14"
+      ],
+      "answer": 1,
+      "explain": "S1(김, 2)은 성공한다. S2는 학년을 빼서 **DEFAULT 1**이 들어간다. S3는 학년 5가 CHECK(1~4)에 걸리고, S4는 이름이 빠져 NOT NULL 위반, 마지막 S1은 기본키 중복이라 실패한다. 그래서 2행, 학년 합계 2 + 1 = 3이다. 2, 2는 DEFAULT 대신 NULL이 들어갔다고 본 경우다."
+    },
+    {
+      "id": "q19",
+      "type": "choice",
+      "q": "Oracle 데이터 사전 뷰에 대한 설명으로 옳지 않은 것은?",
+      "choices": [
+        "USER_TABLES는 현재 사용자가 소유한 테이블 정보를 보여 준다.",
+        "ALL_TABLES는 현재 사용자가 접근할 수 있는 테이블 정보를 보여 준다.",
+        "DBA_TABLES는 현재 사용자가 소유한 테이블만 보여 주는 일반 사용자용 뷰다.",
+        "MySQL 등은 표준인 INFORMATION_SCHEMA로 비슷한 정보를 조회한다."
+      ],
+      "answer": 3,
+      "explain": "DBA_ 접두어 뷰는 **DB 전체** 객체를 보여 주는 관리자용이다. 내가 소유한 객체만 보는 것은 USER_, 내가 접근할 수 있는 객체는 ALL_이다. 표준 SQL의 데이터 사전 조회 방법은 INFORMATION_SCHEMA다."
+    },
+    {
+      "id": "q20",
+      "type": "choice",
+      "q": "빈 테이블 T에 다음 SQL을 차례로 실행했다(자동 커밋 꺼짐). 마지막에 T에 남아 있는 행의 수는?",
+      "code": {
+        "lang": "sql",
+        "src": "INSERT INTO T VALUES (1);\nCOMMIT;\nINSERT INTO T VALUES (2);\nSAVEPOINT a;\nINSERT INTO T VALUES (3);\nROLLBACK TO a;\nINSERT INTO T VALUES (4);\nROLLBACK;\nINSERT INTO T VALUES (5);\nCOMMIT;"
+      },
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "1은 COMMIT으로 확정된다. ROLLBACK TO a는 3만 취소하고 트랜잭션은 계속된다. 이어진 **저장점 없는 ROLLBACK은 마지막 COMMIT 이후 전부**(2, 4)를 취소한다. 그다음 5를 넣고 COMMIT하므로 1, 5의 2행이 남는다. ROLLBACK도 저장점 a까지만 되돌린다고 보면 1, 2, 5의 3행으로 잘못 센다."
+    },
+    {
+      "id": "q21",
+      "type": "choice",
+      "q": "계좌 이체 트랜잭션이 COMMIT된 직후 서버 전원이 꺼졌다. 다시 켠 뒤에도 이체 결과가 그대로 남아 있어야 한다는 ACID 성질은?",
+      "choices": [
+        "원자성",
+        "일관성",
+        "독립성",
+        "지속성"
+      ],
+      "answer": 4,
+      "explain": "완료(COMMIT)된 결과는 장애가 나도 영구히 남아야 한다는 것은 **지속성**(Durability, 영속성)이다. 로그와 회복 기법으로 보장한다. 원자성은 전부 반영되거나 전혀 반영되지 않음, 일관성은 실행 전후 제약조건 만족, 독립성은 동시 실행 트랜잭션끼리 간섭하지 않음이다."
+    },
+    {
+      "id": "q22",
+      "type": "choice",
+      "q": "외래키에 ON DELETE 옵션을 따로 지정하지 않았다. 자식 테이블이 참조하고 있는 부모 행을 DELETE하면 어떻게 되는가?",
+      "choices": [
+        "자식 행도 함께 삭제된다.",
+        "자식 행의 외래키 값이 NULL로 바뀐다.",
+        "삭제가 거부되어 오류가 난다.",
+        "부모 행만 삭제되고 자식 행은 그대로 남는다."
+      ],
+      "answer": 3,
+      "explain": "옵션을 정하지 않으면 기본 동작은 NO ACTION(RESTRICT와 거의 같음)이라, 참조하는 자식 행이 있는 부모 행은 **삭제가 거부**된다. 함께 삭제는 ON DELETE CASCADE, NULL로 바꾸기는 ON DELETE SET NULL이다. 부모만 지우고 자식을 그대로 두면 참조 무결성이 깨지므로 허용되지 않는다."
+    },
+    {
+      "id": "q23",
+      "type": "choice",
+      "q": "아래 사원 테이블의 부서번호가 부서 테이블을 ON UPDATE CASCADE로 참조한다. UPDATE 부서 SET 부서번호 = 'D9' WHERE 부서번호 = 'D1'; 을 실행한 뒤 SELECT COUNT(*) FROM 사원 WHERE 부서번호 = 'D9'; 의 결과는?",
+      "table": {
+        "head": [
+          "사번",
+          "부서번호"
+        ],
+        "rows": [
+          [
+            "1",
+            "D1"
+          ],
+          [
+            "2",
+            "D1"
+          ],
+          [
+            "3",
+            "D2"
+          ],
+          [
+            "4",
+            "D3"
+          ],
+          [
+            "5",
+            "D1"
+          ]
+        ]
+      },
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "ON UPDATE CASCADE는 부모의 키 값이 바뀌면 자식의 외래키 값도 같이 바꾼다. D1을 참조하던 사원 1, 2, 5의 부서번호가 D9가 되어 3이다. 옵션이 없었다면 자식이 있는 부모 키 변경이 거부되어 D9인 사원은 0명이다. (Oracle은 ON UPDATE 옵션이 없고, 표준 SQL 기준이다.)"
+    },
+    {
+      "id": "q24",
+      "type": "choice",
+      "q": "Oracle에서 다음 문장을 각각 실행한 직후 ROLLBACK을 했을 때, 실행 전 상태로 되돌릴 수 있는 것은?",
+      "choices": [
+        "DELETE FROM 학생 WHERE 학년 = 4;",
+        "TRUNCATE TABLE 학생;",
+        "DROP TABLE 학생;",
+        "ALTER TABLE 학생 ADD 연락처 VARCHAR2(20);"
+      ],
+      "answer": 1,
+      "explain": "DELETE는 DML이라 COMMIT 전이면 ROLLBACK으로 되돌릴 수 있다. TRUNCATE, DROP, ALTER는 DDL이고, Oracle·MySQL에서 DDL은 실행 즉시 **자동 커밋**되므로 ROLLBACK으로 되돌릴 수 없다. (SQL Server·PostgreSQL은 트랜잭션 안의 DDL도 되돌릴 수 있다.)"
+    },
+    {
+      "id": "q25",
+      "type": "choice",
+      "q": "데이터 사전에 수록된 데이터에 실제로 접근하는 데 필요한 위치 정보를 관리하며, 사용자는 접근하지 못하고 시스템만 접근하는 것은?",
+      "choices": [
+        "데이터 디렉터리",
+        "시스템 카탈로그",
+        "트랜잭션 로그",
+        "뷰"
+      ],
+      "answer": 1,
+      "explain": "**데이터 디렉터리**(Data Directory)는 데이터 사전 정보의 위치를 관리하며 시스템만 접근한다. 시스템 카탈로그는 데이터 사전의 다른 이름으로 사용자도 SELECT로 조회할 수 있다. 트랜잭션 로그는 회복용 변경 기록이고, 뷰는 가상 테이블이다."
     }
   ]
 }

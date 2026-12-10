@@ -571,6 +571,156 @@
    "q": "C의 strcmp(a, b)는 두 문자열이 같으면 1을 반환한다.",
    "answer": "X",
    "explain": "strcmp는 두 문자열이 같으면 0을 반환한다. a가 사전 순으로 앞이면 음수, 뒤면 양수다. 그래서 같은지 확인할 때는 strcmp(a, b) == 0으로 써야 한다."
+  },
+  {
+   "id": "q19",
+   "type": "choice",
+   "q": "1950년대 말 국제 위원회가 알고리즘을 기술하려고 만든 언어로, 블록 구조를 도입해 이후 Pascal과 C에 영향을 준 절차적 언어는?",
+   "choices": [
+    "ALGOL",
+    "COBOL",
+    "BASIC",
+    "LISP"
+   ],
+   "answer": 1,
+   "explain": "**ALGOL**(ALGOrithmic Language)은 알고리즘 기술용 언어로, begin~end 블록 구조를 도입해 Pascal·C 같은 뒤 언어에 영향을 주었다. COBOL은 사무·경영 자료 처리용, BASIC은 초보자 교육용이고, LISP는 리스트 처리 중심의 함수형 언어다."
+  },
+  {
+   "id": "q20",
+   "type": "choice",
+   "q": "절차적 프로그래밍 언어에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "순차·선택·반복 세 가지 제어 구조로 실행 흐름을 표현한다.",
+    "반복되는 처리를 함수(프로시저)로 묶어 호출한다.",
+    "데이터와 그 데이터를 처리하는 기능을 클래스로 묶어 캡슐화하는 것이 핵심이다.",
+    "프로그램이 커지면 어느 함수가 어떤 데이터를 바꾸는지 관리하기 어려워진다."
+   ],
+   "answer": 3,
+   "explain": "데이터와 기능을 **클래스로 묶는 것은 객체지향 언어**의 특징이다. 절차적 언어는 데이터와 함수가 따로 있어, 프로그램이 커지면 데이터를 누가 바꾸는지 추적하기 어렵다는 단점이 있다."
+  },
+  {
+   "id": "q21",
+   "type": "choice",
+   "q": "C에서 struct Point *p = &a; 일 때, p가 가리키는 구조체의 멤버 x에 접근하는 표현으로 옳은 것은?",
+   "choices": [
+    "p.x",
+    "p->x",
+    "*p.x",
+    "&p.x"
+   ],
+   "answer": 2,
+   "explain": "구조체 포인터로 멤버에 접근할 때는 화살표 연산자를 써서 **p->x**로 쓴다. (*p).x와 같다. p.x는 구조체 변수에 쓰는 꼴이라 포인터에는 쓸 수 없고, *p.x는 . 이 * 보다 먼저 묶여 *(p.x)가 되므로 오류다."
+  },
+  {
+   "id": "q22",
+   "type": "choice",
+   "q": "C 배열 int a[5] = {1, 2};에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "a[2]부터 a[4]까지는 0으로 초기화된다.",
+    "a[i]와 *(a + i)는 같은 원소를 뜻한다.",
+    "배열 이름 a는 첫 원소의 주소 &a[0]으로 쓰인다.",
+    "a++를 실행하면 a가 다음 원소 a[1]을 가리키게 된다."
+   ],
+   "answer": 4,
+   "explain": "배열 이름은 주소를 바꿀 수 없는 **상수**라 a++는 컴파일 오류다. 포인터 변수 p = a를 만들면 p++는 된다. 초기값을 일부만 주면 나머지는 0이 되고, a[i]는 *(a + i)와 같다."
+  },
+  {
+   "id": "q23",
+   "type": "choice",
+   "q": "C에서 함수에 변수의 주소(&x)를 넘겨, 함수 안에서 포인터로 호출한 쪽의 원래 변수 값을 직접 바꿀 수 있게 하는 호출 방식은?",
+   "choices": [
+    "값에 의한 호출(Call by Value)",
+    "주소에 의한 호출(Call by Reference)",
+    "재귀 호출(Recursive Call)",
+    "콜백 호출(Callback)"
+   ],
+   "answer": 2,
+   "explain": "주소를 넘겨 원본을 바꾸게 하는 것이 **주소(참조)에 의한 호출**이다. C는 주소 값을 복사해 넘기는 방식으로 이 효과를 낸다. 값에 의한 호출은 값의 복사본을 넘기므로 함수 안에서 바꿔도 원본은 그대로다."
+  },
+  {
+   "id": "q24",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int x = 3, y = 7;\n    int *p = &x, *q = &y;\n    int **pp = &p;\n    **pp += 10;\n    *pp = q;\n    **pp *= 2;\n    printf(\"%d %d %d\\n\", x, y, *p);\n    return 0;\n}"
+   },
+   "choices": [
+    "13 7 13",
+    "13 14 13",
+    "26 7 26",
+    "13 14 14"
+   ],
+   "answer": 4,
+   "explain": "pp는 p의 주소를 담은 이중 포인터다. **pp += 10은 p가 가리키는 x를 13으로 만든다. *pp = q는 **p 자체**를 바꿔 이제 p가 y를 가리키게 한다. 그래서 **pp *= 2는 y를 14로 만들고, *p도 y라서 14다. *pp = q를 x에 값을 넣는 것으로 착각하면 안 된다."
+  },
+  {
+   "id": "q25",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[20] = \"apple\";\n    char b[20] = \"apricot\";\n    int r = strcmp(a, b);\n    strcpy(a, \"ban\");\n    strcat(a, \"ana\");\n    printf(\"%s %d %d\\n\", a, r < 0, (int)strlen(b));\n    return 0;\n}"
+   },
+   "choices": [
+    "banana 1 7",
+    "banana 0 7",
+    "banapple 1 7",
+    "banana 1 20"
+   ],
+   "answer": 1,
+   "explain": "strcmp는 앞에서부터 비교해 세 번째 글자 'p'와 'r'에서 갈린다. 'p'가 사전 순으로 앞이라 음수를 돌려주므로 r < 0은 1이다. strcpy는 a의 내용을 \"ban\"으로 **덮어쓰고**, strcat이 뒤에 \"ana\"를 붙여 banana가 된다. strlen(b)는 배열 크기 20이 아니라 널 문자 앞까지의 길이 7이다."
+  },
+  {
+   "id": "q26",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\ntypedef struct {\n    char name[10];\n    int score;\n} Student;\n\nint main(void) {\n    Student s[3] = {{\"kim\", 70}, {\"lee\", 90}, {\"park\", 80}};\n    Student *best = &s[0];\n    int i;\n    for (i = 1; i < 3; i++)\n        if (s[i].score > best->score)\n            best = &s[i];\n    printf(\"%s %d\\n\", best->name, (best + 1)->score);\n    return 0;\n}"
+   },
+   "choices": [
+    "lee 90",
+    "lee 80",
+    "park 80",
+    "kim 90"
+   ],
+   "answer": 2,
+   "explain": "반복문은 점수가 가장 큰 원소를 찾아 best가 s[1](lee, 90)을 가리키게 한다. best + 1은 구조체 하나만큼 이동한 s[2]이므로 (best + 1)->score는 park의 **80**이다. 출력은 lee 80이다."
+  },
+  {
+   "id": "q27",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nvoid g(int a[], int n) {\n    int i;\n    for (i = 0; i < n; i++)\n        a[i] *= 2;\n    n = 0;\n}\n\nint main(void) {\n    int arr[3] = {1, 2, 3};\n    int n = 3;\n    g(arr, n);\n    printf(\"%d %d %d %d\\n\", arr[0], arr[2], n, arr[1] + n);\n    return 0;\n}"
+   },
+   "choices": [
+    "1 3 3 5",
+    "2 6 0 4",
+    "2 6 3 7",
+    "2 6 0 7"
+   ],
+   "answer": 3,
+   "explain": "배열을 인수로 넘기면 첫 원소의 **주소**가 넘어가므로, 함수에서 원소를 바꾸면 원본 arr이 {2, 4, 6}이 된다. 반면 n은 값이 복사되어 넘어가므로 함수 안에서 0으로 바꿔도 main의 n은 3 그대로다. arr[1] + n = 4 + 3 = 7."
+  },
+  {
+   "id": "q28",
+   "type": "choice",
+   "q": "다음 C 프로그램의 실행 결과는?",
+   "code": {
+    "lang": "c",
+    "src": "#include <stdio.h>\n\nint main(void) {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int *p = m[1];\n    printf(\"%d \", *(p + 1));\n    printf(\"%d \", *(*m + 2) + p[0]);\n    printf(\"%d\\n\", *(*(m + 1) + 2));\n    return 0;\n}"
+   },
+   "choices": [
+    "5 7 6",
+    "2 7 6",
+    "5 5 6",
+    "5 7 3"
+   ],
+   "answer": 1,
+   "explain": "m[1]은 1행의 첫 원소 m[1][0]의 주소라 p는 4를 가리키고, *(p + 1)은 m[1][1] = 5다. *m은 0행의 첫 원소 주소라 *(*m + 2)는 m[0][2] = 3이고, p[0] = 4를 더해 7이다. *(m + 1)은 1행이고 거기서 2칸 간 *(*(m + 1) + 2)는 m[1][2] = 6이다. m[1]을 0행으로 보면 2가 나온다."
   }
  ]
 }
